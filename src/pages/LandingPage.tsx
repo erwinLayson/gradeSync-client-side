@@ -308,8 +308,9 @@ function LandingPage() {
         )}
       </header>
 
-      {/* ---------- Hero (sliding background) ---------- */}
+      {/* ---------- Hero (full-bleed blurred background slider + green translucent overlay) ---------- */}
       <section id="home" className="landing-hero">
+        {/* Layer 1 & 2: Background image carousel (blur applied strictly to image layer) */}
         <div className="landing-hero__slides" aria-hidden="true">
           {landing.hero.slides.map((slide, index) => (
             <div
@@ -318,33 +319,45 @@ function LandingPage() {
               style={{ backgroundImage: `url(${slide.image})` }}
             />
           ))}
-          <div className="landing-hero__scrim" />
         </div>
 
-        <div className="landing__container landing-hero__inner">
-          <div className="landing-hero__badge">
-            <span className="landing-hero__badge-dot" aria-hidden="true" />
-            GradeSync · Digital School Management
-          </div>
+        {/* Layer 3: Translucent Grade-sync green overlay & readability gradient */}
+        <div className="landing-hero__overlay" aria-hidden="true" />
 
-          <h1 className="landing-hero__title">
-            {landing.hero.title}
-            <span className="landing-hero__title-accent">{landing.hero.titleAccent}</span>
-          </h1>
+        <div className="landing-hero__decor" aria-hidden="true">
+          <span className="landing-hero__tile landing-hero__tile--lg" />
+          <span className="landing-hero__tile landing-hero__tile--md" />
+          <span className="landing-hero__tile landing-hero__tile--sm" />
+        </div>
 
-          <p className="landing-hero__subtitle">{landing.hero.subtitle}</p>
+        {/* Layer 4: Sharp centered foreground content */}
+        <div className="landing__container landing-hero__container">
+          <div className="landing-hero__header">
+            <div className="landing-hero__badge">
+              <span className="landing-hero__badge-dot" aria-hidden="true" />
+              Grade-sync &bull; Digital School Management
+            </div>
 
-          <div className="landing-hero__actions">
-            <Link to="/login" className="landing-hero__cta landing-hero__cta--primary">
-              Sign in to GradeSync
-              <FiArrowRight aria-hidden="true" />
-            </Link>
-            <a href="#about" className="landing-hero__cta landing-hero__cta--ghost">
-              Learn more
-            </a>
+            <h1 className="landing-hero__title">
+              {landing.hero.title}{" "}
+              <span className="landing-hero__title-accent">{landing.hero.titleAccent}</span>
+            </h1>
+
+            <p className="landing-hero__subtitle">{landing.hero.subtitle}</p>
+
+            <div className="landing-hero__actions">
+              <Link to="/login" className="landing-hero__cta landing-hero__cta--primary">
+                Sign in to GradeSync
+                <FiArrowRight aria-hidden="true" />
+              </Link>
+              <a href="#about" className="landing-hero__cta landing-hero__cta--ghost">
+                Learn more
+              </a>
+            </div>
           </div>
         </div>
 
+        {/* Layer 5: Subtle accessible carousel controls & indicators */}
         <div className="landing-hero__controls">
           <button
             type="button"
