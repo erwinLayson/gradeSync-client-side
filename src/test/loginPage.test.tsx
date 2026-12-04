@@ -48,7 +48,7 @@ describe("LoginPage split-screen redesign", () => {
     mockValidate.mockReturnValue(true);
   });
 
-  it("renders school branding, single heading, remember option, and admin support text", () => {
+  it("renders school branding, single heading, remember option, back link, and admin support text", () => {
     render(
       <MemoryRouter>
         <LoginPage />
@@ -60,6 +60,7 @@ describe("LoginPage split-screen redesign", () => {
     expect(screen.getAllByAltText("School logo")).toHaveLength(1);
     expect(screen.getByText(SCHOOL_NAME)).toBeInTheDocument();
     expect(screen.getByLabelText("Remember me")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Back to home" })).toHaveAttribute("href", "/");
     expect(
       screen.getByText("Trouble signing in? Contact your school administrator.")
     ).toBeInTheDocument();

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   FiAlertCircle,
   FiEye,
@@ -473,6 +473,10 @@ function LoginPage() {
                   Trouble signing in? Contact your school administrator.
                 </p>
               </div>
+
+              <Link to="/" className="login-auth__back-link">
+                <span>Back to home</span>
+              </Link>
 
               <p className="login-auth__meta">
                 Grade-sync &bull; {SCHOOL_NAME}
