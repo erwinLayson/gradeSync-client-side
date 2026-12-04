@@ -546,8 +546,9 @@
 
 .sub-filter-select {
   height: 2.375rem;
-  padding: 0 0.75rem;
-  border-radius: 0.5rem;
+  padding-block: 0;
+  padding-inline-start: 0.875rem;
+  border-radius: 0.625rem;
   border: none;
   background-color: var(--surface-subtle, #ecf1ee);
   font-size: 0.8125rem;
@@ -555,7 +556,7 @@
   font-weight: 500;
   cursor: pointer;
   outline: none;
-  transition: all 150ms ease;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .sub-filter-select:hover {

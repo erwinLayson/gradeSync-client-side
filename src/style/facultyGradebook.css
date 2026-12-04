@@ -32,10 +32,15 @@
 /* ---------- Academic Period Selector ---------- */
 .faculty-gradebook__period-select {
   border: none;
+  border-radius: 0.625rem;
   background-color: var(--surface-subtle);
   color: var(--text-dark);
   font-family: var(--font-sans);
   transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.faculty-gradebook__period-select:hover {
+  background-color: var(--surface-subtle-hover);
 }
 
 .faculty-gradebook__period-select:focus {

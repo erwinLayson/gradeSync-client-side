@@ -106,18 +106,17 @@
 
 /* ---------- School year select ---------- */
 .enrollments__year-select {
-  border: 1px solid var(--border-on-dark);
+  border: none;
   border-radius: var(--radius-md);
   color: var(--text-on-dark);
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  transition: background var(--transition-fast), border-color var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 
 .enrollments__year-select:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .enrollments__year-select svg {

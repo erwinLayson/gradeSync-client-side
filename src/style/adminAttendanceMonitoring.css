@@ -140,15 +140,20 @@
 .att-filter-select,
 .att-filter-input {
   height: 2.375rem;
-  padding: 0 0.75rem;
-  border-radius: 0.5rem;
+  padding-block: 0;
+  padding-inline-start: 0.875rem;
+  border-radius: 0.625rem;
   border: none;
   background-color: var(--surface-subtle, #ecf1ee);
   color: #1f2937;
   font-size: 0.875rem;
   font-weight: 500;
-  transition: all 150ms ease;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
   outline: none;
+}
+
+.att-filter-input {
+  padding-inline-end: 0.875rem;
 }
 
 .att-filter-select:hover,
