@@ -78,7 +78,7 @@ export default function DeveloperDashboard() {
                     </div>
                     <Link
                         to="/developer/features"
-                        className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[var(--neutral-border)] px-3.5 py-2 text-xs font-bold text-neutral-700 shadow-sm transition hover:border-[var(--primary)]"
+                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-bold text-neutral-700 transition hover:bg-[var(--primary-light)] hover:text-[var(--primary)]"
                     >
                         Manage features
                         <FiArrowRight aria-hidden="true" />
@@ -93,7 +93,7 @@ export default function DeveloperDashboard() {
                             ))}
                         </div>
                     ) : featureKeys.length === 0 ? (
-                        <p className="rounded-xl border border-dashed border-neutral-200 px-4 py-6 text-center text-sm font-semibold text-neutral-500">
+                        <p className="rounded-xl bg-[var(--surface-tint)] px-4 py-6 text-center text-sm font-semibold text-neutral-500">
                             No features registered.
                         </p>
                     ) : (
@@ -103,7 +103,7 @@ export default function DeveloperDashboard() {
                                 return (
                                     <li
                                         key={key}
-                                        className={`developer-feature flex items-center justify-between gap-3 rounded-xl border border-[var(--neutral-border)] p-4 ${enabled ? "" : "developer-feature--disabled"}`}
+                                        className={`developer-feature flex items-center justify-between gap-3 rounded-xl p-4 ${enabled ? "" : "developer-feature--disabled"}`}
                                     >
                                         <div className="min-w-0">
                                             <span className="block truncate text-sm font-bold text-neutral-800">

@@ -104,7 +104,7 @@ export default function StudentProfile() {
         }
     }
 
-    const fieldClass = "w-full rounded-lg border border-neutral-200 bg-white px-3 py-2.5 text-sm text-neutral-800 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100 disabled:opacity-60";
+    const fieldClass = "w-full rounded-lg bg-[var(--surface-subtle)] px-3 py-2.5 text-sm text-neutral-800 outline-none transition focus:bg-white focus:ring-2 focus:ring-[var(--primary)] disabled:opacity-60";
 
     return (
         <PageShell className="student-profile">
@@ -266,7 +266,7 @@ export default function StudentProfile() {
 
                         {error && <p className="px-6 pb-2 text-[0.8125rem] font-medium text-red-600">{error}</p>}
 
-                        <footer className="flex flex-wrap items-center justify-between gap-3 border-t px-6 py-5">
+                        <footer className="flex flex-wrap items-center justify-between gap-3 bg-[var(--surface-tint)] px-6 py-5">
                             <p className="text-[0.8125rem] text-neutral-500">
                                 These details are used on your student records (Form 137/138).
                             </p>

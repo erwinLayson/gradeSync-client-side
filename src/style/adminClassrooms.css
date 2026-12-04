@@ -13,13 +13,13 @@
 
 /* ---------- Card ---------- */
 .classrooms__card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-xl);
 }
 
 /* ---------- Card header ---------- */
 .classrooms__header {
-  border-bottom: 1px solid var(--neutral-border);
+  border-bottom: none;
 }
 
 .classrooms__title {
@@ -39,17 +39,16 @@
 }
 
 .classrooms__refresh {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--primary-dark);
-  background: var(--surface-white);
+  background: var(--surface-subtle);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 
 .classrooms__refresh:hover {
-  border-color: var(--primary);
-  background: var(--surface-bg);
+  background: var(--primary-light);
 }
 
 .classrooms__refresh:active {
@@ -94,34 +93,33 @@
 }
 
 .classrooms__back {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--primary-dark);
-  background: var(--surface-white);
+  background: var(--surface-subtle);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 
 .classrooms__back:hover {
-  border-color: var(--primary);
-  background: var(--surface-bg);
+  background: var(--primary-light);
 }
 
 .classrooms__back:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
 /* ---------- Classroom card ---------- */
 .classrooms__item {
-  background: var(--surface-white);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  border: none;
+  background: var(--surface-tint);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 
 .classrooms__item:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary);
 }
 
 .classrooms__item:focus-visible {
@@ -166,7 +164,7 @@
 }
 
 .classrooms__item-body {
-  border-top: 1px solid var(--neutral-border);
+  border-top: none;
 }
 
 .classrooms__item-student-count {
@@ -175,8 +173,8 @@
 
 .classrooms__item-id-badge {
   color: var(--text-muted);
-  background: var(--surface-bg);
-  border: 1px solid var(--neutral-border);
+  background: var(--surface-white);
+  border: none;
 }
 
 .classrooms__item-icon {
@@ -278,12 +276,12 @@
 }
 
 .classrooms__details-stats {
-  border-bottom: 1px solid var(--neutral-border);
+  border-bottom: none;
 }
 
 .classrooms__details-stat {
-  border-color: var(--neutral-border);
-  background: var(--surface-bg);
+  border: none;
+  background: var(--surface-tint);
 }
 
 .classrooms__details-stat-label {
@@ -295,17 +293,16 @@
 }
 
 .classrooms__adviser-edit {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--primary-dark);
-  background: var(--surface-white);
+  background: var(--surface-subtle);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 
 .classrooms__adviser-edit:hover {
-  border-color: var(--primary);
-  background: var(--accent-light);
+  background: var(--primary-light);
 }
 
 .classrooms__adviser-edit:focus-visible {
@@ -412,14 +409,14 @@
 .classrooms__students-table th {
   text-align: left;
   color: var(--text-muted);
-  background: var(--surface-bg);
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-subtle);
+  border-bottom: none;
   white-space: nowrap;
 }
 
 .classrooms__students-table td {
   color: var(--text-body);
-  border-bottom: 1px solid var(--neutral-border);
+  border-bottom: none;
   vertical-align: middle;
 }
 
@@ -541,14 +538,14 @@
 .classrooms__subjects-table th {
   text-align: left;
   color: var(--text-muted);
-  background: var(--surface-bg);
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-subtle);
+  border-bottom: none;
   white-space: nowrap;
 }
 
 .classrooms__subjects-table td {
   color: var(--text-body);
-  border-bottom: 1px solid var(--neutral-border);
+  border-bottom: none;
   vertical-align: middle;
 }
 
@@ -653,7 +650,7 @@
   min-width: 12rem;
   margin-top: 0.25rem;
   border-radius: var(--radius-md);
-  border: 1px solid var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   box-shadow: var(--shadow-lg);
   padding: 0.25rem 0;
@@ -732,7 +729,7 @@
 }
 
 .classrooms-modal__header {
-  border-bottom: 1px solid var(--neutral-border);
+  border-bottom: none;
 }
 
 .classrooms-modal__eyebrow {
@@ -794,13 +791,12 @@
 }
 
 .classrooms-form__input {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--text-input);
-  background: var(--surface-white);
-  box-shadow: var(--shadow-sm);
+  background: var(--surface-subtle);
   outline: none;
   font-family: var(--font-sans);
-  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  transition: background var(--transition-base), box-shadow var(--transition-base);
 }
 
 .classrooms-form__input::placeholder {
@@ -808,16 +804,16 @@
 }
 
 .classrooms-form__input:hover {
-  border-color: var(--primary-light);
+  background: var(--surface-subtle-hover);
 }
 
 .classrooms-form__input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px var(--primary-light);
+  background: var(--surface-white);
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 .classrooms-form__footer {
-  border-top: 1px solid var(--neutral-border);
+  border-top: none;
 }
 
 .classrooms-form__hint {
@@ -825,17 +821,16 @@
 }
 
 .classrooms-form__cancel {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--text-body);
-  background: var(--surface-white);
+  background: var(--surface-subtle);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 
 .classrooms-form__cancel:hover {
-  border-color: var(--primary-light);
-  background: var(--surface-bg);
+  background: var(--surface-subtle-hover);
 }
 
 .classrooms-form__cancel:focus-visible {
@@ -884,25 +879,23 @@
 }
 
 .classrooms-subject-picker__field {
-  background: var(--surface-white);
-  transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+  border: none;
+  background: var(--surface-tint);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .classrooms-subject-picker__field:hover {
-  border-color: var(--primary-light);
-  background: var(--surface-bg);
+  background: var(--surface-subtle);
 }
 
 .classrooms-subject-picker__field--selected {
-  border-color: var(--primary);
-  background: var(--accent-light);
-  box-shadow: 0 0 0 3px var(--primary-light);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 .classrooms-subject-picker__field:has(input:checked) {
-  border-color: var(--primary);
-  background: var(--accent-light);
-  box-shadow: 0 0 0 3px var(--primary-light);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 .classrooms-subject-picker__field:has(input:focus-visible) {
@@ -990,7 +983,7 @@
 
 /* ---------- Conditional faculty picker (shown when a subject is checked) ---------- */
 .classrooms-subject-picker__faculties {
-  border-top: 1px dashed var(--neutral-border);
+  border-top: none;
   animation: classrooms-faculties-in var(--transition-base) ease-out forwards;
 }
 
@@ -1017,20 +1010,19 @@
 }
 
 .classrooms-subject-picker__faculty-option {
+  border: none;
   background: var(--surface-white);
   cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .classrooms-subject-picker__faculty-option:hover {
-  border-color: var(--primary-light);
-  background: var(--surface-bg);
+  background: var(--surface-subtle);
 }
 
 .classrooms-subject-picker__faculty-option:has(input:checked) {
-  border-color: var(--primary);
-  background: var(--accent-light);
-  box-shadow: 0 0 0 3px var(--primary-light);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 .classrooms-subject-picker__faculty-option:has(input:focus-visible) {
@@ -1176,19 +1168,18 @@
    ============================================================ */
 
 .classrooms__grade-card {
-  background: var(--surface-white);
-  border-color: var(--neutral-border);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  border: none;
+  background: var(--surface-tint);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .classrooms__grade-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary);
 }
 
 .classrooms__grade-card:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -1200,35 +1191,34 @@
 .classrooms__grade-badge-icon {
   background: rgba(255, 255, 255, 0.16);
   color: var(--text-on-dark);
-  border: 1px solid var(--border-on-dark);
+  border: none;
 }
 
 .classrooms__grade-pill {
   background: rgba(255, 255, 255, 0.18);
   color: var(--text-on-dark);
-  border: 1px solid var(--border-on-dark);
+  border: none;
 }
 
 .classrooms__grade-card-body {
-  border-top: 1px solid var(--neutral-border);
+  border-top: none;
   background: var(--surface-white);
 }
 
 .classrooms__section-tag {
-  background: var(--surface-bg);
+  background: var(--surface-subtle);
   color: var(--primary-dark);
-  border: 1px solid var(--neutral-border);
+  border: none;
   font-family: var(--font-sans);
-  transition: background var(--transition-fast), border-color var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 
 .classrooms__grade-card:hover .classrooms__section-tag {
   background: var(--primary-light);
-  border-color: rgba(23, 107, 58, 0.2);
 }
 
 .classrooms__grade-card-footer {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--primary);
 }
 

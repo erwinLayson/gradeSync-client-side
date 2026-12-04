@@ -22,22 +22,20 @@
 
 /* ---------- ModuLearn-inspired layout styles ---------- */
 .student-classes__modu-hero {
-  border: 1px solid var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
-  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  transition: box-shadow var(--transition-base);
 }
 
 .student-classes__modu-hero:hover {
-  border-color: rgba(23, 107, 58, 0.3);
   box-shadow: var(--shadow-md);
 }
 
 .student-classes__modu-icon {
   color: var(--primary);
   background: var(--primary-light);
-  border: 1px solid rgba(23, 107, 58, 0.2);
 }
 
 .student-classes__pill-badge {
@@ -56,28 +54,26 @@
 .student-classes__pill-badge--green {
   background: #EAF5EE;
   color: #176B3A;
-  border: 1.5px solid #A7F3D0;
 }
 
 .student-classes__pill-badge--gold {
   background: #FDF8EC;
   color: #B45309;
-  border: 1.5px solid #FDE68A;
 }
 
 .student-classes__modu-stat {
-  border: 1px solid var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: 1.25rem 1.5rem;
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 
 .student-classes__modu-stat:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary);
+  background: var(--surface-tint);
 }
 
 .student-classes__modu-stat-label {
@@ -96,7 +92,7 @@
 }
 
 .student-classes__modu-info {
-  border: 1px solid var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
@@ -104,7 +100,7 @@
 }
 
 .student-classes__modu-table-card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
@@ -158,16 +154,16 @@
 
 /* ---------- Quick stats ---------- */
 .student-classes__stat {
-  border-color: var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 
 .student-classes__stat:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary);
+  background: var(--surface-tint);
 }
 
 .student-classes__stat-icon {
@@ -209,23 +205,21 @@
 
 /* ---------- Class card ---------- */
 .student-classes__card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   box-shadow: var(--shadow-sm);
   border-radius: var(--radius-lg);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .student-classes__card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary);
 }
 
 .student-classes__card-icon {
   color: var(--primary);
   background: rgba(37, 99, 235, 0.08);
-  border: 1px solid rgba(37, 99, 235, 0.15);
 }
 
 .student-classes__card-tag {
@@ -238,14 +232,13 @@
 }
 
 .student-classes__card-subject {
-  border: 1px solid var(--neutral-border);
-  background: #f8fafc;
-  transition: border-color var(--transition-base), background var(--transition-base);
+  border: none;
+  background: var(--surface-tint);
+  transition: background var(--transition-base);
 }
 
 .student-classes__card-subject:hover {
-  border-color: var(--primary);
-  background: #ffffff;
+  background: var(--primary-light);
 }
 
 .student-classes__card-subject-badge {
@@ -267,16 +260,15 @@
 
 /* ---------- Detail view ---------- */
 .student-classes__back {
-  border: 1px solid var(--neutral-border);
-  background: var(--surface-white);
+  border: none;
+  background: var(--surface-subtle);
   color: var(--text-dark);
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  transition: background var(--transition-base), box-shadow var(--transition-base);
 }
 
 .student-classes__back:hover {
-  border-color: var(--primary);
-  box-shadow: var(--shadow-md);
+  background: var(--primary-light);
+  color: var(--primary-dark);
 }
 
 .student-classes__details-hero {
@@ -323,7 +315,7 @@
 }
 
 .student-classes__details-stat {
-  border-color: var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   box-shadow: var(--shadow-sm);
 }
@@ -338,29 +330,27 @@
 
 /* ---------- Subjects list ---------- */
 .student-classes__subjects {
-  border: 1px solid var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   box-shadow: var(--shadow-sm);
   border-radius: var(--radius-lg);
 }
 
 .student-classes__subjects-row {
-  border-bottom: 1px solid var(--neutral-border);
   transition: background var(--transition-base);
 }
 
-.student-classes__subjects-row:last-child {
-  border-bottom: none;
+.student-classes__subjects-row:nth-child(even) {
+  background: var(--surface-tint);
 }
 
 .student-classes__subjects-row:hover {
-  background: #f8fafc;
+  background: var(--primary-light);
 }
 
 .student-classes__subjects-subject-icon {
   color: var(--primary);
   background: var(--primary-light);
-  border: 1px solid rgba(23, 107, 58, 0.15);
 }
 
 .student-classes__subjects-subject-code {
@@ -377,7 +367,7 @@
 
 /* ---------- Grades table ---------- */
 .student-classes__grades {
-  border: 1px solid var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   box-shadow: var(--shadow-sm);
   border-radius: var(--radius-lg);
@@ -393,17 +383,15 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.6875rem;
-  border-bottom: 1px solid var(--neutral-border);
-  background: #f8fafc;
+  background: var(--surface-subtle);
 }
 
 .student-classes__grades-table td {
-  border-bottom: 1px solid var(--neutral-border);
   color: var(--text-dark);
 }
 
-.student-classes__grades-table tbody tr:last-child td {
-  border-bottom: none;
+.student-classes__grades-table tbody tr:nth-child(even) td {
+  background: var(--surface-tint);
 }
 
 .student-classes__grades-table tbody tr:hover {
@@ -421,8 +409,7 @@
 }
 
 .student-classes__grades-general {
-  background: #f8fafc;
-  border-top: 2px solid var(--neutral-border);
+  background: var(--surface-subtle);
 }
 
 .student-classes__grades-general td {
@@ -433,7 +420,6 @@
 .student-classes__promoted {
   color: #065f46;
   background: #d1fae5;
-  border: 1px solid #a7f3d0;
 }
 
 /* ---------- Tabs & quarter selector ---------- */
@@ -453,12 +439,11 @@
 .student-classes__activity-type {
   color: var(--primary);
   background: var(--primary-light);
-  border: 1px solid rgba(23, 107, 58, 0.2);
 }
 
 /* ---------- Attendance ---------- */
 .student-classes__attendance-card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
@@ -474,8 +459,7 @@
 }
 
 .student-classes__attendance-table th {
-  background: #f8fafc;
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-subtle);
   color: var(--text-muted);
   font-size: 0.75rem;
   font-weight: 700;
@@ -485,13 +469,16 @@
 }
 
 .student-classes__attendance-table td {
-  border-bottom: 1px solid var(--neutral-border);
   padding: 0.875rem 1.25rem;
   box-sizing: border-box;
 }
 
+.student-classes__attendance-row:nth-child(even) td {
+  background-color: var(--surface-tint);
+}
+
 .student-classes__attendance-row:hover td {
-  background-color: #f8fafc;
+  background-color: var(--primary-light);
 }
 
 .student-classes__attendance-warn {
@@ -502,13 +489,11 @@
 .student-classes__attendance-present {
   color: #065f46;
   background: #d1fae5;
-  border: 1px solid #a7f3d0;
 }
 
 .student-classes__attendance-absent {
   color: #991b1b;
   background: #fee2e2;
-  border: 1px solid #fecaca;
 }
 
 /* ---------- Mobile tweaks ---------- */
@@ -522,7 +507,7 @@
 
 /* ---------- Activities Matrix Grid View ---------- */
 .student-classes__matrix-card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
@@ -575,11 +560,14 @@
   white-space: nowrap;
   overflow: visible;
   text-overflow: clip;
-  border-bottom: 1px solid #e5e7eb;
+}
+
+.student-classes__matrix-table tbody tr:nth-child(even) td {
+  background-color: var(--surface-tint);
 }
 
 .student-classes__matrix-table tr:hover td {
-  background-color: #f8fafc;
+  background-color: var(--primary-light);
 }
 
 /* Sticky first column */
@@ -589,11 +577,10 @@
   background: #ffffff;
   z-index: 2;
   box-shadow: 4px 0 8px -2px rgba(0, 0, 0, 0.06);
-  border-right: 1px solid #e5e7eb;
 }
 
 .student-classes__matrix-table tr:hover td.student-classes__sticky-col {
-  background-color: #f8fafc;
+  background-color: var(--primary-light);
 }
 
 thead th.student-classes__sticky-col {
@@ -640,8 +627,7 @@ thead th.student-classes__sticky-date-blank {
 }
 
 .student-classes__matrix-date-th {
-  background: #eef2f9;
-  border-bottom: 1px solid #e5e7eb;
+  background: var(--surface-subtle);
   padding: 0.625rem 0.5rem;
   text-align: center;
 }
@@ -675,13 +661,11 @@ thead th.student-classes__sticky-date-blank {
 
 /* Summary rows */
 .student-classes__matrix-total {
-  border-top: 2px solid #cbd5e1;
-  background: #ffffff;
+  background: var(--surface-subtle);
 }
 
 .student-classes__matrix-avg {
-  border-top: 2px solid #cbd5e1;
-  background: #f8fafc;
+  background: var(--surface-tint);
 }
 
 /* Badges */
@@ -727,7 +711,6 @@ thead th.student-classes__sticky-date-blank {
   border-radius: 4px;
   background: #eaf5ee;
   color: #176B3A;
-  border: 1px solid #a7f3d0;
   font-weight: 700;
   font-size: 0.6875rem;
   letter-spacing: 0.04em;

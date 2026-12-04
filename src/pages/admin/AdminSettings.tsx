@@ -505,7 +505,7 @@ export default function AdminSettings() {
                             name="schoolId"
                             type="text"
                             inputMode="numeric"
-                            className="settings__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                            className="settings__input w-full rounded-lg px-3 py-2.5 text-sm"
                             value={schoolForm.schoolId}
                             onChange={handleSchoolChange}
                             disabled={schoolLoading}
@@ -517,7 +517,7 @@ export default function AdminSettings() {
                             id="settings-school-name"
                             name="name"
                             type="text"
-                            className="settings__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                            className="settings__input w-full rounded-lg px-3 py-2.5 text-sm"
                             value={schoolForm.name}
                             onChange={handleSchoolChange}
                             disabled={schoolLoading}
@@ -529,7 +529,7 @@ export default function AdminSettings() {
                             id="settings-district"
                             name="district"
                             type="text"
-                            className="settings__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                            className="settings__input w-full rounded-lg px-3 py-2.5 text-sm"
                             value={schoolForm.district}
                             onChange={handleSchoolChange}
                             disabled={schoolLoading}
@@ -541,7 +541,7 @@ export default function AdminSettings() {
                             id="settings-division"
                             name="division"
                             type="text"
-                            className="settings__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                            className="settings__input w-full rounded-lg px-3 py-2.5 text-sm"
                             value={schoolForm.division}
                             onChange={handleSchoolChange}
                             disabled={schoolLoading}
@@ -553,7 +553,7 @@ export default function AdminSettings() {
                             id="settings-region"
                             name="region"
                             type="text"
-                            className="settings__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                            className="settings__input w-full rounded-lg px-3 py-2.5 text-sm"
                             value={schoolForm.region}
                             onChange={handleSchoolChange}
                             disabled={schoolLoading}
@@ -565,7 +565,7 @@ export default function AdminSettings() {
                             id="settings-principal"
                             name="principal"
                             type="text"
-                            className="settings__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                            className="settings__input w-full rounded-lg px-3 py-2.5 text-sm"
                             value={schoolForm.principal}
                             onChange={handleSchoolChange}
                             disabled={schoolLoading}
@@ -577,14 +577,14 @@ export default function AdminSettings() {
                             id="settings-address"
                             name="address"
                             type="text"
-                            className="settings__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                            className="settings__input w-full rounded-lg px-3 py-2.5 text-sm"
                             value={schoolForm.address}
                             onChange={handleSchoolChange}
                             disabled={schoolLoading}
                         />
                     </div>
 
-                    <footer className="settings__footer col-span-full mt-2 flex flex-wrap items-center justify-between gap-3 border-t pt-5">
+                    <footer className="settings__footer col-span-full mt-2 flex flex-wrap items-center justify-between gap-3 pt-5">
                         <div className="min-w-0">
                             {schoolError ? (
                                 <p className="settings__error flex items-center gap-2 text-[0.8125rem] font-semibold" role="alert">
@@ -633,7 +633,7 @@ export default function AdminSettings() {
                 <div>
                     <p className="settings__field-label mb-3 text-[0.6875rem] font-bold uppercase tracking-[0.08em]">Grading Periods</p>
                     <div className="flex flex-col gap-3">
-                        <label className={`settings__radio-label flex cursor-pointer items-center gap-3 rounded-lg border p-3 ${numQuarters === 3 ? "settings__radio-label--active border-[var(--primary)] bg-[var(--primary-light)]" : "border-[var(--neutral-border)]"}`}>
+                        <label className={`settings__radio-label flex cursor-pointer items-center gap-3 rounded-lg p-3 ${numQuarters === 3 ? "settings__radio-label--active bg-[var(--primary-light)]" : "bg-[var(--surface-tint)]"}`}>
                             <input
                                 type="radio"
                                 name="numQuarters"
@@ -649,7 +649,7 @@ export default function AdminSettings() {
                                 <span className="ml-2 text-[0.75rem] text-[var(--text-muted)]">Quarter 1, Quarter 2, Quarter 3</span>
                             </div>
                         </label>
-                        <label className={`settings__radio-label flex cursor-pointer items-center gap-3 rounded-lg border p-3 ${numQuarters === 4 ? "settings__radio-label--active border-[var(--primary)] bg-[var(--primary-light)]" : "border-[var(--neutral-border)]"}`}>
+                        <label className={`settings__radio-label flex cursor-pointer items-center gap-3 rounded-lg p-3 ${numQuarters === 4 ? "settings__radio-label--active bg-[var(--primary-light)]" : "bg-[var(--surface-tint)]"}`}>
                             <input
                                 type="radio"
                                 name="numQuarters"
@@ -673,8 +673,8 @@ export default function AdminSettings() {
 
                 {/* Q4 Data Warning Dialog */}
                 {q4Warning && (
-                    <div className="border-t p-5">
-                        <div className="rounded-lg border border-amber-300 bg-amber-50 p-4">
+                    <div className="p-5 pt-0">
+                        <div className="rounded-lg bg-amber-50 p-4">
                             <p className="mb-2 text-sm font-semibold text-amber-800">Quarter 4 contains existing data</p>
                             <ul className="mb-3 list-inside list-disc text-[0.8125rem] text-amber-700">
                                 {q4Warning.assessments > 0 && <li>{q4Warning.assessments} assessment(s)</li>}
@@ -697,7 +697,7 @@ export default function AdminSettings() {
                                 </button>
                                 <button
                                     type="button"
-                                    className="settings__btn rounded-lg border border-[var(--neutral-border)] px-4 py-2 text-sm font-semibold text-[var(--text-body)] hover:bg-[var(--surface-bg)]"
+                                    className="settings__btn rounded-lg bg-[var(--surface-subtle)] px-4 py-2 text-sm font-semibold text-[var(--text-body)] hover:bg-[var(--surface-subtle-hover)]"
                                     onClick={() => setQ4Warning(null)}
                                     disabled={numQuartersSaving}
                                 >
@@ -718,7 +718,7 @@ export default function AdminSettings() {
             >
                 <form className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2 lg:grid-cols-3" onSubmit={handleSaveAcademic}>
                     {schoolYears.length > 0 && !schoolYears.some((sy) => Boolean(sy.isActive)) && (
-                        <div className="col-span-full rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900" role="alert">
+                        <div className="col-span-full rounded-xl bg-amber-50 p-4 text-sm text-amber-900" role="alert">
                             <div className="flex items-center gap-2 font-bold text-amber-950">
                                 <FiAlertTriangle className="shrink-0 text-amber-600 text-lg" aria-hidden="true" />
                                 No School Year is Currently Active
@@ -733,7 +733,7 @@ export default function AdminSettings() {
                         <label htmlFor="settings-school-year" className="settings__field-label text-[0.6875rem] font-bold uppercase tracking-[0.08em]">School Year</label>
                         <select
                             id="settings-school-year"
-                            className="settings__select w-full rounded-lg border px-3 py-2.5 text-sm"
+                            className="settings__select w-full rounded-lg px-3 py-2.5 text-sm"
                             value={selectedSchoolYearId}
                             onChange={(event) => setSelectedSchoolYearId(event.target.value)}
                             disabled={academicLoading}
@@ -750,12 +750,12 @@ export default function AdminSettings() {
                         </select>
                         <div className="mt-1.5 flex flex-wrap items-center gap-2">
                             {selectedSchoolYear?.isActive ? (
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
                                     <FiCheckCircle className="text-emerald-600" aria-hidden="true" />
                                     Active Term
                                 </span>
                             ) : (
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800">
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800">
                                     <FiAlertCircle className="text-amber-600" aria-hidden="true" />
                                     Inactive
                                 </span>
@@ -788,7 +788,7 @@ export default function AdminSettings() {
                             </span>
                             <button
                                 type="button"
-                                className="rounded-lg border px-3 py-2 text-[0.75rem] font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                                className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-[0.75rem] font-semibold text-[var(--text-body)] hover:bg-[var(--surface-subtle-hover)] disabled:cursor-not-allowed disabled:opacity-60"
                                 onClick={() => {
                                     if (!selectedSchoolYear) return;
                                     if (selectedSchoolYear.status === "completed") {
@@ -859,7 +859,7 @@ export default function AdminSettings() {
                         </div>
                     </div>
 
-                    <footer className="settings__footer col-span-full mt-2 flex flex-wrap items-center justify-between gap-3 border-t pt-5">
+                    <footer className="settings__footer col-span-full mt-2 flex flex-wrap items-center justify-between gap-3 pt-5">
                         <div className="min-w-0">
                             {academicError ? (
                                 <p className="settings__error flex items-center gap-2 text-[0.8125rem] font-semibold" role="alert">
@@ -911,7 +911,7 @@ export default function AdminSettings() {
                                     type="number"
                                     min="0"
                                     max="100"
-                                    className="settings__input w-full rounded-lg border px-3 py-2.5 pr-10 text-sm"
+                                    className="settings__input w-full rounded-lg px-3 py-2.5 pr-10 text-sm"
                                     value={weightsForm.writtenWorkWeight}
                                     onChange={handleWeightsChange}
                                     disabled={weightsLoading}
@@ -928,7 +928,7 @@ export default function AdminSettings() {
                                     type="number"
                                     min="0"
                                     max="100"
-                                    className="settings__input w-full rounded-lg border px-3 py-2.5 pr-10 text-sm"
+                                    className="settings__input w-full rounded-lg px-3 py-2.5 pr-10 text-sm"
                                     value={weightsForm.performanceTaskWeight}
                                     onChange={handleWeightsChange}
                                     disabled={weightsLoading}
@@ -945,7 +945,7 @@ export default function AdminSettings() {
                                     type="number"
                                     min="0"
                                     max="100"
-                                    className="settings__input w-full rounded-lg border px-3 py-2.5 pr-10 text-sm"
+                                    className="settings__input w-full rounded-lg px-3 py-2.5 pr-10 text-sm"
                                     value={weightsForm.quarterlyAssessmentWeight}
                                     onChange={handleWeightsChange}
                                     disabled={weightsLoading}
@@ -962,7 +962,7 @@ export default function AdminSettings() {
                                     type="number"
                                     min="0"
                                     max="100"
-                                    className="settings__input w-full rounded-lg border px-3 py-2.5 pr-10 text-sm"
+                                    className="settings__input w-full rounded-lg px-3 py-2.5 pr-10 text-sm"
                                     value={weightsForm.attendanceWeight}
                                     onChange={handleWeightsChange}
                                     disabled={weightsLoading}
@@ -1015,7 +1015,7 @@ export default function AdminSettings() {
                         </span>
                     </div>
 
-                    <footer className="settings__footer flex flex-wrap items-center justify-between gap-3 border-t p-5">
+                    <footer className="settings__footer flex flex-wrap items-center justify-between gap-3 bg-[var(--surface-tint)] p-5">
                         <div className="min-w-0">
                             {weightsError ? (
                                 <p className="settings__error flex items-center gap-2 text-[0.8125rem] font-semibold" role="alert">
@@ -1064,22 +1064,22 @@ export default function AdminSettings() {
                                 id="settings-login-email"
                                 name="settings-login-email"
                                 type="email"
-                                className="settings__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                className="settings__input w-full rounded-lg px-3 py-2.5 text-sm"
                                 value={user?.email}
                                 readOnly
                             />
                         </div>
                         <div className="settings__field flex flex-col gap-1.5">
                             <label htmlFor="settings-current-password" className="settings__field-label text-[0.6875rem] font-bold uppercase tracking-[0.08em]">Current Password</label>
-                            <input id="settings-current-password" name="settings-current-password" type="password" className="settings__input w-full rounded-lg border px-3 py-2.5 text-sm" placeholder="••••••••" autoComplete="current-password" />
+                            <input id="settings-current-password" name="settings-current-password" type="password" className="settings__input w-full rounded-lg px-3 py-2.5 text-sm" placeholder="••••••••" autoComplete="current-password" />
                         </div>
                         <div className="settings__field flex flex-col gap-1.5">
                             <label htmlFor="settings-new-password" className="settings__field-label text-[0.6875rem] font-bold uppercase tracking-[0.08em]">New Password</label>
-                            <input id="settings-new-password" name="settings-new-password" type="password" className="settings__input w-full rounded-lg border px-3 py-2.5 text-sm" placeholder="At least 8 characters" autoComplete="new-password" />
+                            <input id="settings-new-password" name="settings-new-password" type="password" className="settings__input w-full rounded-lg px-3 py-2.5 text-sm" placeholder="At least 8 characters" autoComplete="new-password" />
                         </div>
                         <div className="settings__field flex flex-col gap-1.5">
                             <label htmlFor="settings-confirm-password" className="settings__field-label text-[0.6875rem] font-bold uppercase tracking-[0.08em]">Confirm New Password</label>
-                            <input id="settings-confirm-password" name="settings-confirm-password" type="password" className="settings__input w-full rounded-lg border px-3 py-2.5 text-sm" placeholder="Repeat the new password" autoComplete="new-password" />
+                            <input id="settings-confirm-password" name="settings-confirm-password" type="password" className="settings__input w-full rounded-lg px-3 py-2.5 text-sm" placeholder="Repeat the new password" autoComplete="new-password" />
                         </div>
                     </div>
 
@@ -1094,7 +1094,7 @@ export default function AdminSettings() {
                         </p>
                     </div>
 
-                    <footer className="settings__footer flex flex-wrap items-center justify-between gap-3 border-t p-5">
+                    <footer className="settings__footer flex flex-wrap items-center justify-between gap-3 bg-[var(--surface-tint)] p-5">
                         <div className="min-w-0">
                             {credentialError ? (
                                 <p className="settings__error flex items-center gap-2 text-[0.8125rem] font-semibold" role="alert">

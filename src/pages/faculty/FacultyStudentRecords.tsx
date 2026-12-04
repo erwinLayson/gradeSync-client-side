@@ -314,7 +314,7 @@ export default function FacultyStudentRecords() {
 
             {/* ==================== Submissions Locked Banner ==================== */}
             {submissionsLocked && (
-                <div className="mb-4 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900/40 dark:bg-amber-950/20">
+                <div className="mb-4 flex items-start gap-3 rounded-xl bg-amber-50 p-4 dark:bg-amber-950/20">
                     <FiShield className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
                     <div className="min-w-0">
                         <p className="text-[0.8125rem] font-bold text-amber-800 dark:text-amber-300">Grade submissions are locked</p>
@@ -350,9 +350,9 @@ export default function FacultyStudentRecords() {
                                         key={s.classSubjectId}
                                         type="button"
                                         onClick={() => setSelectedSubjectId(s.classSubjectId)}
-                                        className={`flex min-w-[200px] flex-col items-start rounded-xl border p-3 text-left transition-all ${isSelected
-                                            ? "border-emerald-500 bg-emerald-50/70 shadow-sm dark:border-emerald-600 dark:bg-emerald-950/40"
-                                            : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-850"
+                                        className={`flex min-w-[200px] flex-col items-start rounded-xl p-3 text-left transition-all ${isSelected
+                                            ? "bg-emerald-50 ring-2 ring-emerald-500/40 dark:bg-emerald-950/40"
+                                            : "bg-white hover:bg-[var(--surface-tint)] dark:bg-slate-900 dark:hover:bg-slate-800"
                                             }`}
                                     >
                                         <div className="flex w-full items-center justify-between gap-2">
@@ -381,7 +381,7 @@ export default function FacultyStudentRecords() {
                     )}
 
                     {/* Progress Banner */}
-                    <div className="faculty-records__progress mb-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <div className="faculty-records__progress mb-6 flex flex-col gap-3 rounded-xl bg-white p-5 shadow-sm dark:bg-slate-900">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <div className="min-w-0">
                                 <h3 className="text-[0.9375rem] font-bold text-slate-900 dark:text-white">
@@ -429,9 +429,9 @@ export default function FacultyStudentRecords() {
                     </div>
 
                     {/* Student Records Sheet Card */}
-                    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <div className="overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-slate-900">
                         {/* Header toolbar */}
-                        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 px-5 py-4 dark:border-slate-800">
+                        <div className="flex flex-wrap items-center justify-between gap-4 bg-[var(--surface-tint)] px-5 py-4 dark:bg-slate-800/40">
                             <div>
                                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
                                     {selectedSubject?.subjectName ?? "Subject"} Students
@@ -451,7 +451,7 @@ export default function FacultyStudentRecords() {
                                 </label>
                                 <select
                                     id="subject-quarter-select"
-                                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                    className="rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:bg-slate-800 dark:text-white"
                                     value={quarter}
                                     onChange={(e) => {
                                         hasUserSelectedQuarterRef.current = true;
@@ -483,7 +483,7 @@ export default function FacultyStudentRecords() {
                             <div className="overflow-x-auto">
                                 <table className="w-full border-collapse text-left">
                                     <thead>
-                                        <tr className="border-b border-slate-200 bg-slate-50/75 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-400">
+                                        <tr className="bg-[var(--surface-subtle)] text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:bg-slate-800/40 dark:text-slate-400">
                                             <th className="px-5 py-3">Student</th>
                                             <th className="px-3 py-3 text-center">Written Work</th>
                                             <th className="px-3 py-3 text-center">Performance Task</th>
@@ -494,7 +494,7 @@ export default function FacultyStudentRecords() {
                                             <th className="px-5 py-3 text-right">Actions</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                                    <tbody className="text-xs">
                                         {subjectRecords.students.map((student) => {
                                             const isSubmitted = student.status === "submitted" || student.isFrozen;
                                             const isBusy = submittingSubjectEnrollmentId === student.enrollmentId;
@@ -604,13 +604,13 @@ export default function FacultyStudentRecords() {
                                                                     type="button"
                                                                     disabled={submissionsLocked}
                                                                     onClick={() => setActiveAmendStudent(student)}
-                                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 transition hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300"
+                                                                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 transition hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300"
                                                                 >
                                                                     <FiEdit3 className="h-3.5 w-3.5 text-emerald-600" />
                                                                     Amend Record
                                                                 </button>
                                                             ) : student.amendmentStatus === "pending" ? (
-                                                                <span className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50/60 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
+                                                                <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
                                                                     <FiClock className="h-3.5 w-3.5" />
                                                                     Request Pending
                                                                 </span>
@@ -619,7 +619,7 @@ export default function FacultyStudentRecords() {
                                                                     type="button"
                                                                     disabled={submissionsLocked}
                                                                     onClick={() => setAmendmentSubjectStudent(student)}
-                                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                                                                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:bg-[var(--surface-subtle-hover)] dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                                                                 >
                                                                     <FiEdit3 className="h-3.5 w-3.5" />
                                                                     Request Amendment
@@ -664,7 +664,7 @@ export default function FacultyStudentRecords() {
                     />
 
                     {/* Progress banner */}
-                    <div className="faculty-records__progress mb-6 flex flex-col gap-3 rounded-xl border p-5">
+                    <div className="faculty-records__progress mb-6 flex flex-col gap-3 rounded-xl p-5">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <div className="faculty-records__progress-heading min-w-0">
                                 <h3 className="faculty-records__progress-title text-[0.9375rem] font-bold">
@@ -879,7 +879,7 @@ export default function FacultyStudentRecords() {
             >
                 {reviewingAdviserStudent && adviserRecords && (
                     <div className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col p-6" role="document">
-                        <header className="shrink-0 flex items-center justify-between border-b pb-4 dark:border-slate-800">
+                        <header className="shrink-0 flex items-center justify-between pb-4">
                             <div>
                                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
                                     Review Student Record (Q{quarter})
@@ -900,12 +900,12 @@ export default function FacultyStudentRecords() {
                         <div className="min-h-0 flex-1 overflow-y-auto py-4">
                             <table className="w-full text-xs">
                                 <thead>
-                                    <tr className="border-b text-slate-500 dark:border-slate-800">
+                                    <tr className="bg-[var(--surface-subtle)] text-slate-500 dark:bg-slate-800/40">
                                         <th className="py-2 text-left">Subject</th>
                                         <th className="py-2 text-right">Computed Q{quarter} Grade</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y dark:divide-slate-800">
+                                <tbody>
                                     {adviserRecords.subjects.map((s) => {
                                         const grade = reviewingAdviserStudent.subjects.find((sg) => sg.subjectId === s.subjectId);
                                         return (
@@ -921,11 +921,11 @@ export default function FacultyStudentRecords() {
                             </table>
                         </div>
 
-                        <footer className="shrink-0 flex justify-end gap-2 pt-4 border-t dark:border-slate-800">
+                        <footer className="shrink-0 flex justify-end gap-2 pt-4">
                             <button
                                 type="button"
                                 onClick={() => setReviewingAdviserStudent(null)}
-                                className="rounded-lg border px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300"
+                                className="rounded-lg bg-[var(--surface-subtle)] px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[var(--surface-subtle-hover)] dark:bg-slate-800 dark:text-slate-300"
                             >
                                 Cancel
                             </button>

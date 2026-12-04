@@ -164,7 +164,7 @@ export default function DeveloperDataWipe() {
 
             {/* ==================== Status card ==================== */}
             <PageCard variant="flat" className="analytics__card" ariaBusy={statusLoading} ariaLabel="Wipe status">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--surface-tint)] p-5">
                     <div className="min-w-0">
                         <h4 className="text-sm font-bold text-neutral-800">Current data</h4>
                         <p className="mt-0.5 text-[0.75rem] text-neutral-500">
@@ -180,7 +180,7 @@ export default function DeveloperDataWipe() {
                         )}
                         <button
                             type="button"
-                            className="data-wipe__refresh inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold"
+                            className="data-wipe__refresh inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
                             onClick={() => void fetchStatus(true)}
                             disabled={refreshing || statusLoading}
                         >
@@ -208,7 +208,7 @@ export default function DeveloperDataWipe() {
                             action={
                                 <button
                                     type="button"
-                                    className="data-wipe__refresh mt-3 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold"
+                                    className="data-wipe__refresh mt-3 inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
                                     onClick={() => void fetchStatus(false)}
                                 >
                                     <FiRefreshCw aria-hidden="true" />
@@ -231,7 +231,7 @@ export default function DeveloperDataWipe() {
 
             {/* ==================== Wipe actions ==================== */}
             <PageCard variant="flat" className="analytics__card">
-                <div className="border-b p-5">
+                <div className="bg-[var(--surface-tint)] p-5">
                     <h4 className="text-sm font-bold text-neutral-800">Wipe actions</h4>
                     <p className="mt-0.5 text-[0.75rem] text-neutral-500">
                         Each action requires typing its exact confirmation phrase. Phrases are re-validated on the server.
@@ -244,7 +244,7 @@ export default function DeveloperDataWipe() {
                         return (
                             <li
                                 key={domainMeta.phrase}
-                                className={`data-wipe__action data-wipe__action--${domainMeta.severity} flex flex-col gap-3 rounded-xl border p-4`}
+                                className={`data-wipe__action data-wipe__action--${domainMeta.severity} flex flex-col gap-3 rounded-xl p-4`}
                             >
                                 <div className="min-w-0">
                                     <div className="flex flex-wrap items-center gap-2">
@@ -333,7 +333,7 @@ export default function DeveloperDataWipe() {
                             id="data-wipe-phrase"
                             ref={phraseInputRef}
                             type="text"
-                            className="data-wipe__phrase-input mt-1.5 w-full rounded-lg border px-3 py-2 text-sm"
+                            className="data-wipe__phrase-input mt-1.5 w-full rounded-lg px-3 py-2 text-sm"
                             value={confirmation}
                             spellCheck={false}
                             autoComplete="off"
@@ -400,7 +400,7 @@ export default function DeveloperDataWipe() {
                         </p>
 
                         {lastReceipt && lastReceipt.length > 0 && (
-                            <div className="data-wipe__receipt mt-3 max-h-56 overflow-y-auto rounded-lg border p-3">
+                            <div className="data-wipe__receipt mt-3 max-h-56 overflow-y-auto rounded-lg p-3">
                                 <ul className="flex flex-col gap-1.5">
                                     {lastReceipt.map((row) => (
                                         <li key={row.table} className="flex items-center justify-between gap-3 text-[0.8125rem]">

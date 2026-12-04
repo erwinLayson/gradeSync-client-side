@@ -548,11 +548,11 @@ export default function AdminActivityAudit({ embedded = false }: AdminActivityAu
                     setSelectedLog(null);
                 }}
                 scrollable
-                className="audit-modal-panel flex flex-col w-full max-w-3xl max-h-[90vh] max-h-[90dvh] overflow-hidden rounded-xl bg-white shadow-2xl border border-slate-200"
+                className="audit-modal-panel flex flex-col w-full max-w-3xl max-h-[90vh] max-h-[90dvh] overflow-hidden rounded-xl bg-white shadow-2xl"
                 ariaLabel="Activity Audit Details"
             >
                 {/* Fixed Header */}
-                <div className="audit-modal-header shrink-0 flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-white">
+                <div className="audit-modal-header shrink-0 flex items-center justify-between px-6 py-4 bg-[var(--surface-tint)]">
                     <div>
                         <h3 className="audit-modal-title text-lg font-bold text-slate-900 flex items-center gap-2">
                             <FiActivity className="text-blue-600" /> Activity Audit Record Details
@@ -641,7 +641,7 @@ export default function AdminActivityAudit({ embedded = false }: AdminActivityAu
 
                             <div className="mb-4">
                                 <span className="audit-modal-item__label">Description</span>
-                                <p className="mt-1 text-sm text-slate-800 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                                <p className="mt-1 text-sm text-slate-800 bg-[var(--surface-subtle)] p-3 rounded-lg">
                                     {selectedLog.description}
                                 </p>
                             </div>
@@ -706,7 +706,7 @@ export default function AdminActivityAudit({ embedded = false }: AdminActivityAu
                 </div>
 
                 {/* Fixed Footer */}
-                <div className="audit-modal-footer shrink-0 flex items-center justify-between px-6 py-3.5 bg-slate-50 border-t border-slate-200">
+                <div className="audit-modal-footer shrink-0 flex items-center justify-between px-6 py-3.5 bg-[var(--surface-tint)]">
                     <span className="audit-modal-footer-meta text-xs text-slate-500 font-mono">
                         {selectedLog ? `Entry #${selectedLog.id} • ${selectedLog.status.toUpperCase()}` : ""}
                     </span>
@@ -716,7 +716,7 @@ export default function AdminActivityAudit({ embedded = false }: AdminActivityAu
                             setModalOpen(false);
                             setSelectedLog(null);
                         }}
-                        className="audit-modal-btn-close px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition shadow-sm"
+                        className="audit-modal-btn-close px-4 py-2 text-sm font-medium text-slate-700 bg-[var(--surface-subtle)] rounded-lg hover:bg-[var(--surface-subtle-hover)] transition"
                     >
                         Close
                     </button>

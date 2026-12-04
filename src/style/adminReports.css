@@ -6,7 +6,7 @@
 
 /* ---------- Card & header ---------- */
 .reports__card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-xl);
 }
 
@@ -27,8 +27,8 @@
 
 /* ---------- Filter toolbar ---------- */
 .reports__toolbar {
-  border-bottom: 1px solid var(--neutral-border);
-  background: var(--surface-white);
+  border-bottom: none;
+  background: var(--surface-tint);
 }
 
 .reports__field-label {
@@ -36,10 +36,9 @@
 }
 
 .reports__select {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--text-input);
-  background: var(--surface-white);
-  box-shadow: var(--shadow-sm);
+  background-color: var(--surface-white);
   outline: none;
   font-family: var(--font-sans);
   cursor: pointer;
@@ -49,30 +48,29 @@
   background-repeat: no-repeat;
   background-position: right 0.65rem center;
   padding-right: 2.25rem;
-  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  transition: background-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .reports__select:hover {
-  border-color: var(--primary-light);
+  background-color: var(--surface-subtle);
 }
 
 .reports__select:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px var(--primary-light);
+  background-color: var(--surface-white);
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 /* ---------- Report type cards ---------- */
 .reports__type {
-  border: 1px solid var(--neutral-border);
-  border-radius: var(--radius-lg);
-  background: var(--surface-white);
+  border: none;
+  border-radius: var(--radius-xl);
+  background: var(--surface-tint);
   cursor: pointer;
-  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), background var(--transition-base);
+  transition: box-shadow var(--transition-base), transform var(--transition-base), background var(--transition-base);
 }
 
 .reports__type:hover {
-  border-color: var(--primary);
-  box-shadow: var(--shadow-md);
+  background: var(--primary-light);
   transform: translateY(-2px);
 }
 
@@ -81,9 +79,8 @@
 }
 
 .reports__type--active {
-  border-color: var(--primary);
-  background: var(--accent-light);
-  box-shadow: 0 0 0 3px var(--primary-light);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 .reports__type-icon {
@@ -115,39 +112,40 @@
 }
 
 .reports__generate {
-  border: 1px solid var(--neutral-border);
+  border: none;
   color: var(--primary-dark);
   background: var(--surface-white);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .reports__generate:hover {
-  border-color: var(--primary);
   color: var(--text-on-dark);
-  background: var(--gradient-brand);
+  background: var(--primary);
 }
 
 .reports__generate:focus-visible,
 .reports__type:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
 /* ---------- Preview table ---------- */
 .reports__preview {
-  border: 1px solid var(--neutral-border);
-  border-radius: var(--radius-lg);
+  border: none;
+  border-radius: var(--radius-xl);
+  background: var(--surface-tint);
+  overflow: hidden;
 }
 
 .reports__preview-head {
-  border-bottom: 1px solid var(--neutral-border);
+  border-bottom: none;
 }
 
 .reports__preview-badge {
   color: var(--primary-dark);
-  background: var(--neutral-border);
+  background: var(--surface-subtle);
 }
 
 .reports__table th {
@@ -155,14 +153,14 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted);
-  background: var(--surface-bg);
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-subtle);
+  border-bottom: none;
   white-space: nowrap;
 }
 
 .reports__table td {
   color: var(--text-body);
-  border-bottom: 1px solid var(--neutral-border);
+  border-bottom: none;
   vertical-align: middle;
 }
 
@@ -232,30 +230,27 @@
 }
 
 .reports__btn--ghost {
-  border: 1px solid var(--neutral-border);
+  border: none;
   color: var(--primary-dark);
-  background: var(--surface-white);
+  background: var(--surface-subtle);
   box-shadow: none;
 }
 
 .reports__btn--ghost:hover {
-  border-color: var(--primary);
-  background: var(--surface-bg);
+  background: var(--primary-light);
   filter: none;
 }
 
 /* ---------- Recent reports ---------- */
 .reports__recent-row {
-  border: 1px solid var(--neutral-border);
-  border-radius: var(--radius-md);
-  background: var(--surface-white);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--surface-tint);
+  transition: background var(--transition-fast);
 }
 
 .reports__recent-row:hover {
-  border-color: var(--primary);
-  background: var(--accent-light);
-  box-shadow: var(--shadow-sm);
+  background: var(--primary-light);
 }
 
 .reports__recent-icon {
@@ -281,15 +276,15 @@
 
 .reports__recent-download {
   color: var(--primary-dark);
-  border: 1px solid var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .reports__recent-download:hover {
-  border-color: var(--primary);
-  background: var(--surface-bg);
+  color: var(--text-on-dark);
+  background: var(--primary);
 }
 
 /* ---------- Empty placeholder panel ---------- */

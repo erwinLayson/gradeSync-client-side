@@ -129,7 +129,7 @@ export default function DeveloperFeatures() {
 
             {/* ==================== Search + list ==================== */}
             <div className="analytics__card section overflow-hidden">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--surface-tint)] p-5">
                     <div className="min-w-0">
                         <h4 className="text-sm font-bold text-neutral-800">System features</h4>
                         <p className="mt-0.5 text-[0.75rem] text-neutral-500">
@@ -144,7 +144,7 @@ export default function DeveloperFeatures() {
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
                             placeholder="Search by name or key…"
-                            className="developer-search w-56 rounded-lg border py-2 pl-9 pr-3 text-sm"
+                            className="developer-search w-56 rounded-lg py-2 pl-9 pr-3 text-sm"
                             aria-label="Search features by name or key"
                         />
                     </label>
@@ -154,7 +154,7 @@ export default function DeveloperFeatures() {
                     {loading ? (
                         <div className="grid grid-cols-1 gap-3">
                             {Array.from({ length: 3 }).map((_, index) => (
-                                <div key={index} className="flex items-center gap-4 rounded-xl border border-[var(--neutral-border)] p-4">
+                                <div key={index} className="flex items-center gap-4 rounded-xl bg-[var(--surface-tint)] p-4">
                                     <SkeletonLine width="2.75rem" height="2.75rem" radius="0.75rem" />
                                     <div className="min-w-0 flex-1">
                                         <SkeletonLine width="30%" height="0.875rem" />
@@ -181,7 +181,7 @@ export default function DeveloperFeatures() {
                                 return (
                                     <li
                                         key={feature.key}
-                                        className={`developer-feature flex flex-wrap items-center gap-4 rounded-xl border border-[var(--neutral-border)] p-4 ${enabled ? "" : "developer-feature--disabled"}`}
+                                        className={`developer-feature flex flex-wrap items-center gap-4 rounded-xl p-4 ${enabled ? "" : "developer-feature--disabled"}`}
                                     >
                                         <span className="developer-feature__icon inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg" aria-hidden="true">
                                             <FiServer />

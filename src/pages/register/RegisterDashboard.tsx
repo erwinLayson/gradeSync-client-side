@@ -99,7 +99,7 @@ export default function RegisterDashboard() {
             <button
               type="button"
               onClick={() => void refetch()}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:border-[#176B3A] hover:text-[#176B3A]"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-4 py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:bg-[var(--primary-light)] hover:text-[#176B3A]"
             >
               <FiRefreshCw aria-hidden="true" />
               Retry
@@ -135,7 +135,7 @@ export default function RegisterDashboard() {
             type="button"
             onClick={() => void refetch()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-xs transition-colors hover:border-[#176B3A] hover:text-[#176B3A] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-[var(--primary-light)] hover:text-[#176B3A] disabled:opacity-50"
             title="Refresh dashboard data"
           >
             <FiRefreshCw className={loading ? "animate-spin" : ""} aria-hidden="true" />
@@ -431,7 +431,7 @@ export default function RegisterDashboard() {
                 directly through the student-specific record workflow.
               </p>
 
-              <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
+              <div className="mt-4 rounded-lg bg-[var(--surface-tint)] p-3 text-xs leading-relaxed text-slate-600">
                 <span className="font-bold text-slate-800">Workflow Note:</span>
                 <p className="mt-1">
                   Open any learner in <span className="font-semibold">Student Records</span> and
@@ -451,7 +451,7 @@ export default function RegisterDashboard() {
 
             <button
               type="button"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 shadow-2xs transition-colors hover:border-[#176B3A] hover:text-[#176B3A]"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-4 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:bg-[var(--primary-light)] hover:text-[#176B3A]"
               onClick={() => navigate("/register/students")}
             >
               <span>Go to Student Records</span>

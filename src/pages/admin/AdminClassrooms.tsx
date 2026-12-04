@@ -602,7 +602,7 @@ return (
             <div className="flex items-center gap-2">
                 <button
                     type="button"
-                    className="classrooms__back inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-semibold"
+                    className="classrooms__back inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
                     onClick={() => (
                         setSelectedClassroom(null),
                         setClassroomFacultiesWithSubject(null),
@@ -618,7 +618,7 @@ return (
             <div className="flex items-center gap-2">
                 <button
                     type="button"
-                    className="classrooms__back inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-semibold"
+                    className="classrooms__back inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
                     onClick={() => setSelectedGradeLevel(null)}
                     aria-label="Back to all grade levels"
                 >
@@ -647,7 +647,7 @@ return (
 
                 <button
                     type="button"
-                    className="classrooms__refresh inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-semibold"
+                    className="classrooms__refresh inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
                     onClick={() => refetchClassroom()}
                     aria-label="Refresh classroom list"
                 >
@@ -678,7 +678,7 @@ return (
 
                 <button
                     type="button"
-                    className="classrooms__refresh inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-semibold"
+                    className="classrooms__refresh inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
                     onClick={() => refetchClassroom()}
                     aria-label="Refresh classroom list"
                 >
@@ -699,7 +699,7 @@ return (
                     {gradeLevelGroups.map((group) => (
                         <article
                             key={group.gradeLevel}
-                            className="classrooms__grade-card flex cursor-pointer flex-col overflow-hidden rounded-xl border"
+                            className="classrooms__grade-card flex cursor-pointer flex-col overflow-hidden rounded-xl"
                             onClick={() => setSelectedGradeLevel(group.gradeLevel)}
                             role="button"
                             tabIndex={0}
@@ -752,7 +752,7 @@ return (
                                     </div>
                                 </div>
 
-                                <div className="classrooms__grade-card-footer mt-4 flex items-center justify-between border-t pt-3 text-xs font-semibold">
+                                <div className="classrooms__grade-card-footer mt-4 flex items-center justify-between pt-3 text-xs font-semibold">
                                     <span className="classrooms__grade-cta">View Sections</span>
                                     <FiChevronRight className="classrooms__grade-cta-arrow text-sm" aria-hidden="true" />
                                 </div>
@@ -777,7 +777,7 @@ return (
             {classroomsInSelectedGrade && classroomsInSelectedGrade.length > 0 ? (
                 <div className="classrooms__grid grid grid-cols-1 gap-4 p-6 sm:grid-cols-2">
                     {classroomsInSelectedGrade.map((classroom) => (
-                        <article className="classrooms__item flex cursor-pointer flex-col overflow-hidden rounded-xl border" key={classroom.id} id={String(classroom.id)} onClick={handleSelectedClassroom}>
+                        <article className="classrooms__item flex cursor-pointer flex-col overflow-hidden rounded-xl" key={classroom.id} id={String(classroom.id)} onClick={handleSelectedClassroom}>
                             <div className="classrooms__item-head flex items-start justify-between gap-3 p-5 pb-4">
                                 <div className="classrooms__item-heading min-w-0">
                                     <span className="classrooms__item-eyebrow text-[0.625rem] font-bold uppercase tracking-[0.12em]">Grade {classroom.gradeLevel}</span>
@@ -923,32 +923,32 @@ return (
                         </p>
                     </div>
                 </div>
-                <div className="classrooms__details-badge flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-3.5 py-2.5">
+                <div className="classrooms__details-badge flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-3.5 py-2.5">
                     <span className="classrooms__details-badge-count text-[1.375rem] font-bold leading-none">{selectedClassroom.students?.length ?? 0}</span>
                     <span className="classrooms__details-badge-label text-[0.625rem] font-bold uppercase tracking-[0.08em]">Enrolled</span>
                 </div>
             </div>
 
             {/*=================== Quick stats ===================*/}
-            <div className="classrooms__details-stats grid grid-cols-1 gap-3 border-b p-5 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="classrooms__details-stat flex flex-col gap-0.5 rounded-lg border p-3">
+            <div className="classrooms__details-stats grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="classrooms__details-stat flex flex-col gap-0.5 rounded-lg p-3">
                     <span className="classrooms__details-stat-label text-[0.625rem] font-bold uppercase tracking-[0.08em]">Grade Level</span>
                     <span className="classrooms__details-stat-value text-[0.9375rem] font-bold">Grade {selectedClassroom.gradeLevel}</span>
                 </div>
-                <div className="classrooms__details-stat flex flex-col gap-0.5 rounded-lg border p-3">
+                <div className="classrooms__details-stat flex flex-col gap-0.5 rounded-lg p-3">
                     <span className="classrooms__details-stat-label text-[0.625rem] font-bold uppercase tracking-[0.08em]">Classroom ID</span>
                     <span className="classrooms__details-stat-value text-[0.9375rem] font-bold">#{selectedClassroom.id}</span>
                 </div>
-                <div className="classrooms__details-stat flex flex-col gap-0.5 rounded-lg border p-3">
+                <div className="classrooms__details-stat flex flex-col gap-0.5 rounded-lg p-3">
                     <span className="classrooms__details-stat-label text-[0.625rem] font-bold uppercase tracking-[0.08em]">Enrolled Students</span>
                     <span className="classrooms__details-stat-value text-[0.9375rem] font-bold">{selectedClassroom.students?.length ?? 0}</span>
                 </div>
-                <div className="classrooms__details-stat flex flex-col gap-2 rounded-lg border p-3">
+                <div className="classrooms__details-stat flex flex-col gap-2 rounded-lg p-3">
                     <div className="flex items-center justify-between gap-2">
                         <span className="classrooms__details-stat-label text-[0.625rem] font-bold uppercase tracking-[0.08em]">Class Adviser</span>
                         <button
                             type="button"
-                            className="classrooms__adviser-edit inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-[0.6875rem] font-bold"
+                            className="classrooms__adviser-edit inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[0.6875rem] font-bold"
                             onClick={handleAssignAdviserClick}
                             aria-label={selectedClassroom.adviserFullname ? "Change class adviser" : "Assign class adviser"}
                         >
@@ -1114,7 +1114,7 @@ return (
                                     </tbody>
                                 </table>
                         ) : (
-                            <div className="classrooms__students-empty flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-10 text-center">
+                            <div className="classrooms__students-empty flex flex-col items-center justify-center rounded-xl px-6 py-10 text-center">
                                 <span className="classrooms__students-empty-icon inline-flex h-12 w-12 items-center justify-center rounded-full" aria-hidden="true">
                                     <FiUsers />
                                 </span>
@@ -1181,7 +1181,7 @@ return (
                                 </table>
                             </div>
                         ) : (
-                            <div className="classrooms__subjects-empty flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-10 text-center">
+                            <div className="classrooms__subjects-empty flex flex-col items-center justify-center rounded-xl px-6 py-10 text-center">
                                 <span className="classrooms__subjects-empty-icon inline-flex h-12 w-12 items-center justify-center rounded-full" aria-hidden="true">
                                     <FiBookOpen />
                                 </span>
@@ -1252,7 +1252,7 @@ return (
                         <input
                             id="classroom-section"
                             type="text"
-                            className="classrooms-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                            className="classrooms-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                             placeholder="Rizal"
                             autoFocus
                             name="section"
@@ -1267,7 +1267,7 @@ return (
                             type="number"
                             min={1}
                             max={12}
-                            className="classrooms-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                            className="classrooms-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                             placeholder="7"
                             name="gradeLevel"
                             onChange={handleNewClassroomInputChangeEvent}
@@ -1292,7 +1292,7 @@ return (
                         {subjectsNotInClass && subjectsNotInClass.length > 0 ? (
                             <div className="classrooms-subject-picker__grid flex min-h-0 flex-1 flex-col gap-2.5 overflow-x-hidden overflow-y-auto pr-1">
                                 {subjectsNotInClass.map((st) => (
-                                    <div key={st.subjectId} className="classrooms-subject-picker__field rounded-lg border">
+                                    <div key={st.subjectId} className="classrooms-subject-picker__field rounded-lg">
                                         <label className="classrooms-subject-picker__label relative flex cursor-pointer items-center gap-2.5 p-2.5 text-sm" htmlFor={`add-subject-${st.subjectId}`}>
                                             <input
                                                 type="checkbox"
@@ -1312,11 +1312,11 @@ return (
                                         </label>
 
                                         {selectedSubjectIds.includes(st.subjectId) && (
-                                            <div className="classrooms-subject-picker__faculties border-t border-dashed px-3 pb-3 pt-2.5" aria-live="polite">
+                                            <div className="classrooms-subject-picker__faculties px-3 pb-3 pt-2.5" aria-live="polite">
                                                 <div className="classrooms-subject-picker__faculties-head flex items-center justify-between gap-2">
                                                     <span className="classrooms-subject-picker__faculties-title text-[0.6875rem] font-bold uppercase tracking-[0.08em]">Assign faculty</span>
                                                     {st.faculties.length > 0 && (
-                                                        <span className="classrooms-subject-picker__faculties-count shrink-0 rounded-full border px-2 py-0.5 text-[0.6875rem] font-bold">
+                                                        <span className="classrooms-subject-picker__faculties-count shrink-0 rounded-full px-2 py-0.5 text-[0.6875rem] font-bold">
                                                             {st.faculties.length} faculty{st.faculties.length === 1 ? "" : "s"}
                                                         </span>
                                                     )}
@@ -1327,7 +1327,7 @@ return (
                                                         {st.faculties.map((t) => (
                                                             <label
                                                                 key={t.facultyId}
-                                                                className="classrooms-subject-picker__faculty-option relative flex cursor-pointer items-center gap-2.5 rounded-lg border p-2"
+                                                                className="classrooms-subject-picker__faculty-option relative flex cursor-pointer items-center gap-2.5 rounded-lg p-2"
                                                                 htmlFor={`add-subject-faculty-${st.subjectId}-${t.facultyId}`}
                                                             >
                                                                 <input
@@ -1345,7 +1345,7 @@ return (
                                                         ))}
                                                     </div>
                                                 ) : (
-                                                    <p className="classrooms-subject-picker__faculties-empty mt-2 rounded-lg border border-dashed bg-white p-2 text-xs">
+                                                    <p className="classrooms-subject-picker__faculties-empty mt-2 rounded-lg bg-[var(--surface-tint)] p-2 text-xs">
                                                         No faculties are currently teaching this subject.
                                                     </p>
                                                 )}
@@ -1355,7 +1355,7 @@ return (
                                 ))}
                             </div>
                         ) : (
-                            <div className="classrooms-subject-picker__empty flex flex-col items-center justify-center rounded-xl border border-dashed px-4 py-8 text-center">
+                            <div className="classrooms-subject-picker__empty flex flex-col items-center justify-center rounded-xl px-4 py-8 text-center">
                                 <span className="classrooms-subject-picker__empty-icon inline-flex h-12 w-12 items-center justify-center rounded-full" aria-hidden="true">
                                     <FiBookOpen />
                                 </span>
@@ -1381,7 +1381,7 @@ return (
                         {allFaculties && allFaculties.length > 0 ? (
                             <div className="classrooms-subject-picker__grid flex min-h-0 flex-1 flex-col gap-2.5 overflow-x-hidden overflow-y-auto pr-1">
                                 {/* Explicit "no adviser" option — radios cannot be deselected by clicking again */}
-                                <div className={`classrooms-subject-picker__field rounded-lg border ${adviserSelection === null ? "classrooms-subject-picker__field--selected" : ""}`}>
+                                <div className={`classrooms-subject-picker__field rounded-lg ${adviserSelection === null ? "classrooms-subject-picker__field--selected" : ""}`}>
                                     <label className="classrooms-subject-picker__label relative flex cursor-pointer items-center gap-2.5 p-2.5 text-sm" htmlFor="assign-adviser-none">
                                         <input
                                             type="radio"
@@ -1408,7 +1408,7 @@ return (
                                     const takenSection = adviserTakenBy[faculty.id];
                                     const isTaken = takenSection !== undefined;
                                     return (
-                                        <div key={faculty.id} className={`classrooms-subject-picker__field rounded-lg border ${isCurrent ? "classrooms-subject-picker__field--selected" : ""} ${isTaken ? "classrooms-subject-picker__field--taken" : ""}`}>
+                                        <div key={faculty.id} className={`classrooms-subject-picker__field rounded-lg ${isCurrent ? "classrooms-subject-picker__field--selected" : ""} ${isTaken ? "classrooms-subject-picker__field--taken" : ""}`}>
                                             <label className={`classrooms-subject-picker__label relative flex cursor-pointer items-center gap-2.5 p-2.5 text-sm ${isTaken ? "classrooms-subject-picker__label--taken" : ""}`} htmlFor={`assign-adviser-${faculty.id}`}>
                                                 <input
                                                     type="radio"
@@ -1440,7 +1440,7 @@ return (
                                 })}
                             </div>
                         ) : allFaculties !== null ? (
-                            <div className="classrooms-subject-picker__empty flex flex-col items-center justify-center rounded-xl border border-dashed px-4 py-8 text-center">
+                            <div className="classrooms-subject-picker__empty flex flex-col items-center justify-center rounded-xl px-4 py-8 text-center">
                                 <span className="classrooms-subject-picker__empty-icon inline-flex h-12 w-12 items-center justify-center rounded-full" aria-hidden="true">
                                     <FiUserCheck />
                                 </span>
@@ -1448,7 +1448,7 @@ return (
                                 <p className="classrooms-subject-picker__empty-text mt-1 text-[0.8125rem]">Create a faculty record before assigning a class adviser.</p>
                             </div>
                         ) : (
-                            <div className="classrooms-subject-picker__empty flex flex-col items-center justify-center rounded-xl border border-dashed px-4 py-8 text-center">
+                            <div className="classrooms-subject-picker__empty flex flex-col items-center justify-center rounded-xl px-4 py-8 text-center">
                                 <p className="classrooms-subject-picker__empty-title mt-3 text-sm font-bold">Loading faculties…</p>
                             </div>
                         )}
@@ -1470,7 +1470,7 @@ return (
                         {subjectFaculties && subjectFaculties.length > 0 ? (
                             <div className="classrooms-subject-picker__grid flex min-h-0 flex-1 flex-col gap-2.5 overflow-x-hidden overflow-y-auto pr-1">
                                 {subjectFaculties.map((st) => (
-                                    <div key={st.facultyId} className="classrooms-subject-picker__field rounded-lg border">
+                                    <div key={st.facultyId} className="classrooms-subject-picker__field rounded-lg">
                                         <label className="classrooms-subject-picker__label relative flex cursor-pointer items-center gap-2.5 p-2.5 text-sm" htmlFor={`edit-faculty-${st.facultyId}`}>
                                           <input
                                               type="radio"
@@ -1496,7 +1496,7 @@ return (
                                 ))}
                             </div>
                         ) : (
-                            <div className="classrooms-subject-picker__empty flex flex-col items-center justify-center rounded-xl border border-dashed px-4 py-8 text-center">
+                            <div className="classrooms-subject-picker__empty flex flex-col items-center justify-center rounded-xl px-4 py-8 text-center">
                                 <span className="classrooms-subject-picker__empty-icon inline-flex h-12 w-12 items-center justify-center rounded-full" aria-hidden="true">
                                     <FiUserPlus />
                                 </span>
@@ -1511,8 +1511,8 @@ return (
                     <p className="classrooms-form__hint px-6 text-[0.75rem]">The adviser will be removed — no adviser will be assigned to this classroom.</p>
                 )}
 
-                <footer className="classrooms-form__footer mt-6 flex shrink-0 justify-end gap-3 border-t pt-5">
-                    <button type="button" className="classrooms-form__cancel rounded-lg border px-4 py-2.5 text-sm font-semibold" onClick={handleModalClose}>
+                <footer className="classrooms-form__footer mt-6 flex shrink-0 justify-end gap-3 pt-5">
+                    <button type="button" className="classrooms-form__cancel rounded-lg px-4 py-2.5 text-sm font-semibold" onClick={handleModalClose}>
                         Cancel
                     </button>
                     <button type="submit" className="classrooms-form__submit inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold" disabled={assigningAdviser}>

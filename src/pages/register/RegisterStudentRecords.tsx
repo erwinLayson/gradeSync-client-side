@@ -431,10 +431,10 @@ export default function RegisterStudentRecords() {
 
             {(!activeYear || !selectedYear || String(activeYear.id) !== String(selectedYear.id)) && (
                 <div
-                    className={`flex flex-wrap items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${
+                    className={`flex flex-wrap items-start justify-between gap-3 rounded-xl px-4 py-3 text-sm ${
                         !activeYear
-                            ? "border-amber-300 bg-amber-50 text-amber-900"
-                            : "border-blue-200 bg-blue-50 text-blue-900"
+                            ? "bg-amber-50 text-amber-900"
+                            : "bg-blue-50 text-blue-900"
                     }`}
                     role="status"
                 >
@@ -677,7 +677,7 @@ export default function RegisterStudentRecords() {
                                             return (
                                                 <tr
                                                     key={`class-${group.classId}`}
-                                                    className="sub-matrix-row border-b-2 border-slate-200 dark:border-slate-800"
+                                                    className="sub-matrix-row"
                                                 >
                                                     <td className="sub-col-matrix-class px-4 py-3 font-bold text-slate-900 dark:text-slate-100">
                                                         <div className="flex flex-col">
@@ -718,14 +718,14 @@ export default function RegisterStudentRecords() {
                                                     key={`subj-${subj.classSubjectId}`}
                                                     className={`sub-matrix-row ${
                                                         isLastSubject
-                                                            ? "border-b-2 border-slate-300 dark:border-slate-700"
-                                                            : "border-b border-slate-100 dark:border-slate-800/60"
+                                                            ? ""
+                                                            : ""
                                                     }`}
                                                 >
                                                     {idx === 0 && (
                                                         <td
                                                             rowSpan={group.subjects.length}
-                                                            className="sub-col-matrix-class px-4 py-3 align-top font-bold text-slate-900 dark:text-slate-100 border-r border-slate-200 dark:border-slate-800"
+                                                            className="sub-col-matrix-class px-4 py-3 align-top font-bold text-slate-900 dark:text-slate-100"
                                                         >
                                                             <div className="flex flex-col sticky top-12">
                                                                 <span className="text-sm font-bold text-slate-900 dark:text-white">
@@ -742,7 +742,7 @@ export default function RegisterStudentRecords() {
                                                     {idx === 0 && (
                                                         <td
                                                             rowSpan={group.subjects.length}
-                                                            className="sub-col-matrix-grade px-3 py-3 align-top text-center text-slate-700 dark:text-slate-300 font-medium border-r border-slate-200 dark:border-slate-800"
+                                                            className="sub-col-matrix-grade px-3 py-3 align-top text-center text-slate-700 dark:text-slate-300 font-medium"
                                                         >
                                                             <div className="sticky top-12">
                                                                 <span className="inline-block px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
@@ -812,7 +812,7 @@ export default function RegisterStudentRecords() {
             </PageSection>
 
             {/* ==================== Admin Locking Notice ==================== */}
-            <div className="tracker__notice mt-4 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/60 p-3 text-xs text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-amber-300">
+            <div className="tracker__notice mt-4 flex items-center gap-2 rounded-xl bg-amber-50/70 p-3 text-xs text-amber-800 dark:bg-amber-950/20 dark:text-amber-300">
                 <FiAlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                 <span>
                     The administrator can lock grade submissions from the Settings page to prevent faculties from submitting student records.
@@ -826,11 +826,11 @@ export default function RegisterStudentRecords() {
                 labelledById="subject-tracker-modal-title"
                 scrollable
                 maxWidth="max-w-[48rem]"
-                className="tracker__modal-panel w-full rounded-2xl border border-[var(--neutral-border)] bg-white shadow-2xl dark:bg-slate-900 dark:border-slate-800"
+                className="tracker__modal-panel w-full rounded-2xl bg-white shadow-2xl dark:bg-slate-900"
             >
                 {subjectDrilldown && (
                     <div className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" role="document">
-                        <header className="tracker__modal-header shrink-0 flex items-start justify-between gap-4 p-6 pb-4 border-b border-[var(--neutral-border)] dark:border-slate-800">
+                        <header className="tracker__modal-header shrink-0 flex items-start justify-between gap-4 bg-[var(--surface-tint)] p-6 pb-4 dark:bg-slate-800/40">
                             <div className="tracker__modal-heading min-w-0">
                                 <span className="tracker__modal-eyebrow text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-emerald-700 dark:text-emerald-400">
                                     {subjectDrilldown.row.classSection} &middot; Grade {subjectDrilldown.row.classGradeLevel} &middot; Quarter {subjectDrilldown.quarter}
@@ -881,10 +881,10 @@ export default function RegisterStudentRecords() {
                                         No students enrolled in this subject for this quarter.
                                     </div>
                                 ) : (
-                                    <div className="tracker__modal-table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                                    <div className="tracker__modal-table-wrap overflow-x-auto rounded-xl">
                                         <table className="tracker__modal-table w-full border-collapse text-sm">
                                             <thead>
-                                                <tr className="bg-slate-50 text-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
+                                                <tr className="bg-[var(--surface-subtle)] text-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
                                                     <th className="px-4 py-2.5 text-left text-[0.6875rem] font-semibold uppercase tracking-[0.06em]">
                                                         Student
                                                     </th>
@@ -899,7 +899,7 @@ export default function RegisterStudentRecords() {
                                                     </th>
                                                 </tr>
                                             </thead>
-                                            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                                            <tbody>
                                                 {subjectDrilldown.data.students.map((student) => {
                                                     const isSubmitted = student.status === "submitted" || Boolean(student.isFrozen);
                                                     return (
@@ -947,11 +947,11 @@ export default function RegisterStudentRecords() {
                             )}
                         </div>
 
-                        <footer className="shrink-0 flex items-center justify-end gap-3 p-4 px-6 border-t border-[var(--neutral-border)] bg-neutral-50 dark:border-slate-800 dark:bg-slate-900">
+                        <footer className="shrink-0 flex items-center justify-end gap-3 p-4 px-6 bg-[var(--surface-tint)] dark:bg-slate-900">
                             <button
                                 type="button"
                                 onClick={() => setSubjectDrilldown(null)}
-                                className="rounded-lg border px-4 py-2 text-sm font-semibold hover:bg-neutral-100 dark:border-slate-700 dark:hover:bg-slate-800"
+                                className="rounded-lg bg-[var(--surface-subtle)] px-4 py-2 text-sm font-semibold hover:bg-[var(--surface-subtle-hover)] dark:bg-slate-800 dark:hover:bg-slate-700"
                             >
                                 Close
                             </button>

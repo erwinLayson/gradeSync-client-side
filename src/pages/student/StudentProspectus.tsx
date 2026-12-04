@@ -124,7 +124,7 @@ export default function StudentProspectus() {
 
             {/* ==================== Quick stats ==================== */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="student-prospectus__stat flex items-center gap-3 rounded-xl border p-4">
+                <div className="student-prospectus__stat flex items-center gap-3 rounded-xl p-4">
                     <span className="student-prospectus__stat-icon student-prospectus__stat-icon--green inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" aria-hidden="true">
                         <FiCalendar />
                     </span>
@@ -138,7 +138,7 @@ export default function StudentProspectus() {
                     </div>
                 </div>
 
-                <div className="student-prospectus__stat flex items-center gap-3 rounded-xl border p-4">
+                <div className="student-prospectus__stat flex items-center gap-3 rounded-xl p-4">
                     <span className="student-prospectus__stat-icon student-prospectus__stat-icon--blue inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" aria-hidden="true">
                         <FiBookOpen />
                     </span>
@@ -152,7 +152,7 @@ export default function StudentProspectus() {
                     </div>
                 </div>
 
-                <div className="student-prospectus__stat flex items-center gap-3 rounded-xl border p-4">
+                <div className="student-prospectus__stat flex items-center gap-3 rounded-xl p-4">
                     <span className="student-prospectus__stat-icon student-prospectus__stat-icon--amber inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" aria-hidden="true">
                         <FiAward />
                     </span>
@@ -166,7 +166,7 @@ export default function StudentProspectus() {
                     </div>
                 </div>
 
-                <div className="student-prospectus__stat flex items-center gap-3 rounded-xl border p-4">
+                <div className="student-prospectus__stat flex items-center gap-3 rounded-xl p-4">
                     <span className="student-prospectus__stat-icon student-prospectus__stat-icon--violet inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" aria-hidden="true">
                         <FiUsers />
                     </span>

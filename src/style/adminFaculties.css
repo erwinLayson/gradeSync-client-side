@@ -12,13 +12,13 @@
 
 /* ---------- Card ---------- */
 .faculties__card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-xl);
 }
 
 /* ---------- Card header ---------- */
 .faculties__header {
-  border-bottom: 1px solid var(--neutral-border);
+  border-bottom: none;
 }
 
 .faculties__title {
@@ -62,17 +62,16 @@
 }
 
 .faculties__refresh {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--primary-dark);
-  background: var(--surface-white);
+  background: var(--surface-subtle);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 
 .faculties__refresh:hover {
-  border-color: var(--primary);
-  background: var(--surface-bg);
+  background: var(--primary-light);
 }
 
 .faculties__refresh:active {
@@ -168,18 +167,16 @@
 
 /* ---------- Back to list button ---------- */
 .faculties__back {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--primary-dark);
-  background: var(--surface-white);
+  background: var(--surface-subtle);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast),
-    transform var(--transition-fast);
+  transition: background var(--transition-fast), transform var(--transition-fast);
 }
 
 .faculties__back:hover {
-  border-color: var(--primary);
-  background: var(--surface-bg);
+  background: var(--primary-light);
 }
 
 .faculties__back:active {
@@ -243,12 +240,12 @@
 
 /* Quick stats */
 .faculties__stats {
-  border-bottom: 1px solid var(--neutral-border);
+  border-bottom: none;
 }
 
 .faculties__stat {
-  border-color: var(--neutral-border);
-  background: var(--surface-bg);
+  border: none;
+  background: var(--surface-tint);
 }
 
 .faculties__stat-label {
@@ -314,7 +311,7 @@
 }
 
 .faculties-modal__header {
-  border-bottom: 1px solid var(--neutral-border);
+  border-bottom: none;
 }
 
 .faculties-modal__eyebrow {
@@ -381,13 +378,12 @@
 }
 
 .faculties-form__input {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--text-input);
-  background: var(--surface-white);
-  box-shadow: var(--shadow-sm);
+  background: var(--surface-subtle);
   outline: none;
   font-family: var(--font-sans);
-  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  transition: background var(--transition-base), box-shadow var(--transition-base);
 }
 
 .faculties-form__input::placeholder {
@@ -395,12 +391,12 @@
 }
 
 .faculties-form__input:hover {
-  border-color: var(--primary-light);
+  background: var(--surface-subtle-hover);
 }
 
 .faculties-form__input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px var(--primary-light);
+  background: var(--surface-white);
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 select.faculties-form__input {
@@ -413,21 +409,20 @@ select.faculties-form__input {
 }
 
 .faculties-form__footer {
-  border-top: 1px solid var(--neutral-border);
+  border-top: none;
 }
 
 .faculties-form__cancel {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--text-body);
-  background: var(--surface-white);
+  background: var(--surface-subtle);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 
 .faculties-form__cancel:hover {
-  border-color: var(--primary-light);
-  background: var(--surface-bg);
+  background: var(--surface-subtle-hover);
 }
 
 .faculties-form__cancel:focus-visible {

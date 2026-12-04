@@ -372,7 +372,7 @@ return (
             description={selectedSubject ? `Viewing details for ${selectedSubject.name}` : "Manage school subjects and assigned faculties."}
             actions={
                 selectedSubject ? (
-                    <button onClick={() => setSelectedSubject(null)} className="subjects__back inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-semibold" aria-label="Back to subject list">
+                    <button onClick={() => setSelectedSubject(null)} className="subjects__back inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold" aria-label="Back to subject list">
                         <FiArrowLeft /> <span className="text-sm font-bold">Back to List</span>
                     </button>
                 ) : (
@@ -395,7 +395,7 @@ return (
                         </button>
                         <button
                             type="button"
-                            className="subjects__refresh inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-semibold"
+                            className="subjects__refresh inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
                             onClick={() => fetchSubjects()}
                             aria-label="Refresh subject list"
                         >
@@ -414,7 +414,7 @@ return (
                     {subjects && subjects.length > 0 ? (
                         <div className="subjects__grid grid grid-cols-1 gap-4 p-6 sm:grid-cols-2">
                             {subjects.map((subject) => (
-                                <article className="subjects__item flex cursor-pointer flex-col overflow-hidden rounded-xl border" key={subject.id} id={String(subject.id)} onClick={handleSelectedSubject} tabIndex={0} aria-label={`View details for ${subject.name}`}>
+                                <article className="subjects__item flex cursor-pointer flex-col overflow-hidden rounded-xl" key={subject.id} id={String(subject.id)} onClick={handleSelectedSubject} tabIndex={0} aria-label={`View details for ${subject.name}`}>
                                     <div className="subjects__item-head flex items-start justify-between gap-3 p-5 pb-4">
                                         <div className="subjects__item-heading min-w-0">
                                             <span className="subjects__item-eyebrow text-[0.625rem] font-bold uppercase tracking-[0.12em]">Subject</span>
@@ -505,23 +505,23 @@ return (
                                 </p>
                             </div>
                         </div>
-                        <div className="subjects__details-badge flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-3.5 py-2.5">
+                        <div className="subjects__details-badge flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-3.5 py-2.5">
                             <span className="subjects__details-badge-count text-[1.375rem] font-bold leading-none">{selectedSubject.faculties?.length ?? 0}</span>
                             <span className="subjects__details-badge-label text-[0.625rem] font-bold uppercase tracking-[0.08em]">Faculties</span>
                         </div>
                     </div>
 
                     {/* Quick stats */}
-                    <div className="subjects__details-stats grid grid-cols-1 gap-3 border-b p-5 sm:grid-cols-3">
-                        <div className="subjects__details-stat flex flex-col gap-0.5 rounded-lg border p-3">
+                    <div className="subjects__details-stats grid grid-cols-1 gap-3 p-5 sm:grid-cols-3">
+                        <div className="subjects__details-stat flex flex-col gap-0.5 rounded-lg p-3">
                             <span className="subjects__details-stat-label text-[0.625rem] font-bold uppercase tracking-[0.08em]">Subject Code</span>
                             <span className="subjects__details-stat-value text-[0.9375rem] font-bold">{selectedSubject.code}</span>
                         </div>
-                        <div className="subjects__details-stat flex flex-col gap-0.5 rounded-lg border p-3">
+                        <div className="subjects__details-stat flex flex-col gap-0.5 rounded-lg p-3">
                             <span className="subjects__details-stat-label text-[0.625rem] font-bold uppercase tracking-[0.08em]">Units</span>
                             <span className="subjects__details-stat-value text-[0.9375rem] font-bold">{selectedSubject.unit}</span>
                         </div>
-                        <div className="subjects__details-stat flex flex-col gap-0.5 rounded-lg border p-3">
+                        <div className="subjects__details-stat flex flex-col gap-0.5 rounded-lg p-3">
                             <span className="subjects__details-stat-label text-[0.625rem] font-bold uppercase tracking-[0.08em]">Subject ID</span>
                             <span className="subjects__details-stat-value text-[0.9375rem] font-bold">#{selectedSubject.id}</span>
                         </div>
@@ -529,7 +529,7 @@ return (
 
                     {/* Components section */}
                     {Boolean(selectedSubject.hasComponents) && selectedSubject.components && selectedSubject.components.length > 0 && (
-                        <section className="subjects__components border-b p-5" aria-label="Sub-components">
+                        <section className="subjects__components p-5" aria-label="Sub-components">
                             <div className="mb-3 flex items-center justify-between">
                                 <div>
                                     <h4 className="text-[0.9375rem] font-bold">Sub-Components</h4>
@@ -625,7 +625,7 @@ return (
                                 </table>
                             </div>
                         ) : (
-                            <div className="subjects__faculties-empty mt-4 flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-10 text-center">
+                            <div className="subjects__faculties-empty mt-4 flex flex-col items-center justify-center rounded-xl px-6 py-10 text-center">
                                 <span className="subjects__faculties-empty-icon inline-flex h-12 w-12 items-center justify-center rounded-full" aria-hidden="true">
                                     <FiUsers />
                                 </span>
@@ -649,7 +649,7 @@ return (
             className="subjects-modal__panel w-full rounded-3xl bg-white shadow-xl"
         >
             <form className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" onSubmit={modalStatus === "create" ? handleCreateModalForm : modalStatus === "edit" ? handleEditModalForm : modalStatus === "assign" ? handleAssignModalForm : undefined} noValidate>
-                <header className="subjects-modal__header shrink-0 flex items-start justify-between gap-4 p-6 pb-4 border-b border-[var(--neutral-border)]">
+                <header className="subjects-modal__header shrink-0 flex items-start justify-between gap-4 p-6 pb-4 bg-[var(--surface-tint)]">
                     {/* Create Subject Heading */}
                     {modalStatus === "create" && (
                         <div className="subjects-modal__heading">
@@ -691,7 +691,7 @@ return (
                                         <input
                                             id="subject-name"
                                             type="text"
-                                            className="subjects-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                            className="subjects-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                             placeholder="Mathematics"
                                             autoFocus
                                             name="name"
@@ -704,7 +704,7 @@ return (
                                         <input
                                             id="subject-code"
                                             type="text"
-                                            className="subjects-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                            className="subjects-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                             placeholder="MATH101"
                                             name="code"
                                             onChange={handleSubjectCreateModalInputChange}
@@ -718,7 +718,7 @@ return (
                                             type="number"
                                             min={1}
                                             max={10}
-                                            className="subjects-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                            className="subjects-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                             placeholder="3"
                                             name="unit"
                                             onChange={handleSubjectCreateModalInputChange}
@@ -728,7 +728,7 @@ return (
                                 </div>
 
                                 {/* Has Components Toggle */}
-                                <div className="subjects-form__field flex items-center gap-3 rounded-lg border p-3">
+                                <div className="subjects-form__field flex items-center gap-3 rounded-lg bg-[var(--surface-tint)] p-3">
                                     <input
                                         type="checkbox"
                                         id="hasComponents"
@@ -746,7 +746,7 @@ return (
 
                                 {/* Components Form */}
                                 {Boolean(newSubject.hasComponents) && (
-                                    <div className="subjects-form__components rounded-lg border p-4">
+                                    <div className="subjects-form__components rounded-lg bg-[var(--surface-tint)] p-4">
                                         <div className="mb-3 flex items-center justify-between">
                                             <h4 className="text-[0.8125rem] font-bold">Sub-Components</h4>
                                             <span className={`text-[0.75rem] font-semibold ${getTotalComponentWeight() === 100 ? 'text-green-600' : 'text-orange-500'}`}>
@@ -767,14 +767,14 @@ return (
                                                             placeholder="Name (e.g., Music)"
                                                             value={comp.name}
                                                             onChange={(e) => handleComponentChange(index, 'name', e.target.value)}
-                                                            className="flex-1 rounded-lg border px-3 py-2 text-sm"
+                                                            className="flex-1 rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-sm focus:bg-white"
                                                         />
                                                         <input
                                                             type="text"
                                                             placeholder="Code (e.g., MAPEH-M)"
                                                             value={comp.code}
                                                             onChange={(e) => handleComponentChange(index, 'code', e.target.value)}
-                                                            className="w-28 rounded-lg border px-3 py-2 text-sm"
+                                                            className="w-28 rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-sm focus:bg-white"
                                                         />
                                                         <input
                                                             type="number"
@@ -783,7 +783,7 @@ return (
                                                             max={100}
                                                             value={comp.weight}
                                                             onChange={(e) => handleComponentChange(index, 'weight', Number(e.target.value))}
-                                                            className="w-16 rounded-lg border px-3 py-2 text-sm"
+                                                            className="w-16 rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-sm focus:bg-white"
                                                         />
                                                         <button
                                                             type="button"
@@ -824,14 +824,14 @@ return (
                                 </div>
 
                                 {unassignedFaculties === null ? (
-                                    <div className="unassign-faculty-form__loading flex items-center justify-center gap-2.5 rounded-xl border border-dashed px-4 py-6 text-[0.8125rem]" aria-busy="true">
+                                    <div className="unassign-faculty-form__loading flex items-center justify-center gap-2.5 rounded-xl px-4 py-6 text-[0.8125rem]" aria-busy="true">
                                         <span className="unassign-faculty-form__loading-spinner h-4 w-4 shrink-0 rounded-full border-2" aria-hidden="true" />
                                         Loading unassigned faculties…
                                     </div>
                                 ) : unassignedFaculties.length > 0 ? (
                                     <div className="unassign-faculty-form__grid grid grid-cols-1 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2">
                                         {unassignedFaculties.map((faculty) => (
-                                            <div key={faculty.id} className="unassign-faculty-form__field rounded-lg border">
+                                            <div key={faculty.id} className="unassign-faculty-form__field rounded-lg">
                                                 <label className="unassign-faculty-form__label flex cursor-pointer items-center gap-2.5 p-2.5 text-sm font-medium">
                                                     <input
                                                         type="checkbox"
@@ -845,7 +845,7 @@ return (
                                         ))}
                                     </div>
                                 ) : (
-                                    <div className="unassign-faculty-form__empty flex flex-col items-center justify-center rounded-xl border border-dashed px-4 py-8 text-center">
+                                    <div className="unassign-faculty-form__empty flex flex-col items-center justify-center rounded-xl px-4 py-8 text-center">
                                         <span className="unassign-faculty-form__empty-icon inline-flex h-12 w-12 items-center justify-center rounded-full" aria-hidden="true">
                                             <FiUsers />
                                         </span>
@@ -858,8 +858,8 @@ return (
 
                         </div>
 
-                        <footer className="subjects-form__footer shrink-0 flex justify-end gap-3 border-t border-[var(--neutral-border)] p-4 px-6 bg-neutral-50">
-                            <button type="button" className="subjects-form__cancel rounded-lg border px-4 py-2.5 text-sm font-semibold" onClick={closeModal}>
+                        <footer className="subjects-form__footer shrink-0 flex justify-end gap-3 p-4 px-6 bg-[var(--surface-tint)]">
+                            <button type="button" className="subjects-form__cancel rounded-lg px-4 py-2.5 text-sm font-semibold" onClick={closeModal}>
                                 Cancel
                             </button>
                             <button type="submit" className="subjects-form__submit inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold">

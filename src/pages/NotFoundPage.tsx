@@ -8,7 +8,7 @@ import { FiAlertTriangle, FiArrowLeft } from "react-icons/fi";
 export default function NotFoundPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-6 py-12">
-      <section className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-lg">
+      <section className="w-full max-w-md rounded-2xl bg-white p-8 text-center">
         <span
           className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-2xl text-slate-500"
           aria-hidden="true"
@@ -25,7 +25,7 @@ export default function NotFoundPage() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-blue-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[var(--primary-dark)]"
           >
             <FiArrowLeft aria-hidden="true" />
             Back to home

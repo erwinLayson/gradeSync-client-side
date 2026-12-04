@@ -181,7 +181,7 @@ export default function FacultySettings() {
                                 type="text"
                                 value={profile?.firstname ?? ""}
                                 onChange={(e) => handleProfileChange("firstname", e.target.value)}
-                                className="rounded-lg border px-3 py-2.5 text-sm"
+                                className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2.5 text-sm focus:bg-white"
                             />
                         </div>
 
@@ -192,7 +192,7 @@ export default function FacultySettings() {
                                 type="text"
                                 value={profile?.middlename ?? ""}
                                 onChange={(e) => handleProfileChange("middlename", e.target.value)}
-                                className="rounded-lg border px-3 py-2.5 text-sm"
+                                className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2.5 text-sm focus:bg-white"
                             />
                         </div>
 
@@ -203,7 +203,7 @@ export default function FacultySettings() {
                                 type="text"
                                 value={profile?.lastname ?? ""}
                                 onChange={(e) => handleProfileChange("lastname", e.target.value)}
-                                className="rounded-lg border px-3 py-2.5 text-sm"
+                                className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2.5 text-sm focus:bg-white"
                             />
                         </div>
 
@@ -213,7 +213,7 @@ export default function FacultySettings() {
                             <select
                                 value={profile?.suffix ?? ""}
                                 onChange={(e) => handleProfileChange("suffix", e.target.value)}
-                                className="rounded-lg border px-3 py-2.5 text-sm"
+                                className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2.5 text-sm focus:bg-white"
                             >
                                 <option value="">None</option>
                                 <option value="Jr.">Jr.</option>
@@ -232,7 +232,7 @@ export default function FacultySettings() {
                                 type="email"
                                 value={profile?.email ?? ""}
                                 onChange={(e) => handleProfileChange("email", e.target.value)}
-                                className="rounded-lg border px-3 py-2.5 text-sm"
+                                className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2.5 text-sm focus:bg-white"
                             />
                             <p className="text-xs text-neutral-400">This is also your login email</p>
                         </div>
@@ -269,7 +269,7 @@ export default function FacultySettings() {
                                 onChange={(e) =>
                                     setPasswordForm((prev) => ({ ...prev, currentPassword: e.target.value }))
                                 }
-                                className="rounded-lg border px-3 py-2.5 text-sm"
+                                className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2.5 text-sm focus:bg-white"
                             />
                         </div>
 
@@ -282,7 +282,7 @@ export default function FacultySettings() {
                                 onChange={(e) =>
                                     setPasswordForm((prev) => ({ ...prev, newPassword: e.target.value }))
                                 }
-                                className="rounded-lg border px-3 py-2.5 text-sm"
+                                className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2.5 text-sm focus:bg-white"
                             />
                         </div>
 
@@ -295,7 +295,7 @@ export default function FacultySettings() {
                                 onChange={(e) =>
                                     setPasswordForm((prev) => ({ ...prev, confirmPassword: e.target.value }))
                                 }
-                                className="rounded-lg border px-3 py-2.5 text-sm"
+                                className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2.5 text-sm focus:bg-white"
                             />
                         </div>
                     </div>

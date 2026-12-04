@@ -24,25 +24,29 @@
   --error: #EF4444;
   --warning: #D4A72C;
 
-  /* ===== Surfaces ===== */
-  --surface-bg: #F7FAF8;
-  --surface-white: #ffffff;
+  /* ===== Surfaces (Borderless tonal hierarchy) ===== */
+  --surface-bg: #F3F6F4;
+  --surface-white: #FFFFFF;
+  --surface-subtle: #ECF1EE;
+  --surface-subtle-hover: #E2EAE5;
+  --surface-tint: #F7FAF8;
   --sidebar-bg-start: var(--primary-deep);
   --sidebar-bg-end: var(--primary-deeper);
 
   /* ===== Text ===== */
   --text-dark: #1F2937;
   --text-body: #374151;
-  --text-muted: #6B7280;
-  --text-on-dark: #ffffff;
-  --text-on-dark-soft: rgba(255, 255, 255, 0.75);
-  --text-on-dark-muted: rgba(255, 255, 255, 0.45);
+  --text-muted: #5C6573;
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-soft: rgba(255, 255, 255, 0.78);
+  --text-on-dark-muted: rgba(255, 255, 255, 0.52);
   --text-input: #1F2937;
-  --text-placeholder: #9CA3AF;
+  --text-placeholder: #8B95A5;
 
-  /* ===== Borders ===== */
+  /* ===== Functional Borders & Focus ===== */
   --neutral-border: #E5E7EB;
   --border-on-dark: rgba(255, 255, 255, 0.12);
+  --focus-ring: 0 0 0 2px var(--primary);
 
   /* ===== Sizing ===== */
   --xs: 0.7rem;
@@ -59,11 +63,11 @@
   --radius-xl: 1.25rem;
   --radius-2xl: 1.5rem;
 
-  /* ===== Shadows ===== */
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  /* ===== Elevation Shadows (used sparingly for floating overlays) ===== */
+  --shadow-sm: 0 1px 2px rgb(10 61 33 / 0.04);
+  --shadow-md: 0 4px 12px -2px rgb(10 61 33 / 0.08);
+  --shadow-lg: 0 10px 24px -4px rgb(10 61 33 / 0.12);
+  --shadow-xl: 0 20px 36px -8px rgb(10 61 33 / 0.16), 0 8px 16px -6px rgb(0 0 0 / 0.06);
 
   /* ===== Transitions ===== */
   --transition-fast: 150ms ease;
@@ -89,5 +93,28 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--surface-bg);
+  color: var(--text-body);
   font-family: var(--font-sans);
+}
+
+/* Global accessible keyboard focus indicator across borderless controls */
+:where(button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Preserve structural clarity for Windows Forced Colors / High Contrast mode */
+@media (forced-colors: active) {
+  .section,
+  .stat-tile,
+  .analytics__kpi,
+  .analytics__card,
+  .confirm-dialog__panel,
+  .toast,
+  input,
+  select,
+  textarea,
+  button {
+    border: 1px solid CanvasText !important;
+  }
 }

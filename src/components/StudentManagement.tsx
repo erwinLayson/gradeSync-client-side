@@ -358,10 +358,10 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                 labelledById="print-records-modal-title"
                 scrollable
                 maxWidth="max-w-[34rem]"
-                className="students-modal__panel w-full rounded-2xl border border-[var(--neutral-border)] bg-white shadow-2xl"
+                className="students-modal__panel w-full rounded-2xl bg-white shadow-2xl"
             >
                 <div className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" role="document">
-                    <header className="students-modal__header shrink-0 flex items-start justify-between gap-4 p-6 pb-4 border-b border-[var(--neutral-border)]">
+                    <header className="students-modal__header shrink-0 flex items-start justify-between gap-4 p-6 pb-4">
                         <div className="students-modal__heading">
                             <span className="students-modal__eyebrow">SF10 / Form-137</span>
                             <h3 id="print-records-modal-title" className="students-modal__title mt-0.5 text-xl font-bold">
@@ -414,10 +414,10 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                 return (
                                     <label
                                         key={cls.enrollmentId}
-                                        className={`flex items-start gap-3.5 p-3.5 rounded-xl border transition-all cursor-pointer ${
+                                        className={`flex items-start gap-3.5 p-3.5 rounded-xl transition-all cursor-pointer ${
                                             isSelected
-                                                ? "border-blue-500 bg-blue-50/40 shadow-xs"
-                                                : "border-neutral-200 bg-white hover:border-neutral-300"
+                                                ? "bg-blue-50/70 ring-1 ring-blue-500/40"
+                                                : "bg-[var(--surface-tint)] hover:bg-[var(--surface-subtle)]"
                                         }`}
                                     >
                                         <input
@@ -454,15 +454,15 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                         </div>
 
                         {/* Notice about SF10 format */}
-                        <div className="rounded-lg bg-amber-50/80 border border-amber-200/80 p-3 text-[0.75rem] text-amber-800">
+                        <div className="rounded-xl bg-amber-50/90 p-3.5 text-[0.75rem] text-amber-800">
                             <strong>SF10 Layout:</strong> The official DepEd Form 137 format accommodates up to 2 school years on Page 1 (Grades 7–8) and 2 school years on Page 2 (Grades 9–10). Only your selected records will appear in the printed document.
                         </div>
                     </div>
 
-                    <footer className="students-form__footer shrink-0 flex items-center justify-end gap-3 p-4 px-6 border-t border-[var(--neutral-border)] bg-neutral-50">
+                    <footer className="students-form__footer shrink-0 flex items-center justify-end gap-3 p-4 px-6 bg-[var(--surface-tint)]">
                         <button
                             type="button"
-                            className="students-form__cancel rounded-lg border px-4 py-2 text-sm font-semibold"
+                            className="students-form__cancel rounded-lg px-4 py-2 text-sm font-semibold"
                             onClick={() => setPrintModalOpen(false)}
                         >
                             Cancel
@@ -716,7 +716,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                         <div className="flex flex-wrap items-center gap-2">
                             <button
                                 type="button"
-                                className="students-detail__back inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-semibold"
+                                className="students-detail__back inline-flex cursor-pointer items-center gap-2 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
                                 onClick={goBackToStudents}
                                 aria-label="Back to students list"
                             >
@@ -820,7 +820,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                     </div>
 
                                     {!academicHistory || academicHistory.classes.length === 0 ? (
-                                        <div className="mt-4 flex flex-col items-center justify-center rounded-xl border border-dashed border-neutral-300 px-6 py-10 text-center">
+                                        <div className="mt-4 flex flex-col items-center justify-center rounded-xl bg-[var(--surface-tint)] px-6 py-10 text-center">
                                             <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 text-amber-600" aria-hidden="true">
                                                 <FiAlertTriangle />
                                             </span>
@@ -837,8 +837,8 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                                 const classQuarterCount = cls.numQuarters ?? (cls.subjects[0]?.quarters.length || quarters.length);
                                                 const classQuarters = Array.from({ length: classQuarterCount }, (_, i) => i + 1);
                                                 return (
-                                                    <article key={cls.enrollmentId} className="students-detail__class overflow-hidden rounded-xl border border-neutral-200">
-                                                        <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4">
+                                                    <article key={cls.enrollmentId} className="students-detail__class overflow-hidden rounded-xl bg-[var(--surface-tint)]">
+                                                        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                                                             <div className="flex min-w-0 items-start gap-3">
                                                                 <span className="students-detail__class-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" aria-hidden="true">
                                                                     <FiBookOpen />
@@ -873,7 +873,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                                             </div>
                                                             <button
                                                                 type="button"
-                                                                className="students-detail__toggle inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[0.75rem] font-semibold"
+                                                                className="students-detail__toggle inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[0.75rem] font-semibold"
                                                                 onClick={() => toggleYear(cls.enrollmentId)}
                                                                 aria-expanded={!isCollapsed}
                                                                 aria-controls={bodyId}
@@ -1010,7 +1010,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                         <input
                             type="search"
                             name="student-search"
-                            className="students__search-input w-full rounded-lg border py-2.5 pl-10 pr-3.5 text-sm"
+                            className="students__search-input w-full rounded-lg py-2.5 pl-10 pr-3.5 text-sm"
                             placeholder="Search by name, LRN, or email"
                             value={searchDraft}
                             onChange={(event) => setSearchDraft(event.target.value)}
@@ -1079,7 +1079,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                         action={
                             <button
                                 type="button"
-                                className="students__refresh mt-4 inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-semibold"
+                                className="students__refresh mt-4 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
                                 onClick={() => setRefreshKey((key) => key + 1)}
                             >
                                 Try again
@@ -1177,10 +1177,10 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                 labelledById="students-modal-title"
                 scrollable
                 maxWidth="max-w-[36rem]"
-                className="students-modal__panel w-full rounded-2xl border border-[var(--neutral-border)] bg-white shadow-2xl"
+                className="students-modal__panel w-full rounded-2xl bg-white shadow-2xl"
             >
                 <form className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" onSubmit={handleSubmit} noValidate>
-                    <header className="students-modal__header shrink-0 flex items-start justify-between gap-4 p-6 pb-4 border-b border-[var(--neutral-border)]">
+                    <header className="students-modal__header shrink-0 flex items-start justify-between gap-4 p-6 pb-4">
                         <div className="students-modal__heading">
                             <span className="students-modal__eyebrow">{modalStatus === "create" ? "New record" : "Update record"}</span>
                             <h3 id="students-modal-title" className="students-modal__title mt-0.5 text-xl font-bold">
@@ -1202,7 +1202,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                     <input
                                         id="student-lrn"
                                         type="text"
-                                        className="students-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                         placeholder="12-digit LRN"
                                         autoFocus
                                         onChange={handleCreateModalInputChange}
@@ -1215,7 +1215,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                     <input
                                         id="student-email"
                                         type="email"
-                                        className="students-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                         placeholder="student@school.edu.ph"
                                         onChange={handleCreateModalInputChange}
                                         name="email"
@@ -1227,7 +1227,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                     <input
                                         id="student-firstname"
                                         type="text"
-                                        className="students-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                         placeholder="Juan"
                                         onChange={handleCreateModalInputChange}
                                         name="firstname"
@@ -1239,7 +1239,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                     <input
                                         id="student-middlename"
                                         type="text"
-                                        className="students-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                         placeholder="Santos"
                                         onChange={handleCreateModalInputChange}
                                         name="middlename"
@@ -1251,7 +1251,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                     <input
                                         id="student-lastname"
                                         type="text"
-                                        className="students-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                         placeholder="Dela Cruz"
                                         onChange={handleCreateModalInputChange}
                                         name="lastname"
@@ -1264,7 +1264,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                     </label>
                                     <select
                                         id="student-suffix"
-                                        className="students-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                         onChange={handleCreateModalInputChange}
                                         name="suffix"
                                         value={newStudent.suffix ?? ""}
@@ -1282,7 +1282,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                     <input
                                         id="student-birthdate"
                                         type="date"
-                                        className="students-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                         value={newStudent.birthdate}
                                         onChange={handleCreateModalInputChange}
                                         name="birthdate"
@@ -1292,7 +1292,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                     <label htmlFor="student-sex" className="students-form__label text-[0.8125rem] font-semibold">Sex</label>
                                     <select
                                         id="student-sex"
-                                        className="students-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                         value={newStudent.sex}
                                         onChange={handleCreateModalInputChange}
                                         name="sex"
@@ -1305,8 +1305,8 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                             </div>
                         </div>
 
-                        <footer className="students-form__footer shrink-0 flex justify-end gap-3 border-t border-[var(--neutral-border)] p-4 px-6 bg-neutral-50">
-                            <button type="button" className="students-form__cancel rounded-lg border px-4 py-2.5 text-sm font-semibold" onClick={closeModal}>
+                        <footer className="students-form__footer shrink-0 flex justify-end gap-3 p-4 px-6 bg-[var(--surface-tint)]">
+                            <button type="button" className="students-form__cancel rounded-lg px-4 py-2.5 text-sm font-semibold" onClick={closeModal}>
                                 Cancel
                             </button>
                             <button type="submit" disabled={submitting} className="students-form__submit inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold">

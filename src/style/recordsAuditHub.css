@@ -24,10 +24,9 @@
   align-items: center;
   gap: 0.375rem;
   padding: 0.25rem;
-  background: var(--surface-white, #ffffff);
-  border: 1px solid var(--neutral-border, #e2e8f0);
+  background: var(--surface-subtle, #ecf1ee);
+  border: none;
   border-radius: var(--radius-lg, 0.75rem);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .records-audit-tab {
@@ -40,7 +39,7 @@
   font-weight: 600;
   color: #64748b; /* slate-500 */
   background: transparent;
-  border: 1px solid transparent;
+  border: none;
   cursor: pointer;
   transition: all 150ms ease-in-out;
   line-height: 1.25;
@@ -49,7 +48,7 @@
 
 .records-audit-tab:hover {
   color: #1e293b; /* slate-800 */
-  background: #f8fafc; /* slate-50 */
+  background: rgba(255, 255, 255, 0.65);
 }
 
 .records-audit-tab:focus-visible {
@@ -59,15 +58,14 @@
 
 .records-audit-tab--active {
   color: #176B3A; /* Brand primary */
-  background: #EAF5EE; /* Brand light primary */
-  border-color: rgba(23, 107, 58, 0.2);
+  background: var(--surface-white, #ffffff);
   font-weight: 700;
-  box-shadow: 0 1px 2px rgba(23, 107, 58, 0.06);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .records-audit-tab--active:hover {
   color: #0D4F2B;
-  background: #DCEDE1;
+  background: var(--surface-white, #ffffff);
 }
 
 .records-audit-tab__icon {
@@ -90,8 +88,7 @@
 
 /* ---------- Dark Mode ---------- */
 .dark .records-audit-tabs {
-  background: #1e293b;
-  border-color: #334155;
+  background: #0f172a;
 }
 
 .dark .records-audit-tab {
@@ -100,11 +97,10 @@
 
 .dark .records-audit-tab:hover {
   color: #f1f5f9;
-  background: #334155;
+  background: rgba(51, 65, 85, 0.55);
 }
 
 .dark .records-audit-tab--active {
   color: #6ee7b7;
-  background: rgba(16, 185, 129, 0.15);
-  border-color: rgba(16, 185, 129, 0.3);
+  background: #1e293b;
 }

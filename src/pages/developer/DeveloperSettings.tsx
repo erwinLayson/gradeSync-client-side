@@ -118,14 +118,14 @@ export default function DeveloperSettings() {
         <PageShell>
             {/* ==================== Account card ==================== */}
             <div className="analytics__card section overflow-hidden">
-                <div className="border-b p-5">
+                <div className="bg-[var(--surface-tint)] p-5">
                     <span className="analytics__eyebrow text-[0.625rem] font-bold uppercase tracking-[0.12em]">Configuration</span>
                     <h3 className="analytics__title mt-1 text-base font-bold">Developer Settings</h3>
                     <p className="analytics__subtitle mt-1 text-[0.8125rem]">Account details for the developer role</p>
                 </div>
 
                 <div className="p-5">
-                    <div className="flex items-center gap-3 rounded-xl border border-[var(--neutral-border)] p-4">
+                    <div className="flex items-center gap-3 rounded-xl bg-[var(--surface-tint)] p-4">
                         <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--neutral-border)] text-lg text-[var(--primary)]" aria-hidden="true">
                             <FiUser />
                         </span>
@@ -142,7 +142,7 @@ export default function DeveloperSettings() {
 
             {/* ==================== Email card ==================== */}
             <div className="analytics__card section overflow-hidden">
-                <div className="border-b p-5">
+                <div className="bg-[var(--surface-tint)] p-5">
                     <h3 className="text-base font-bold text-neutral-800">Change Email</h3>
                     <p className="mt-1 text-[0.8125rem] text-neutral-500">
                         Your email is your login identity — you'll confirm with your current password and sign in again afterwards.
@@ -164,7 +164,7 @@ export default function DeveloperSettings() {
                                 onChange={(event) => setEmailValue(event.target.value)}
                                 placeholder={email || "name@gradesync.edu"}
                                 autoComplete="email"
-                                className="developer-search w-full rounded-lg border py-2.5 pl-9 pr-3 text-sm"
+                                className="developer-search w-full rounded-lg py-2.5 pl-9 pr-3 text-sm"
                             />
                         </div>
                     </div>
@@ -183,7 +183,7 @@ export default function DeveloperSettings() {
                                 onChange={(event) => setEmailPassword(event.target.value)}
                                 required
                                 autoComplete="current-password"
-                                className="developer-search w-full rounded-lg border py-2.5 pl-9 pr-3 text-sm"
+                                className="developer-search w-full rounded-lg py-2.5 pl-9 pr-3 text-sm"
                             />
                         </div>
                     </div>
@@ -214,7 +214,7 @@ export default function DeveloperSettings() {
 
             {/* ==================== Password card ==================== */}
             <div className="analytics__card section overflow-hidden">
-                <div className="border-b p-5">
+                <div className="bg-[var(--surface-tint)] p-5">
                     <h3 className="text-base font-bold text-neutral-800">Change Password</h3>
                     <p className="mt-1 text-[0.8125rem] text-neutral-500">
                         You stay signed in after a successful change.
@@ -234,7 +234,7 @@ export default function DeveloperSettings() {
                                 type={showPassword ? "text" : "password"}
                                 required
                                 autoComplete="current-password"
-                                className="developer-search w-full rounded-lg border py-2.5 pl-9 pr-3 text-sm"
+                                className="developer-search w-full rounded-lg py-2.5 pl-9 pr-3 text-sm"
                             />
                         </div>
                     </div>
@@ -251,7 +251,7 @@ export default function DeveloperSettings() {
                                 required
                                 minLength={8}
                                 autoComplete="new-password"
-                                className="developer-search w-full rounded-lg border px-3 py-2.5 text-sm"
+                                className="developer-search w-full rounded-lg px-3 py-2.5 text-sm"
                             />
                         </div>
                         <div className="flex flex-col gap-1.5">
@@ -265,7 +265,7 @@ export default function DeveloperSettings() {
                                 required
                                 minLength={8}
                                 autoComplete="new-password"
-                                className="developer-search w-full rounded-lg border px-3 py-2.5 text-sm"
+                                className="developer-search w-full rounded-lg px-3 py-2.5 text-sm"
                             />
                         </div>
                     </div>

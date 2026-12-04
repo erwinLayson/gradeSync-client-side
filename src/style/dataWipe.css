@@ -18,21 +18,21 @@
 /* ---------- status card ---------- */
 
 .data-wipe__total {
-    border: 1px solid var(--neutral-border);
+    border: none;
     border-radius: 9999px;
-    background: var(--surface-white, #fff);
+    background: var(--surface-subtle, #ecf1ee);
     color: var(--text-dark, inherit);
 }
 
 .data-wipe__refresh {
-    border-color: var(--neutral-border);
-    background: var(--surface-white, #fff);
+    border: none;
+    background: var(--surface-subtle, #ecf1ee);
     color: var(--text-dark, inherit);
     transition: background var(--transition-base, 0.15s), filter var(--transition-base, 0.15s);
 }
 
 .data-wipe__refresh:hover:not(:disabled) {
-    background: rgba(0, 0, 0, 0.03);
+    background: var(--surface-subtle-hover, #e2eae5);
 }
 
 .data-wipe__refresh:disabled {
@@ -51,8 +51,8 @@
 }
 
 .data-wipe__status-row {
-    border: 1px solid var(--neutral-border);
-    background: var(--surface-white, #fff);
+    border: none;
+    background: var(--surface-tint, #f7faf8);
 }
 
 .data-wipe__status-table {
@@ -68,13 +68,12 @@
 /* ---------- action cards ---------- */
 
 .data-wipe__action {
-    border-color: var(--neutral-border);
-    background: var(--surface-white, #fff);
+    border: none;
+    background: var(--surface-tint, #f7faf8);
 }
 
 .data-wipe__action--critical {
-    border-color: rgba(239, 68, 68, 0.45);
-    background: linear-gradient(180deg, rgba(239, 68, 68, 0.045), rgba(239, 68, 68, 0));
+    background: linear-gradient(180deg, rgba(239, 68, 68, 0.06), rgba(239, 68, 68, 0.02));
 }
 
 .data-wipe__severity {
@@ -110,8 +109,8 @@
 }
 
 .data-wipe__button {
-    border: 1px solid rgba(239, 68, 68, 0.35);
-    background: rgba(239, 68, 68, 0.08);
+    border: none;
+    background: rgba(239, 68, 68, 0.1);
     color: #b91c1c;
     transition: filter var(--transition-base, 0.15s), background var(--transition-base, 0.15s);
 }
@@ -149,22 +148,23 @@
 }
 
 .data-wipe__modal-box {
-    border: 1px solid var(--neutral-border);
+    border: none;
     border-radius: 0.75rem;
-    background: rgba(0, 0, 0, 0.02);
+    background: var(--surface-tint, #f7faf8);
     padding: 0.75rem 0.875rem;
 }
 
 .data-wipe__phrase-input {
-    border-color: var(--neutral-border);
+    border: none;
+    background: var(--surface-subtle, #ecf1ee);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    transition: border-color var(--transition-base, 0.15s), box-shadow var(--transition-base, 0.15s);
+    transition: background var(--transition-base, 0.15s), box-shadow var(--transition-base, 0.15s);
 }
 
 .data-wipe__phrase-input:focus {
     outline: none;
-    border-color: var(--error);
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+    background: var(--surface-white, #fff);
+    box-shadow: 0 0 0 2px var(--error);
 }
 
 .data-wipe__confirm-critical {
@@ -174,8 +174,8 @@
 /* ---------- receipt ---------- */
 
 .data-wipe__receipt {
-    border-color: var(--neutral-border);
-    background: var(--surface-white, #fff);
+    border: none;
+    background: var(--surface-tint, #f7faf8);
 }
 
 /* ---------- reduced motion ---------- */

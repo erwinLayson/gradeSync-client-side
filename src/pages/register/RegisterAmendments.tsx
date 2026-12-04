@@ -476,7 +476,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
               type="button"
               onClick={() => fetchRequests(false)}
               disabled={isRefreshing || loading}
-              className="flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="flex items-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               <FiRefreshCw
                 className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
@@ -546,7 +546,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
               type="button"
               onClick={() => fetchRequests(false)}
               disabled={isRefreshing || loading}
-              className="flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="flex items-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               <FiRefreshCw
                 className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
@@ -782,10 +782,10 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
           onClose={handleCloseReview}
           scrollable
           labelledById={reviewModalTitleId}
-          className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+          className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900"
         >
           {/* Modal Header */}
-          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-100 p-4 pb-3 dark:border-slate-800 sm:p-6 sm:pb-4">
+          <div className="flex shrink-0 items-start justify-between gap-3 bg-[var(--surface-tint)] p-4 pb-3 dark:bg-slate-800/40 sm:p-6 sm:pb-4">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
                 <FiFileText className="h-5 w-5" aria-hidden="true" />
@@ -824,7 +824,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
           {/* Modal Body */}
           <div className="min-h-0 flex-auto space-y-5 overflow-y-auto overscroll-contain p-4 sm:p-6">
             {/* Metadata Card */}
-            <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs dark:border-slate-800 dark:bg-slate-800/40 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 rounded-xl bg-[var(--surface-tint)] p-4 text-xs dark:bg-slate-800/40 sm:grid-cols-2">
               <div>
                 <span className="font-semibold text-slate-500 dark:text-slate-400">
                   Requester (Faculty):
@@ -897,14 +897,14 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
               <h4 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Teacher's Justification / Reason
               </h4>
-              <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200">
+              <div className="rounded-xl bg-[var(--surface-tint)] p-3.5 text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                 <p className="whitespace-pre-wrap leading-relaxed">{activeRequest.reason}</p>
               </div>
             </div>
 
             {/* Rejection Notice if Rejected */}
             {activeRequest.status === "rejected" && activeRequest.rejectionReason && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300">
+              <div className="rounded-xl bg-rose-50 p-3.5 text-xs text-rose-800 dark:bg-rose-950/40 dark:text-rose-300">
                 <div className="flex items-center gap-1.5 font-bold mb-1">
                   <FiAlertCircle className="h-4 w-4" />
                   <span>Rejection Reason:</span>
@@ -944,7 +944,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                   } | undefined;
 
                   return (
-                    <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs dark:border-slate-800 dark:bg-slate-800/40">
+                    <div className="space-y-2 rounded-xl bg-[var(--surface-tint)] p-3.5 text-xs dark:bg-slate-800/40">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-900 dark:text-white">
                           Actual Modified Fields (from Audit Log):
@@ -968,7 +968,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                             return (
                               <div
                                 key={log.id || i}
-                                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs shadow-xs dark:border-slate-700 dark:bg-slate-800"
+                                className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 text-xs dark:bg-slate-800"
                               >
                                 <div className="flex items-center gap-2">
                                   <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
@@ -1014,7 +1014,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
 
                       {/* Fallback to requested changes if legacy request format */}
                       {modifiedLogs.length === 0 && requestedChanges && (requestedChanges.gradebook?.length || requestedChanges.attendance?.length) && (
-                        <div className="pt-2 border-t border-slate-200 dark:border-slate-700 text-[11px] text-slate-500">
+                        <div className="pt-2 text-[11px] text-slate-500">
                           <span className="font-semibold">Initially Proposed: </span>
                           {(requestedChanges.gradebook?.map((g) => `${g.assessmentTitle ?? 'Score'}: ${String(g.proposedScore)}`) ?? []).concat(
                             requestedChanges.attendance?.map((a) => `${a.date ?? 'Date'}: ${String(a.proposedStatus)}`) ?? []
@@ -1049,7 +1049,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
 
             {/* Active Permission Status (if approved or permission attached) */}
             {activeRequest.permission && (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs dark:border-emerald-900/60 dark:bg-emerald-950/30">
+              <div className="rounded-xl bg-emerald-50/70 p-4 text-xs dark:bg-emerald-950/30">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <FiClock className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -1065,7 +1065,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                   )}
                 </div>
 
-                <div className="mt-2 grid grid-cols-1 gap-2 text-[11px] text-emerald-800 dark:text-emerald-300 border-t border-emerald-200/60 pt-2 dark:border-emerald-800/40 sm:grid-cols-2">
+                <div className="mt-2 grid grid-cols-1 gap-2 text-[11px] text-emerald-800 dark:text-emerald-300 pt-2 sm:grid-cols-2">
                   <div>
                     <span className="font-semibold">Expires: </span>
                     {formatDateTime(activeRequest.permission.expiresAt)}
@@ -1083,7 +1083,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                     <button
                       type="button"
                       onClick={() => setIsRevokeOpen(true)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 shadow-sm transition hover:bg-rose-50 dark:border-rose-800 dark:bg-slate-800 dark:text-rose-300 dark:hover:bg-slate-700"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 dark:bg-slate-800 dark:text-rose-300 dark:hover:bg-slate-700"
                     >
                       <FiSlash className="h-3.5 w-3.5" />
                       <span>Revoke Permission</span>
@@ -1105,7 +1105,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                   Loading audit events…
                 </div>
               ) : auditLogs.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-slate-200 p-4 text-center text-xs text-slate-400 dark:border-slate-800">
+                <div className="rounded-lg bg-[var(--surface-tint)] p-4 text-center text-xs text-slate-400 dark:bg-slate-800/40">
                   No audit log events recorded for this request yet.
                 </div>
               ) : (
@@ -1155,11 +1155,11 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
           </div>
 
           {/* Modal Footer Actions */}
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-800/40 sm:px-6 sm:py-4">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 bg-[var(--surface-tint)] px-4 py-3 dark:bg-slate-800/40 sm:px-6 sm:py-4">
             <button
               type="button"
               onClick={handleCloseReview}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="rounded-lg bg-[var(--surface-subtle)] px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[var(--surface-subtle-hover)] dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               Close
             </button>
@@ -1169,7 +1169,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 <button
                   type="button"
                   onClick={() => setIsRejectOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-3.5 py-2 text-xs font-semibold text-rose-700 shadow-sm transition hover:bg-rose-50 dark:border-rose-800 dark:bg-slate-800 dark:text-rose-300 dark:hover:bg-slate-700"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 dark:bg-slate-800 dark:text-rose-300 dark:hover:bg-slate-700"
                 >
                   <FiXCircle className="h-4 w-4" />
                   <span>Reject</span>
@@ -1196,7 +1196,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
           onClose={() => !isSubmittingApprove && setIsApproveOpen(false)}
           lockClose={isSubmittingApprove}
           labelledById={approveDialogTitleId}
-          className="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+          className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900"
         >
           <div className="p-6">
             <div className="flex items-center gap-3 mb-4">
@@ -1225,7 +1225,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                   value={approveDurationHours}
                   onChange={(e) => setApproveDurationHours(Number(e.target.value))}
                   disabled={isSubmittingApprove}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 shadow-sm focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  className="w-full rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:bg-slate-800 dark:text-slate-200"
                 >
                   <option value={12}>12 Hours</option>
                   <option value={24}>24 Hours (Default Standard)</option>
@@ -1247,7 +1247,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                   onChange={(e) => setApproveReviewNotes(e.target.value)}
                   placeholder="Optional approval notes for the audit trail..."
                   disabled={isSubmittingApprove}
-                  className="w-full rounded-lg border border-slate-300 p-2.5 text-xs text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  className="w-full rounded-lg bg-[var(--surface-subtle)] p-2.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:bg-slate-800 dark:text-slate-200"
                 />
               </div>
             </div>
@@ -1257,7 +1257,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 type="button"
                 onClick={() => setIsApproveOpen(false)}
                 disabled={isSubmittingApprove}
-                className="rounded-lg border border-slate-300 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300"
+                className="rounded-lg bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
               >
                 Cancel
               </button>
@@ -1281,7 +1281,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
           onClose={() => !isSubmittingReject && setIsRejectOpen(false)}
           lockClose={isSubmittingReject}
           labelledById={rejectDialogTitleId}
-          className="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+          className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900"
         >
           <div className="p-6">
             <div className="flex items-center gap-3 mb-4">
@@ -1311,7 +1311,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 onChange={(e) => setRejectionReason(e.target.value)}
                 placeholder="Explain why this amendment request is being rejected..."
                 disabled={isSubmittingReject}
-                className="w-full rounded-lg border border-slate-300 p-2.5 text-xs text-slate-800 placeholder-slate-400 focus:border-rose-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="w-full rounded-lg bg-[var(--surface-subtle)] p-2.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 dark:bg-slate-800 dark:text-slate-200"
               />
               <p className="text-[11px] text-slate-500">
                 This note will be recorded permanently in the audit trail and visible to the requesting faculty member.
@@ -1323,7 +1323,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 type="button"
                 onClick={() => setIsRejectOpen(false)}
                 disabled={isSubmittingReject}
-                className="rounded-lg border border-slate-300 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300"
+                className="rounded-lg bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
               >
                 Cancel
               </button>
@@ -1347,7 +1347,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
           onClose={() => !isSubmittingRevoke && setIsRevokeOpen(false)}
           lockClose={isSubmittingRevoke}
           labelledById={revokeDialogTitleId}
-          className="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+          className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900"
         >
           <div className="p-6">
             <div className="flex items-center gap-3 mb-4">
@@ -1377,7 +1377,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 onChange={(e) => setRevocationReason(e.target.value)}
                 placeholder="Reason for revoking permission before expiration..."
                 disabled={isSubmittingRevoke}
-                className="w-full rounded-lg border border-slate-300 p-2.5 text-xs text-slate-800 placeholder-slate-400 focus:border-purple-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="w-full rounded-lg bg-[var(--surface-subtle)] p-2.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:bg-slate-800 dark:text-slate-200"
               />
             </div>
 
@@ -1386,7 +1386,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 type="button"
                 onClick={() => setIsRevokeOpen(false)}
                 disabled={isSubmittingRevoke}
-                className="rounded-lg border border-slate-300 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300"
+                className="rounded-lg bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
               >
                 Cancel
               </button>

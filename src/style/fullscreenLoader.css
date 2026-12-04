@@ -33,7 +33,7 @@
   justify-content: center;
   overflow: hidden;
   border-radius: var(--radius-xl, 1.25rem);
-  border: 1px solid rgba(23, 107, 58, 0.12);
+  border: none;
   background: var(--surface-white, #ffffff);
   box-shadow:
     0 10px 25px -5px rgba(23, 107, 58, 0.08),

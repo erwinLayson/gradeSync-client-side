@@ -409,7 +409,7 @@ export default function EnrollmentWorkspace({
           allowSchoolYearCreation ? (
             <button
               ref={createTriggerRef}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--neutral-border)] bg-white px-3.5 py-2 text-xs font-bold text-neutral-700 transition-colors hover:border-[var(--primary)] hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-white px-3.5 py-2 text-xs font-bold text-neutral-700 transition-colors hover:bg-[var(--primary-light)] hover:text-[var(--primary-dark)] disabled:cursor-not-allowed disabled:opacity-60"
               onClick={() => setConfirmCreateOpen(true)}
               disabled={creatingSchoolYear}
             >
@@ -423,7 +423,7 @@ export default function EnrollmentWorkspace({
       {/* ============ Closed Enrollment Banner ============ */}
       {enrollmentOpen === false && (
         <div
-          className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+          className="flex items-start gap-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800"
           role="alert"
         >
           <FiLock className="mt-0.5 shrink-0" aria-hidden="true" />
@@ -514,7 +514,7 @@ export default function EnrollmentWorkspace({
                 }}
                 aria-label="Select school year"
                 disabled={schoolYearLoading || !schoolYear?.length}
-                className="w-full rounded-lg border border-[var(--neutral-border)] bg-[var(--surface-bg)] px-3.5 py-2.5 text-xs font-semibold text-neutral-800 transition focus:border-[var(--primary)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-lg bg-[var(--surface-subtle)] px-3.5 py-2.5 text-xs font-semibold text-neutral-800 transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {schoolYearLoading ? (
                   <option value="">Loading school years…</option>
@@ -561,7 +561,7 @@ export default function EnrollmentWorkspace({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search students"
-                className="w-full rounded-lg border border-[var(--neutral-border)] bg-[var(--surface-bg)] py-2.5 pl-9 pr-3 text-xs text-neutral-800 transition focus:border-[var(--primary)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
+                className="w-full rounded-lg bg-[var(--surface-subtle)] py-2.5 pl-9 pr-3 text-xs text-neutral-800 transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
               />
             </div>
 
@@ -591,11 +591,11 @@ export default function EnrollmentWorkspace({
                   </button>
                 </div>
 
-                {/* Previous school years section (Exact match to reference) */}
-                <div className="enrollments__past-years-box p-4 rounded-xl border border-neutral-200 bg-neutral-50/70">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200/80 pb-3 mb-3">
+                {/* Previous school years section */}
+                <div className="enrollments__past-years-box p-4 rounded-xl bg-[var(--surface-tint)]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3">
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white border border-neutral-200 text-neutral-700 text-xs">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white text-neutral-700 text-xs">
                         <FiBookOpen />
                       </span>
                       <div>
@@ -627,7 +627,7 @@ export default function EnrollmentWorkspace({
                         return (
                           <div
                             key={cls.enrollmentId}
-                            className="rounded-lg border border-neutral-200 bg-white overflow-hidden shadow-2xs"
+                            className="rounded-lg bg-white overflow-hidden"
                           >
                             {/* Accordion Header */}
                             <button
@@ -651,7 +651,7 @@ export default function EnrollmentWorkspace({
                               </div>
 
                               {cls.generalAverage !== null && (
-                                <span className="shrink-0 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-0.5 text-[0.6875rem] font-bold text-neutral-800 tabular-nums">
+                                <span className="shrink-0 rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[0.6875rem] font-bold text-neutral-800 tabular-nums">
                                   Average {cls.generalAverage.toFixed(2)}
                                 </span>
                               )}
@@ -659,11 +659,11 @@ export default function EnrollmentWorkspace({
 
                             {/* Expanded Subjects Table (Matching Reference) */}
                             {isExpanded && (
-                              <div className="border-t border-neutral-100 p-3 bg-neutral-50/40">
+                              <div className="p-3 bg-[var(--surface-tint)]">
                                 <div className="overflow-x-auto">
                                   <table className="w-full text-left text-xs">
                                     <thead>
-                                      <tr className="border-b border-neutral-200 text-[0.625rem] font-bold uppercase tracking-wider text-neutral-500">
+                                      <tr className="bg-[var(--surface-subtle)] text-[0.625rem] font-bold uppercase tracking-wider text-neutral-500">
                                         <th className="py-1.5 px-2">Subject</th>
                                         <th className="py-1.5 px-2 text-center">Quarter 1</th>
                                         <th className="py-1.5 px-2 text-center">Quarter 2</th>
@@ -672,7 +672,7 @@ export default function EnrollmentWorkspace({
                                         <th className="py-1.5 px-2 text-right">Final Grade</th>
                                       </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-neutral-100">
+                                    <tbody className="bg-white">
                                       {cls.subjects.map((sub) => (
                                         <tr key={sub.code}>
                                           <td className="py-1.5 px-2 font-medium text-neutral-800">
@@ -693,7 +693,7 @@ export default function EnrollmentWorkspace({
                                       ))}
                                     </tbody>
                                     <tfoot>
-                                      <tr className="border-t-2 border-neutral-200 font-bold">
+                                      <tr className="bg-[var(--surface-subtle)] font-bold">
                                         <td colSpan={5} className="py-2 px-2 text-neutral-700">
                                           General Average
                                         </td>
@@ -721,7 +721,7 @@ export default function EnrollmentWorkspace({
               </div>
             ) : (
               /* Search Results Dropdown List when searching */
-              <div className="rounded-lg border border-[var(--neutral-border)] bg-white max-h-56 overflow-y-auto divide-y divide-neutral-100 shadow-xs">
+              <div className="rounded-lg bg-[var(--surface-tint)] max-h-56 overflow-y-auto shadow-md">
                 {loading && searchDebounced ? (
                   <div className="p-4 text-center text-xs text-neutral-500">Searching students…</div>
                 ) : students && students.length > 0 ? (
@@ -778,7 +778,7 @@ export default function EnrollmentWorkspace({
                 </div>
               </div>
               {recommendedGradeLevel && selectedStudent && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[0.6875rem] font-bold text-emerald-800 border border-emerald-200">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[0.6875rem] font-bold text-emerald-800">
                   <FiCheckCircle />
                   Recommended: Grade {recommendedGradeLevel}
                 </span>
@@ -956,7 +956,7 @@ export default function EnrollmentWorkspace({
                   <button
                     type="button"
                     onClick={handleToggleAllSubjects}
-                    className="rounded-lg border border-[var(--neutral-border)] bg-white px-2.5 py-1 text-xs font-bold text-neutral-700 hover:bg-neutral-50"
+                    className="rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1 text-xs font-bold text-neutral-700 hover:bg-[var(--surface-subtle-hover)]"
                   >
                     {selectedSubjectIds.length === classSubjects.length ? "Deselect All" : "Select All"}
                   </button>
@@ -984,10 +984,10 @@ export default function EnrollmentWorkspace({
                   return (
                     <label
                       key={cs.subjectId}
-                      className={`enrollments__subject relative flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition ${
+                      className={`enrollments__subject relative flex cursor-pointer items-center gap-3 rounded-lg p-3 transition ${
                         checked
-                          ? "border-[var(--primary)] bg-emerald-50/40"
-                          : "border-neutral-200 bg-white hover:bg-neutral-50"
+                          ? "bg-emerald-50/70"
+                          : "bg-[var(--surface-tint)] hover:bg-[var(--surface-subtle)]"
                       }`}
                     >
                       <input

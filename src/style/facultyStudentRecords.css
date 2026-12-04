@@ -65,24 +65,23 @@
 
 /* ---------- Toolbar + quarter tabs ---------- */
 .faculty-records__toolbar {
-  border-color: var(--neutral-border);
+  border: none;
   background: var(--surface-white);
 }
 
 .faculty-records__tab {
-  border: 1px solid var(--neutral-border);
+  border: none;
   color: var(--text-muted);
-  background: var(--surface-bg);
-  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+  background: var(--surface-subtle);
+  transition: color var(--transition-fast), background var(--transition-fast);
 }
 
 .faculty-records__tab:hover {
-  border-color: var(--primary);
+  background: var(--primary-light);
   color: var(--primary-dark);
 }
 
 .faculty-records__tab--active {
-  border-color: var(--primary);
   color: var(--text-on-dark);
   background: var(--gradient-brand);
   box-shadow: var(--shadow-sm);
@@ -100,8 +99,8 @@
 .faculty-records__quarter-select {
   appearance: none;
   -webkit-appearance: none;
-  background-color: var(--surface-white);
-  border: 1px solid var(--neutral-border);
+  background-color: var(--surface-subtle);
+  border: none;
   border-radius: 0.5rem;
   color: var(--text-dark);
   font-family: var(--font-sans);
@@ -113,23 +112,23 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.6rem center;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .faculty-records__quarter-select:hover {
-  border-color: var(--primary-light);
+  background-color: var(--surface-subtle-hover);
 }
 
 .faculty-records__quarter-select:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-light);
+  background-color: var(--surface-white);
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 
 
 /* ---------- Submit-all button ---------- */
 .faculty-records__submit-all {
-  border: 1px solid transparent;
+  border: none;
   color: var(--text-on-dark);
   background: var(--gradient-brand);
   box-shadow: var(--shadow-sm);
@@ -154,7 +153,7 @@
 
 /* ---------- Progress banner ---------- */
 .faculty-records__progress {
-  border-color: var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   box-shadow: var(--shadow-sm);
 }
@@ -174,8 +173,7 @@
 }
 
 .faculty-records__progress-track {
-  background: var(--surface-bg);
-  border: 1px solid var(--neutral-border);
+  background: var(--surface-subtle);
 }
 
 .faculty-records__progress-bar {
@@ -184,12 +182,12 @@
 
 /* ---------- Card shell ---------- */
 .faculty-records__card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-xl);
 }
 
 .faculty-records__card-head {
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-tint);
 }
 
 .faculty-records__card-title {
@@ -208,10 +206,10 @@
 
 /* ---------- Sheet card (grade-sheet pattern) ---------- */
 .faculty-records__sheet-card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: 1rem;
   background: var(--surface-white);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 /* ---------- Grade-sheet table container ---------- */
@@ -220,7 +218,6 @@
   -webkit-overflow-scrolling: touch;
   position: relative;
   max-width: 100%;
-  border-top: 1px solid var(--neutral-border);
 }
 
 /* Custom scrollbars */
@@ -254,17 +251,16 @@
   position: sticky;
   left: 0;
   z-index: 10;
-  border-right: 1px solid var(--neutral-border);
-  box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.06);
+  box-shadow: 2px 0 6px -2px rgba(15, 23, 42, 0.08);
 }
 
 thead th.faculty-records__sticky-col {
   z-index: 25;
-  background-color: #f8fafc;
+  background-color: var(--surface-subtle);
 }
 
 tr:hover td.faculty-records__sticky-col {
-  background-color: #f8fafc;
+  background-color: var(--surface-tint);
 }
 
 /* Student header cell */
@@ -276,8 +272,7 @@ tr:hover td.faculty-records__sticky-col {
   text-transform: uppercase;
   color: var(--text-muted);
   padding: 0.75rem 1rem;
-  background-color: #f8fafc;
-  border-bottom: 1px solid var(--neutral-border);
+  background-color: var(--surface-subtle);
   min-width: 13rem;
   white-space: nowrap;
 }
@@ -289,8 +284,6 @@ tr:hover td.faculty-records__sticky-col {
   font-size: 0.6875rem;
   letter-spacing: 0.05em;
   padding: 0.625rem 0.75rem;
-  border-bottom: 1px solid var(--neutral-border);
-  border-right: 1px solid var(--neutral-border);
   background-color: #ffffff;
   color: var(--text-dark);
   white-space: nowrap;
@@ -309,9 +302,7 @@ tr:hover td.faculty-records__sticky-col {
 .faculty-records__th-sub {
   text-align: center;
   padding: 0.4rem 0.75rem;
-  border-bottom: 1px solid var(--neutral-border);
-  border-right: 1px solid var(--neutral-border);
-  background-color: #f8fafc;
+  background-color: var(--surface-subtle);
   font-family: var(--font-mono);
   font-size: 0.625rem;
   color: var(--text-muted);
@@ -321,21 +312,19 @@ tr:hover td.faculty-records__sticky-col {
 
 /* Body rows */
 .faculty-records__grade-row td {
-  border-bottom: 1px solid #f1f5f9;
-  border-right: 1px solid #f1f5f9;
   vertical-align: middle;
 }
 
-.faculty-records__grade-row:last-child td {
-  border-bottom: none;
+.faculty-records__grade-row:nth-child(even) td {
+  background-color: var(--surface-tint);
 }
 
 .faculty-records__grade-row:hover td {
-  background-color: #f8fafc;
+  background-color: var(--primary-light);
 }
 
 .faculty-records__grade-row:hover td.faculty-records__sticky-col {
-  background-color: #f0fdf4;
+  background-color: var(--primary-light);
 }
 
 /* Student cell */
@@ -383,16 +372,15 @@ tr:hover td.faculty-records__sticky-col {
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 50%;
-  border: 1px solid var(--neutral-border);
-  background: var(--surface-bg);
+  border: none;
+  background: var(--surface-subtle);
   color: var(--text-muted);
   cursor: pointer;
-  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .faculty-records__row-toggle:hover {
   background: var(--accent-light);
-  border-color: var(--primary-light);
   color: var(--primary-dark);
 }
 
@@ -424,13 +412,12 @@ tr:hover td.faculty-records__sticky-col {
 
 /* Mobile accordion row */
 .faculty-records__accordion-row td {
-  border-bottom: 1px solid #f1f5f9 !important;
-  border-right: none !important;
+  border: none !important;
   padding: 0 !important;
 }
 
 .faculty-records__accordion-cell {
-  background: #f8fafc;
+  background: var(--surface-tint);
 }
 
 .faculty-records__accordion-content {
@@ -447,11 +434,6 @@ tr:hover td.faculty-records__sticky-col {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.375rem 0;
-  border-bottom: 1px solid var(--neutral-border);
-}
-
-.faculty-records__accordion-grade-row:last-of-type {
-  border-bottom: none;
 }
 
 .faculty-records__accordion-subject {
@@ -484,7 +466,6 @@ tr:hover td.faculty-records__sticky-col {
   justify-content: space-between;
   gap: 1rem;
   padding-top: 0.5rem;
-  border-top: 1px solid var(--neutral-border);
   margin-top: 0.25rem;
 }
 
@@ -498,19 +479,13 @@ tr:hover td.faculty-records__sticky-col {
 .faculty-records__table th {
   text-align: left;
   color: var(--text-muted);
-  background: var(--surface-bg);
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-subtle);
   white-space: nowrap;
 }
 
 .faculty-records__table td {
   color: var(--text-body);
-  border-bottom: 1px solid var(--neutral-border);
   vertical-align: middle;
-}
-
-.faculty-records__table tbody tr:last-child td {
-  border-bottom: none;
 }
 
 .faculty-records__table tbody tr:nth-child(even) {
@@ -574,26 +549,22 @@ tr:hover td.faculty-records__sticky-col {
 
 .faculty-records__grade--live {
   color: var(--text-input);
-  background: var(--surface-bg);
-  border: 1px solid var(--neutral-border);
+  background: var(--surface-subtle);
 }
 
 .faculty-records__grade--frozen {
   color: var(--primary-dark);
-  background: var(--neutral-border);
-  border: 1px solid transparent;
+  background: var(--primary-light);
 }
 
 .faculty-records__grade--missing {
   color: #b45309;
   background: #fef3c7;
-  border: 1px solid transparent;
 }
 
 .faculty-records__grade--off {
   color: var(--text-muted);
   background: transparent;
-  border: 1px solid transparent;
   opacity: 0.6;
 }
 
@@ -616,7 +587,7 @@ tr:hover td.faculty-records__sticky-col {
 
 /* Row actions */
 .faculty-records__review {
-  border: 1px solid transparent;
+  border: none;
   color: var(--text-on-dark);
   background: var(--gradient-brand);
   box-shadow: var(--shadow-sm);
@@ -635,20 +606,19 @@ tr:hover td.faculty-records__sticky-col {
 }
 
 .faculty-records__reopen {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--primary-dark);
-  background: var(--surface-white);
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  background: var(--surface-subtle);
+  transition: background var(--transition-fast);
 }
 
 .faculty-records__reopen:hover {
-  border-color: var(--primary);
-  background: var(--surface-bg);
+  background: var(--primary-light);
 }
 
 /* ---------- Card footer ---------- */
 .faculty-records__card-foot {
-  border-top: 1px solid var(--neutral-border);
+  background: var(--surface-tint);
 }
 
 .faculty-records__foot-note {
@@ -662,8 +632,7 @@ tr:hover td.faculty-records__sticky-col {
 
 /* ---------- Empty states ---------- */
 .faculty-records__empty {
-  border-top: 1px solid var(--neutral-border);
-  background: var(--surface-bg);
+  background: var(--surface-tint);
 }
 
 .faculty-records__empty-icon {
@@ -697,12 +666,12 @@ tr:hover td.faculty-records__sticky-col {
 }
 
 .faculty-records__modal-panel {
-  border: 1px solid var(--neutral-border);
+  border: none;
   animation: faculty-records-in var(--transition-slow) ease-out forwards;
 }
 
 .faculty-records__modal-header {
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-tint);
 }
 
 .faculty-records__modal-eyebrow {
@@ -720,54 +689,44 @@ tr:hover td.faculty-records__sticky-col {
 
 .faculty-records__modal-close {
   color: var(--text-muted);
-  background: var(--surface-bg);
-  border: 1px solid transparent;
-  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+  background: var(--surface-subtle);
+  border: none;
+  transition: color var(--transition-fast), background var(--transition-fast);
 }
 
 .faculty-records__modal-close:hover {
   color: var(--primary-dark);
-  border-color: var(--primary);
   background: var(--accent-light);
 }
 
 /* Review table */
 .faculty-records__review-table th {
   color: var(--text-muted);
-  background: var(--surface-bg);
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-subtle);
 }
 
-.faculty-records__review-table td {
-  border-bottom: 1px solid var(--neutral-border);
-}
-
-.faculty-records__review-table tbody tr:last-child td {
-  border-bottom: none;
+.faculty-records__review-table tbody tr:nth-child(even) td {
+  background: var(--surface-tint);
 }
 
 .faculty-records__review-grade {
   min-width: 2.5rem;
   color: var(--text-input);
-  background: var(--surface-bg);
-  border: 1px solid var(--neutral-border);
+  background: var(--surface-subtle);
 }
 
 .faculty-records__review-grade--frozen {
   color: var(--primary-dark);
-  background: var(--neutral-border);
-  border-color: transparent;
+  background: var(--primary-light);
 }
 
 .faculty-records__review-grade--missing {
   color: #b45309;
   background: #fef3c7;
-  border-color: transparent;
 }
 
 /* Modal warning + note */
 .faculty-records__modal-warning {
-  border-color: #fde68a;
   background: #fffbeb;
 }
 
@@ -794,23 +753,22 @@ tr:hover td.faculty-records__sticky-col {
 
 /* Modal footer */
 .faculty-records__modal-footer {
-  border-color: var(--neutral-border);
+  background: var(--surface-tint);
 }
 
 .faculty-records__form-cancel {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--primary-dark);
-  background: var(--surface-white);
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  background: var(--surface-subtle);
+  transition: background var(--transition-fast);
 }
 
 .faculty-records__form-cancel:hover {
-  border-color: var(--primary);
-  background: var(--surface-bg);
+  background: var(--surface-subtle-hover);
 }
 
 .faculty-records__form-submit {
-  border: 1px solid transparent;
+  border: none;
   color: var(--text-on-dark);
   background: var(--gradient-brand);
   box-shadow: var(--shadow-sm);

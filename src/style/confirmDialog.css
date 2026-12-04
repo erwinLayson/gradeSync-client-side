@@ -1,9 +1,6 @@
 /* ============================================================
-   ConfirmDialog — shared confirmation dialog (component stylesheet)
-   The overlay/portal behavior comes from ModalDialog; this file only
-   styles the panel content.
-   Colors / spacing / radius / shadows come from the design
-   tokens defined in src/index.css (:root).
+   ConfirmDialog — borderless confirmation dialog
+   Uses elevation shadow over backdrop instead of borders.
    ============================================================ */
 
 .confirm-dialog__panel {
@@ -11,7 +8,7 @@
   width: 100%;
   max-width: 22rem;
   padding: 1.75rem;
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-2xl);
   background: var(--surface-white);
   box-shadow: var(--shadow-xl);
@@ -36,12 +33,12 @@
 }
 
 .confirm-dialog__close:hover {
-  background: var(--surface-bg);
+  background: var(--surface-subtle);
   color: var(--text-dark);
 }
 
 .confirm-dialog__close:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -55,7 +52,6 @@
   font-size: 1.375rem;
   color: var(--warning);
   background: #fef3c7;
-  box-shadow: var(--shadow-sm);
 }
 
 .confirm-dialog__icon--primary {
@@ -89,21 +85,21 @@
 }
 
 .confirm-dialog__cancel {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-lg);
   padding: 0.625rem 0.75rem;
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--text-body);
-  background: var(--surface-white);
+  background: var(--surface-subtle);
   cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .confirm-dialog__cancel:hover {
-  border-color: var(--primary-light);
-  background: var(--surface-bg);
+  background: var(--surface-subtle-hover);
+  color: var(--text-dark);
 }
 
 .confirm-dialog__cancel:disabled,
@@ -113,7 +109,7 @@
 }
 
 .confirm-dialog__cancel:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -130,8 +126,7 @@
   font-weight: 700;
   color: #fff;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: filter var(--transition-base), box-shadow var(--transition-base);
+  transition: filter var(--transition-base), box-shadow var(--transition-base), transform var(--transition-fast);
 }
 
 .confirm-dialog__confirm--danger {
@@ -139,12 +134,12 @@
 }
 
 .confirm-dialog__confirm--primary {
-  background: var(--gradient-brand);
+  background: var(--primary);
 }
 
 .confirm-dialog__confirm:hover {
   box-shadow: var(--shadow-md);
-  filter: brightness(1.08);
+  filter: brightness(1.06);
 }
 
 .confirm-dialog__confirm:active {
@@ -152,7 +147,7 @@
 }
 
 .confirm-dialog__confirm:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 

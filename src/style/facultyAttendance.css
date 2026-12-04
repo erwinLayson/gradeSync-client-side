@@ -65,25 +65,24 @@
 
 /* ---------- Toolbar + week strip ---------- */
 .faculty-attendance__toolbar {
-  border-color: var(--neutral-border);
+  border: none;
   background: var(--surface-white);
 }
 
 .faculty-attendance__day {
-  border: 1px solid var(--neutral-border);
+  border: none;
   color: var(--text-muted);
-  background: var(--surface-bg);
-  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+  background: var(--surface-subtle);
+  transition: color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
 }
 
 .faculty-attendance__day:hover {
-  border-color: var(--primary);
+  background: var(--primary-light);
   color: var(--primary-dark);
   transform: translateY(-1px);
 }
 
 .faculty-attendance__day--active {
-  border-color: var(--primary);
   color: var(--text-on-dark);
   background: var(--gradient-brand);
   box-shadow: var(--shadow-sm);
@@ -98,7 +97,7 @@
 }
 
 .faculty-attendance__today {
-  border: 1px dashed var(--primary-light);
+  border: none;
   color: var(--primary-dark);
   background: var(--accent-light);
 }
@@ -123,16 +122,16 @@
 
 /* ---------- Quick stats ---------- */
 .faculty-attendance__stat {
-  border-color: var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 
 .faculty-attendance__stat:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary);
+  background: var(--surface-tint);
 }
 
 .faculty-attendance__stat-icon {
@@ -166,12 +165,12 @@
 
 /* ---------- Card shell ---------- */
 .faculty-attendance__card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-xl);
 }
 
 .faculty-attendance__card-head {
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-tint);
 }
 
 .faculty-attendance__card-title {
@@ -185,17 +184,16 @@
 
 /* ---------- Action buttons ---------- */
 .faculty-attendance__save {
-  border: 1px solid var(--neutral-border);
+  border: none;
   color: var(--primary-dark);
-  background: var(--surface-white);
+  background: var(--surface-subtle);
   font-family: var(--font-sans);
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .faculty-attendance__save:hover:not(:disabled) {
-  border-color: var(--primary);
-  background: var(--surface-bg);
-  color: var(--primary)
+  background: var(--primary-light);
+  color: var(--primary-dark);
 }
 
 .faculty-attendance__save:disabled {
@@ -204,7 +202,6 @@
 }
 
 .faculty-attendance__save--primary {
-  border-color: transparent;
   color: var(--text-on-dark);
   background: var(--gradient-brand);
   box-shadow: var(--shadow-sm);
@@ -212,7 +209,6 @@
 }
 
 .faculty-attendance__save--primary:hover {
-  border-color: transparent;
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
   filter: brightness(1.05);
@@ -224,17 +220,16 @@
 }
 
 .faculty-attendance__foot-btn {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--text-muted);
-  background: var(--surface-white);
+  background: var(--surface-subtle);
   font-family: var(--font-sans);
-  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+  transition: color var(--transition-fast), background var(--transition-fast);
 }
 
 .faculty-attendance__foot-btn:hover {
-  border-color: var(--primary);
   color: var(--primary-dark);
-  background: var(--surface-bg);
+  background: var(--primary-light);
 }
 
 .faculty-attendance__foot-btn:focus-visible {
@@ -250,8 +245,7 @@
 .faculty-attendance__sheet th {
   text-align: left;
   color: var(--text-muted);
-  background: var(--surface-bg);
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-subtle);
   white-space: nowrap;
 }
 
@@ -261,12 +255,7 @@
 
 .faculty-attendance__sheet td {
   color: var(--text-body);
-  border-bottom: 1px solid var(--neutral-border);
   vertical-align: middle;
-}
-
-.faculty-attendance__sheet tbody tr:last-child td {
-  border-bottom: none;
 }
 
 .faculty-attendance__sheet tbody tr:nth-child(even) {
@@ -320,7 +309,7 @@
 
 /* ---------- Sheet footer ---------- */
 .faculty-attendance__card-foot {
-  border-top: 1px solid var(--neutral-border);
+  background: var(--surface-tint);
 }
 
 .faculty-attendance__foot-note {
@@ -378,8 +367,7 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  background: var(--surface-bg);
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-subtle);
   white-space: nowrap;
 }
 
@@ -391,13 +379,13 @@
   z-index: 3;
   min-width: 12.5rem;
   background: var(--surface-white);
-  box-shadow: 1px 0 0 var(--neutral-border);
+  box-shadow: 2px 0 6px -2px rgba(15, 23, 42, 0.08);
   white-space: nowrap;
 }
 
 .faculty-attendance__grid thead .faculty-attendance__grid-student-col {
   z-index: 4;
-  background: var(--surface-bg);
+  background: var(--surface-subtle);
 }
 
 .faculty-attendance__grid-th {
@@ -419,15 +407,14 @@
   margin-top: 0.125rem;
   width: 1.125rem;
   height: 1.125rem;
-  border: 1px solid var(--neutral-border);
+  border: none;
   color: var(--primary);
   background: var(--surface-white);
   font-size: 0.625rem;
-  transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .faculty-attendance__grid-all:hover:not(:disabled) {
-  border-color: var(--primary);
   background: var(--accent-light);
   color: var(--primary-dark);
 }
@@ -443,12 +430,14 @@
 }
 
 .faculty-attendance__grid-cell {
-  border-bottom: 1px solid var(--neutral-border);
   transition: background var(--transition-fast);
 }
 
+.faculty-attendance__grid tbody tr:nth-child(even) .faculty-attendance__grid-cell {
+  background: var(--surface-tint);
+}
+
 .faculty-attendance__grid-cell--summary {
-  border-left: 1px solid var(--neutral-border);
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -466,10 +455,10 @@
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 0.5rem;
-  border: 1px solid transparent;
+  border: none;
   font-size: 0.8125rem;
   font-weight: 700;
-  transition: transform var(--transition-fast), border-color var(--transition-fast),
+  transition: transform var(--transition-fast),
     background var(--transition-fast), color var(--transition-fast);
 }
 
@@ -479,7 +468,7 @@
 
 .faculty-attendance__cell:not(:disabled):hover {
   transform: translateY(-1px);
-  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
 }
 
 .faculty-attendance__cell:disabled {
@@ -503,8 +492,8 @@
 
 .faculty-attendance__cell--none {
   color: var(--text-placeholder);
-  background: var(--surface-bg);
-  border: 1px dashed var(--neutral-border);
+  background: var(--surface-subtle);
+  border: none;
 }
 
 .faculty-attendance__cell--saving {
@@ -521,7 +510,7 @@
   padding: 0;
   text-align: center;
   border-radius: 0.5rem;
-  border: 1px solid transparent;
+  border: none;
   font-size: 0.875rem;
   font-weight: 700;
   font-family: inherit;
@@ -530,12 +519,11 @@
 }
 
 .faculty-attendance__input-cell:focus {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 1px;
-  border-color: var(--primary);
   background: #ffffff !important;
   color: #111827 !important;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  box-shadow: 0 0 0 3px var(--primary-light);
 }
 
 .faculty-attendance__input-cell:disabled {
@@ -546,23 +534,20 @@
 .faculty-attendance__input-cell--present {
   color: #065f46;
   background: #d1fae5;
-  border-color: #a7f3d0;
 }
 
 .faculty-attendance__input-cell--absent {
   color: #b91c1c;
   background: #fee2e2;
-  border-color: #fecaca;
 }
 
 .faculty-attendance__input-cell--none {
   color: var(--text-placeholder);
-  background: var(--surface-bg);
-  border: 1px dashed var(--neutral-border);
+  background: var(--surface-subtle);
 }
 
 .faculty-attendance__input-cell--dirty {
-  border-color: #f59e0b !important;
+  box-shadow: inset 0 0 0 2px #f59e0b !important;
 }
 
 /* Marks a column opened from "Create Attendance" that has no record yet, so an
@@ -596,19 +581,18 @@
 
 .faculty-attendance__legend-swatch--none {
   color: var(--text-placeholder);
-  background: var(--surface-bg);
-  border: 1px dashed var(--neutral-border);
+  background: var(--surface-subtle);
 }
 
 /* ---------- Create-attendance dialog ----------
    The overlay itself is styled by the shared ModalDialog primitive; only the
    panel and its form are page-specific. */
 .faculty-attendance__modal-panel {
-  border: 1px solid var(--neutral-border);
+  border: none;
 }
 
 .faculty-attendance__modal-header {
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-tint);
 }
 
 .faculty-attendance__modal-eyebrow {
@@ -626,14 +610,13 @@
 
 .faculty-attendance__modal-close {
   color: var(--text-muted);
-  background: var(--surface-bg);
-  border: 1px solid transparent;
-  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+  background: var(--surface-subtle);
+  border: none;
+  transition: color var(--transition-fast), background var(--transition-fast);
 }
 
 .faculty-attendance__modal-close:hover {
   color: var(--primary-dark);
-  border-color: var(--primary);
   background: var(--accent-light);
 }
 
@@ -642,12 +625,12 @@
 }
 
 .faculty-attendance__form-input {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--text-input);
-  background: var(--surface-white);
+  background: var(--surface-subtle);
   font-family: var(--font-sans);
   outline: none;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .faculty-attendance__form-input::placeholder {
@@ -655,12 +638,12 @@
 }
 
 .faculty-attendance__form-input:hover {
-  border-color: var(--primary-light);
+  background: var(--surface-subtle-hover);
 }
 
 .faculty-attendance__form-input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-light);
+  background: var(--surface-white);
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 .faculty-attendance__form-error {
@@ -672,23 +655,22 @@
 }
 
 .faculty-attendance__form-footer {
-  border-color: var(--neutral-border);
+  background: var(--surface-tint);
 }
 
 .faculty-attendance__form-cancel {
-  border-color: var(--neutral-border);
+  border: none;
   color: var(--primary-dark);
-  background: var(--surface-white);
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  background: var(--surface-subtle);
+  transition: background var(--transition-fast);
 }
 
 .faculty-attendance__form-cancel:hover {
-  border-color: var(--primary);
-  background: var(--surface-bg);
+  background: var(--surface-subtle-hover);
 }
 
 .faculty-attendance__form-submit {
-  border: 1px solid transparent;
+  border: none;
   color: var(--text-on-dark);
   background: var(--gradient-brand);
   box-shadow: var(--shadow-sm);

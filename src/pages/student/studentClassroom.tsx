@@ -209,7 +209,7 @@ export default function StudentClassroom() {
                             onChange={(e) => {
                                 setSelectedEnrollmentId(Number(e.target.value));
                             }}
-                            className="rounded-xl border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 shadow-sm focus:border-emerald-600 focus:outline-none"
+                            className="rounded-xl bg-[var(--surface-subtle)] px-3 py-1.5 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
                         >
                             {classes.map((cls) => (
                                 <option key={cls.enrollmentId} value={cls.enrollmentId}>
@@ -328,7 +328,7 @@ export default function StudentClassroom() {
                     ariaLabel="Subject details tabs"
                 />
 
-                <div className="flex items-center gap-1 rounded-xl border border-neutral-200 bg-white p-1 shadow-sm" role="group" aria-label="Select quarter">
+                <div className="flex items-center gap-1 rounded-xl bg-[var(--surface-subtle)] p-1" role="group" aria-label="Select quarter">
                     {quarters.map((quarter) => (
                         <button
                             key={quarter}
@@ -439,7 +439,7 @@ export default function StudentClassroom() {
                 return (
                     <div className="flex flex-col gap-4" aria-label="Activities and scores matrix">
                         {/* Activities Filter Bar */}
-                        <div className="flex flex-wrap items-end gap-3 p-4 bg-white rounded-2xl border border-neutral-200 shadow-sm">
+                        <div className="flex flex-wrap items-end gap-3 p-4 bg-white rounded-2xl shadow-sm">
                             <div className="flex flex-col gap-1">
                                 <label htmlFor="matrix-subject-filter" className="text-xs font-semibold text-neutral-500">
                                     Subject
@@ -448,7 +448,7 @@ export default function StudentClassroom() {
                                     id="matrix-subject-filter"
                                     value={selectedSubjectFilter}
                                     onChange={(e) => setSelectedSubjectFilter(e.target.value)}
-                                    className="rounded-xl border border-neutral-300 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 shadow-sm focus:border-emerald-600 focus:outline-none min-w-[200px]"
+                                    className="rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 min-w-[200px]"
                                 >
                                     <option value="">All Subjects</option>
                                     {selectedClass.subjects.map((sub) => (
@@ -469,7 +469,7 @@ export default function StudentClassroom() {
                                     value={activitiesDateFrom}
                                     max={activitiesDateTo || undefined}
                                     onChange={(e) => setActivitiesDateFrom(e.target.value)}
-                                    className="rounded-xl border border-neutral-300 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 shadow-sm focus:border-emerald-600 focus:outline-none"
+                                    className="rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
                                 />
                             </div>
 
@@ -483,7 +483,7 @@ export default function StudentClassroom() {
                                     value={activitiesDateTo}
                                     min={activitiesDateFrom || undefined}
                                     onChange={(e) => setActivitiesDateTo(e.target.value)}
-                                    className="rounded-xl border border-neutral-300 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 shadow-sm focus:border-emerald-600 focus:outline-none"
+                                    className="rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
                                 />
                             </div>
 
@@ -494,7 +494,7 @@ export default function StudentClassroom() {
                                     setActivitiesDateFrom("");
                                     setActivitiesDateTo("");
                                 }}
-                                className="rounded-xl border border-neutral-300 bg-white px-4 py-2 text-xs font-semibold text-neutral-700 hover:bg-neutral-50 shadow-sm transition cursor-pointer"
+                                className="rounded-xl bg-[var(--surface-subtle)] px-4 py-2 text-xs font-semibold text-neutral-700 hover:bg-[var(--surface-subtle-hover)] transition cursor-pointer"
                             >
                                 Clear Filter
                             </button>
@@ -502,7 +502,7 @@ export default function StudentClassroom() {
 
                         {displayActivities.length === 0 ? (
                             <section className="student-classes__matrix-card">
-                                <div className="border-b px-5 py-4">
+                                <div className="bg-[var(--surface-tint)] px-5 py-4">
                                     <h4 className="text-[0.9375rem] font-bold text-neutral-900">
                                         Activities &amp; Scores — Quarter {activeQuarter}
                                     </h4>
@@ -529,7 +529,7 @@ export default function StudentClassroom() {
                         ) : (
                             <section className="student-classes__matrix-card" aria-label="Activities Matrix">
                                 {/* Mobile-only Subject Column Toggle Toolbar */}
-                                <div className="flex md:hidden items-center justify-between px-3.5 py-2.5 bg-neutral-50 border-b border-neutral-200">
+                                <div className="flex md:hidden items-center justify-between px-3.5 py-2.5 bg-[var(--surface-tint)]">
                                     <div className="flex items-center gap-2 text-xs text-neutral-600">
                                         <span className="font-semibold text-neutral-800">Subject Column:</span>
                                         <span className={isSubjectCollapsed ? "text-amber-700 font-bold" : "text-[#176B3A] font-bold"}>
@@ -539,7 +539,7 @@ export default function StudentClassroom() {
                                     <button
                                         type="button"
                                         onClick={() => setIsSubjectCollapsed((prev) => !prev)}
-                                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-neutral-300 bg-white text-neutral-800 shadow-xs hover:bg-neutral-100 active:scale-95 transition cursor-pointer"
+                                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg bg-[var(--surface-subtle)] text-neutral-800 hover:bg-[var(--surface-subtle-hover)] active:scale-95 transition cursor-pointer"
                                         aria-label={isSubjectCollapsed ? "Expand Subject Column" : "Collapse Subject Column"}
                                     >
                                         {isSubjectCollapsed ? (
@@ -652,7 +652,7 @@ export default function StudentClassroom() {
                                                             {/* Mobile view when collapsed */}
                                                             <div className={`${isSubjectCollapsed ? "block md:hidden" : "hidden"} text-center`}>
                                                                 <span
-                                                                    className="inline-block px-1.5 py-0.5 rounded font-bold text-[0.6875rem] bg-emerald-50 text-[#176B3A] border border-emerald-200 tracking-tight leading-tight"
+                                                                    className="inline-block px-1.5 py-0.5 rounded font-bold text-[0.6875rem] bg-emerald-50 text-[#176B3A] tracking-tight leading-tight"
                                                                     title={`${subject.name}${subject.faculty ? ` • ${subject.faculty}` : ""}`}
                                                                 >
                                                                     {subject.code || subject.name.slice(0, 4).toUpperCase()}
@@ -719,7 +719,7 @@ export default function StudentClassroom() {
                                         </tbody>
                                     </table>
                                 </div>
-                                <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-neutral-200 bg-neutral-50/70 text-[0.75rem] text-neutral-500">
+                                <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 bg-[var(--surface-tint)] text-[0.75rem] text-neutral-500">
                                     <div className="flex flex-wrap items-center gap-3">
                                         <span className="font-semibold text-neutral-600">Legend:</span>
                                         <span className="inline-flex items-center gap-1.5"><span className="student-classes__badge-act">ACT</span> Activity</span>
@@ -765,7 +765,7 @@ export default function StudentClassroom() {
                 return (
                     <div className="flex flex-col gap-4" aria-label="Attendance matrix">
                         {/* Attendance Filter Bar */}
-                        <div className="flex flex-wrap items-end gap-3 p-4 bg-white rounded-2xl border border-neutral-200 shadow-sm">
+                        <div className="flex flex-wrap items-end gap-3 p-4 bg-white rounded-2xl shadow-sm">
                             <div className="flex flex-col gap-1">
                                 <label htmlFor="attendance-subject-filter" className="text-xs font-semibold text-neutral-500">
                                     Subject
@@ -774,7 +774,7 @@ export default function StudentClassroom() {
                                     id="attendance-subject-filter"
                                     value={attendanceSubjectFilter}
                                     onChange={(e) => setAttendanceSubjectFilter(e.target.value)}
-                                    className="rounded-xl border border-neutral-300 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 shadow-sm focus:border-emerald-600 focus:outline-none min-w-[200px]"
+                                    className="rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 min-w-[200px]"
                                 >
                                     <option value="">All Subjects</option>
                                     {selectedClass.subjects.map((sub) => (
@@ -795,7 +795,7 @@ export default function StudentClassroom() {
                                     value={attendanceDateFrom}
                                     max={attendanceDateTo || undefined}
                                     onChange={(e) => setAttendanceDateFrom(e.target.value)}
-                                    className="rounded-xl border border-neutral-300 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 shadow-sm focus:border-emerald-600 focus:outline-none"
+                                    className="rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
                                 />
                             </div>
 
@@ -809,7 +809,7 @@ export default function StudentClassroom() {
                                     value={attendanceDateTo}
                                     min={attendanceDateFrom || undefined}
                                     onChange={(e) => setAttendanceDateTo(e.target.value)}
-                                    className="rounded-xl border border-neutral-300 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 shadow-sm focus:border-emerald-600 focus:outline-none"
+                                    className="rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
                                 />
                             </div>
 
@@ -820,7 +820,7 @@ export default function StudentClassroom() {
                                     setAttendanceDateFrom("");
                                     setAttendanceDateTo("");
                                 }}
-                                className="rounded-xl border border-neutral-300 bg-white px-4 py-2 text-xs font-semibold text-neutral-700 hover:bg-neutral-50 shadow-sm transition cursor-pointer"
+                                className="rounded-xl bg-[var(--surface-subtle)] px-4 py-2 text-xs font-semibold text-neutral-700 hover:bg-[var(--surface-subtle-hover)] transition cursor-pointer"
                             >
                                 Clear Filter
                             </button>
@@ -828,7 +828,7 @@ export default function StudentClassroom() {
 
                         {selectedClass.subjects.length === 0 ? (
                             <section className="student-classes__matrix-card" aria-label="Attendance Matrix">
-                                <div className="border-b px-5 py-4">
+                                <div className="bg-[var(--surface-tint)] px-5 py-4">
                                     <h4 className="text-[0.9375rem] font-bold text-neutral-900">
                                         Attendance — Quarter {activeQuarter}
                                     </h4>
@@ -848,7 +848,7 @@ export default function StudentClassroom() {
                             </section>
                         ) : filteredAttendanceSubjects.length === 0 ? (
                             <section className="student-classes__matrix-card" aria-label="Attendance Matrix">
-                                <div className="border-b px-5 py-4">
+                                <div className="bg-[var(--surface-tint)] px-5 py-4">
                                     <h4 className="text-[0.9375rem] font-bold text-neutral-900">
                                         Attendance — Quarter {activeQuarter}
                                     </h4>
@@ -868,7 +868,7 @@ export default function StudentClassroom() {
                             </section>
                         ) : sortedAttendanceDates.length === 0 ? (
                             <section className="student-classes__matrix-card" aria-label="Attendance Matrix">
-                                <div className="border-b px-5 py-4">
+                                <div className="bg-[var(--surface-tint)] px-5 py-4">
                                     <h4 className="text-[0.9375rem] font-bold text-neutral-900">
                                         Attendance — Quarter {activeQuarter}
                                     </h4>
@@ -895,7 +895,7 @@ export default function StudentClassroom() {
                         ) : (
                             <section className="student-classes__matrix-card" aria-label="Attendance Matrix">
                                 {/* Mobile-only Subject Column Toggle Toolbar */}
-                                <div className="flex md:hidden items-center justify-between px-3.5 py-2.5 bg-neutral-50 border-b border-neutral-200">
+                                <div className="flex md:hidden items-center justify-between px-3.5 py-2.5 bg-[var(--surface-tint)]">
                                     <div className="flex items-center gap-2 text-xs text-neutral-600">
                                         <span className="font-semibold text-neutral-800">Subject Column:</span>
                                         <span className={isAttendanceSubjectCollapsed ? "text-amber-700 font-bold" : "text-[#176B3A] font-bold"}>
@@ -905,7 +905,7 @@ export default function StudentClassroom() {
                                     <button
                                         type="button"
                                         onClick={() => setIsAttendanceSubjectCollapsed((prev) => !prev)}
-                                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-neutral-300 bg-white text-neutral-800 shadow-xs hover:bg-neutral-100 active:scale-95 transition cursor-pointer"
+                                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg bg-[var(--surface-subtle)] text-neutral-800 hover:bg-[var(--surface-subtle-hover)] active:scale-95 transition cursor-pointer"
                                         aria-label={isAttendanceSubjectCollapsed ? "Expand Subject Column" : "Collapse Subject Column"}
                                     >
                                         {isAttendanceSubjectCollapsed ? (
@@ -1047,7 +1047,7 @@ export default function StudentClassroom() {
                                                             {/* Mobile view when collapsed */}
                                                             <div className={`${isAttendanceSubjectCollapsed ? "block md:hidden" : "hidden"} text-center`}>
                                                                 <span
-                                                                    className="inline-block px-1.5 py-0.5 rounded font-bold text-[0.6875rem] bg-emerald-50 text-[#176B3A] border border-emerald-200 tracking-tight leading-tight"
+                                                                    className="inline-block px-1.5 py-0.5 rounded font-bold text-[0.6875rem] bg-emerald-50 text-[#176B3A] tracking-tight leading-tight"
                                                                     title={`${subject.name}${subject.faculty ? ` • ${subject.faculty}` : ""}`}
                                                                 >
                                                                     {subject.code || subject.name.slice(0, 4).toUpperCase()}
@@ -1081,7 +1081,7 @@ export default function StudentClassroom() {
                                                                 return (
                                                                     <td key={dateStr} className="student-classes__matrix-act-col text-center">
                                                                         <span
-                                                                            className="inline-flex items-center gap-1 text-[0.6875rem] font-bold px-2 py-0.5 rounded-full capitalize bg-emerald-50 text-emerald-700 border border-emerald-200"
+                                                                            className="inline-flex items-center gap-1 text-[0.6875rem] font-bold px-2 py-0.5 rounded-full capitalize bg-emerald-50 text-emerald-700"
                                                                             title={`${subject.name} • ${dateStr} • Present`}
                                                                         >
                                                                             <FiCheck className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -1094,7 +1094,7 @@ export default function StudentClassroom() {
                                                                 return (
                                                                     <td key={dateStr} className="student-classes__matrix-act-col text-center">
                                                                         <span
-                                                                            className="inline-flex items-center gap-1 text-[0.6875rem] font-bold px-2 py-0.5 rounded-full capitalize bg-rose-50 text-rose-700 border border-rose-200"
+                                                                            className="inline-flex items-center gap-1 text-[0.6875rem] font-bold px-2 py-0.5 rounded-full capitalize bg-rose-50 text-rose-700"
                                                                             title={`${subject.name} • ${dateStr} • Absent`}
                                                                         >
                                                                             <FiX className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -1107,7 +1107,7 @@ export default function StudentClassroom() {
                                                                 return (
                                                                     <td key={dateStr} className="student-classes__matrix-act-col text-center">
                                                                         <span
-                                                                            className="inline-flex items-center gap-1 text-[0.6875rem] font-bold px-2 py-0.5 rounded-full capitalize bg-amber-50 text-amber-700 border border-amber-200"
+                                                                            className="inline-flex items-center gap-1 text-[0.6875rem] font-bold px-2 py-0.5 rounded-full capitalize bg-amber-50 text-amber-700"
                                                                             title={`${subject.name} • ${dateStr} • Late`}
                                                                         >
                                                                             <FiAlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -1167,19 +1167,19 @@ export default function StudentClassroom() {
                                 </div>
 
                                 {/* Footer / Legend */}
-                                <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-neutral-200 bg-neutral-50/70 text-[0.75rem] text-neutral-500">
+                                <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 bg-[var(--surface-tint)] text-[0.75rem] text-neutral-500">
                                     <div className="flex flex-wrap items-center gap-3">
                                         <span className="font-semibold text-neutral-600">Legend:</span>
                                         <span className="inline-flex items-center gap-1.5">
                                             <span className="student-classes__badge-att">ATT</span> Attendance
                                         </span>
                                         <span className="inline-flex items-center gap-1.5">
-                                            <span className="inline-flex items-center gap-1 text-[0.6875rem] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                            <span className="inline-flex items-center gap-1 text-[0.6875rem] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
                                                 <FiCheck className="h-3 w-3" /> Present
                                             </span>
                                         </span>
                                         <span className="inline-flex items-center gap-1.5">
-                                            <span className="inline-flex items-center gap-1 text-[0.6875rem] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                                            <span className="inline-flex items-center gap-1 text-[0.6875rem] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">
                                                 <FiAlertTriangle className="h-3 w-3" /> Absent
                                             </span>
                                         </span>

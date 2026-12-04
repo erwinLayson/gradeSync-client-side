@@ -659,7 +659,7 @@ export default function FacultyGradebook() {
                 <div className="space-y-1">
                     <button
                         type="button"
-                        className="faculty-gradebook__back inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold shadow-2xs mb-1"
+                        className="faculty-gradebook__back inline-flex cursor-pointer items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold mb-1"
                         aria-label="Back to class list"
                         onClick={handleBackToClassList}
                     >
@@ -695,7 +695,7 @@ export default function FacultyGradebook() {
                         id="academic-period-select"
                         value={quarter}
                         onChange={(e) => handleQuarterChange(Number(e.target.value))}
-                        className="faculty-gradebook__period-select cursor-pointer rounded-lg border px-3.5 py-2 text-sm font-semibold shadow-2xs"
+                        className="faculty-gradebook__period-select cursor-pointer rounded-lg px-3.5 py-2 text-sm font-semibold"
                     >
                         {quarters.map((q) => (
                             <option key={q} value={q}>
@@ -708,7 +708,7 @@ export default function FacultyGradebook() {
 
             {/* ==================== Locked Quarter Alert Banner ==================== */}
             {isQuarterLocked && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-700/50 dark:bg-amber-950/30">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-amber-50 p-4 dark:bg-amber-950/30">
                     <div className="flex items-center gap-3">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300">
                             <FiLock className="w-5 h-5" aria-hidden="true" />
@@ -734,7 +734,7 @@ export default function FacultyGradebook() {
                     <button
                         type="button"
                         onClick={() => navigate("/faculty/amendments")}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-800 shadow-sm hover:bg-amber-50 dark:border-amber-700 dark:bg-slate-800 dark:text-amber-300"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:bg-slate-800 dark:text-amber-300"
                     >
                         <FiFileText aria-hidden="true" />
                         View My Amendment Requests
@@ -744,7 +744,7 @@ export default function FacultyGradebook() {
 
             {/* ==================== Composite Subject Tabs (MAPEH etc.) ==================== */}
             {isCompositeSubject && components.length > 0 ? (
-                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 bg-white p-3 shadow-2xs">
+                <div className="flex flex-wrap items-center gap-2 rounded-xl bg-white p-3">
                     <span className="text-xs font-bold text-gray-500 mr-1">Component:</span>
                     <button
                         type="button"
@@ -869,7 +869,7 @@ export default function FacultyGradebook() {
             {/* ==================== Grade Sheet Panel (ModuLearn Pattern) ==================== */}
             <section className="faculty-gradebook__sheet-card" aria-labelledby="grade-sheet-title">
                 {/* Header */}
-                <div className="flex flex-wrap items-center justify-between gap-4 p-5 border-b border-gray-200">
+                <div className="flex flex-wrap items-center justify-between gap-4 bg-[var(--surface-tint)] p-5">
                     <div>
                         <h2 id="grade-sheet-title" className="text-lg font-bold text-gray-900">
                             Grade Sheet
@@ -882,15 +882,15 @@ export default function FacultyGradebook() {
                     <div className="flex items-center gap-3">
                         {/* Save status badge */}
                         {isQuarterLocked ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-amber-700 bg-amber-50">
                                 <FiLock className="w-3.5 h-3.5" /> Locked
                             </span>
                         ) : isDirty ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-amber-700 bg-amber-50">
                                 Unsaved changes
                             </span>
                         ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold text-emerald-700 bg-emerald-50">
                                 <FiCheck className="w-3.5 h-3.5" /> Saved
                             </span>
                         )}
@@ -948,7 +948,7 @@ export default function FacultyGradebook() {
                                 <span>Add Assessment</span>
                             </button>
                         ) : (
-                            <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
+                            <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 text-xs font-semibold">
                                 <FiLock className="w-3.5 h-3.5 text-amber-700" />
                                 <span>Quarter {quarter} is locked — assessments cannot be added</span>
                             </div>
@@ -1134,7 +1134,7 @@ export default function FacultyGradebook() {
                                                 >
                                                     {isStudentColCollapsed ? (
                                                         <span
-                                                            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#EAF5EE] text-[#176B3A] font-bold text-xs border border-[#176B3A]/20"
+                                                            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#EAF5EE] text-[#176B3A] font-bold text-xs"
                                                             title={student.fullname}
                                                         >
                                                             {getInitials(student.fullname)}
@@ -1186,7 +1186,7 @@ export default function FacultyGradebook() {
                                                                             disabled={isCellLocked}
                                                                             className={`faculty-gradebook__score-input ${
                                                                                 hasPermission
-                                                                                    ? "ring-2 ring-emerald-500 border-emerald-500 bg-emerald-50/40 text-emerald-900 font-bold"
+                                                                                    ? "ring-2 ring-emerald-500 bg-emerald-50/40 text-emerald-900 font-bold"
                                                                                     : isCellLocked
                                                                                     ? "bg-slate-100 text-slate-500 cursor-not-allowed opacity-80"
                                                                                     : ""
@@ -1333,7 +1333,7 @@ export default function FacultyGradebook() {
                 )}
 
                 {/* Footer */}
-                <div className="flex flex-wrap items-center justify-between gap-3 p-4 border-t border-gray-200 bg-gray-50/50 text-xs text-gray-500">
+                <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-[var(--surface-tint)] text-xs text-gray-500">
                     <p className="flex items-center gap-1.5 font-medium">
                         <FiUsers className="w-4 h-4 text-gray-400" />
                         <span>
@@ -1359,7 +1359,7 @@ export default function FacultyGradebook() {
             >
                 {modal && (
                     <form className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" onSubmit={handleAssessmentSubmit} noValidate>
-                        <header className="faculty-gradebook__modal-header shrink-0 flex items-start justify-between gap-4 p-6 pb-4 border-b border-[var(--neutral-border)]">
+                        <header className="faculty-gradebook__modal-header shrink-0 flex items-start justify-between gap-4 bg-[var(--surface-tint)] p-6 pb-4">
                             <div className="faculty-gradebook__modal-heading">
                                 <span className="faculty-gradebook__modal-eyebrow text-[0.625rem] font-bold uppercase tracking-[0.08em]">
                                     {modal.mode === "create" ? "New record" : "Edit record"}
@@ -1398,7 +1398,7 @@ export default function FacultyGradebook() {
                                     <input
                                         id="assessment-title"
                                         type="text"
-                                        className="faculty-gradebook__form-input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                        className="faculty-gradebook__form-input w-full rounded-lg px-3 py-2.5 text-sm"
                                         placeholder="Quiz 1: Fractions"
                                         autoFocus
                                         name="title"
@@ -1415,7 +1415,7 @@ export default function FacultyGradebook() {
                                     </label>
                                     <select
                                         id="assessment-type"
-                                        className="faculty-gradebook__form-input w-full rounded-lg border px-3 py-2.5 text-sm cursor-pointer"
+                                        className="faculty-gradebook__form-input w-full rounded-lg px-3 py-2.5 text-sm cursor-pointer"
                                         name="type"
                                         value={modalForm.type}
                                         onChange={handleModalInputChange}
@@ -1439,7 +1439,7 @@ export default function FacultyGradebook() {
                                         type="number"
                                         min={0.01}
                                         step="0.01"
-                                        className="faculty-gradebook__form-input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                        className="faculty-gradebook__form-input w-full rounded-lg px-3 py-2.5 text-sm"
                                         placeholder="20"
                                         name="maxScore"
                                         value={modalForm.maxScore}
@@ -1457,7 +1457,7 @@ export default function FacultyGradebook() {
                                     <input
                                         id="assessment-date"
                                         type="date"
-                                        className="faculty-gradebook__form-input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                        className="faculty-gradebook__form-input w-full rounded-lg px-3 py-2.5 text-sm"
                                         name="dateGiven"
                                         value={modalForm.dateGiven}
                                         onChange={handleModalInputChange}
@@ -1466,10 +1466,10 @@ export default function FacultyGradebook() {
                             </div>
                         </div>
 
-                        <footer className="faculty-gradebook__form-footer shrink-0 flex justify-end gap-3 border-t border-[var(--neutral-border)] p-4 px-6 bg-neutral-50">
+                        <footer className="faculty-gradebook__form-footer shrink-0 flex justify-end gap-3 p-4 px-6 bg-[var(--surface-tint)]">
                             <button
                                 type="button"
-                                className="faculty-gradebook__form-cancel rounded-lg border px-4 py-2.5 text-sm font-semibold cursor-pointer"
+                                className="faculty-gradebook__form-cancel rounded-lg px-4 py-2.5 text-sm font-semibold cursor-pointer"
                                 onClick={closeModal}
                             >
                                 Cancel

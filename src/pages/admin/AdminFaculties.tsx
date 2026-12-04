@@ -269,7 +269,7 @@ export default function AdminFaculties() {
                     selectedFaculty ? (
                         <button
                             type="button"
-                            className="faculties__back inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-semibold"
+                            className="faculties__back inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
                             onClick={() => {
                                 setSelectedFaculty(null);
                                 setFacultySubjectsDetails(null);
@@ -296,7 +296,7 @@ export default function AdminFaculties() {
                             </button>
                             <button
                                 type="button"
-                                className="faculties__refresh inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-semibold"
+                                className="faculties__refresh inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
                                 onClick={() => fetchFaculties("/faculties")}
                                 aria-label="Refresh faculty list"
                             >
@@ -413,7 +413,7 @@ export default function AdminFaculties() {
                                     </p>
                                 </div>
                             </div>
-                            <div className="faculties__profile-badge flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-3.5 py-2.5">
+                            <div className="faculties__profile-badge flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-3.5 py-2.5">
                                 <span className="faculties__profile-badge-count text-[1.375rem] font-bold leading-none">
                                     {loadingFacultyDetails ? "…" : subjectCount}
                                 </span>
@@ -422,16 +422,16 @@ export default function AdminFaculties() {
                         </div>
 
                         {/* Quick stats */}
-                        <div className="faculties__stats grid grid-cols-1 gap-3 border-b p-5 sm:grid-cols-3">
-                            <div className="faculties__stat flex flex-col gap-0.5 rounded-lg border p-3">
+                        <div className="faculties__stats grid grid-cols-1 gap-3 p-5 sm:grid-cols-3">
+                            <div className="faculties__stat flex flex-col gap-0.5 rounded-lg p-3">
                                 <span className="faculties__stat-label text-[0.625rem] font-bold uppercase tracking-[0.08em]">Assigned Subjects</span>
                                 <span className="faculties__stat-value text-[0.9375rem] font-bold">{subjectCount}</span>
                             </div>
-                            <div className="faculties__stat flex flex-col gap-0.5 rounded-lg border p-3">
+                            <div className="faculties__stat flex flex-col gap-0.5 rounded-lg p-3">
                                 <span className="faculties__stat-label text-[0.625rem] font-bold uppercase tracking-[0.08em]">Total Units</span>
                                 <span className="faculties__stat-value text-[0.9375rem] font-bold">{totalUnits}</span>
                             </div>
-                            <div className="faculties__stat flex flex-col gap-0.5 rounded-lg border p-3">
+                            <div className="faculties__stat flex flex-col gap-0.5 rounded-lg p-3">
                                 <span className="faculties__stat-label text-[0.625rem] font-bold uppercase tracking-[0.08em]">Classes Handled</span>
                                 <span className="faculties__stat-value text-[0.9375rem] font-bold">{classCount}</span>
                             </div>
@@ -456,7 +456,7 @@ export default function AdminFaculties() {
                                     <Skeleton count={3} lines={1} height="3.5rem" gap="0.75rem" />
                                 </div>
                             ) : facultySubjectsDetails && facultySubjectsDetails.length > 0 ? (
-                                <div className="data-table__wrap mt-4 rounded-xl border">
+                                <div className="data-table__wrap mt-4 rounded-xl">
                                     <table className="data-table">
                                         <thead>
                                             <tr>
@@ -487,7 +487,7 @@ export default function AdminFaculties() {
                                     </table>
                                 </div>
                             ) : (
-                                <div className="faculties__no-subjects mt-4 flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-10 text-center">
+                                <div className="faculties__no-subjects mt-4 flex flex-col items-center justify-center rounded-xl px-6 py-10 text-center">
                                     <span className="faculties__no-subjects-icon inline-flex h-12 w-12 items-center justify-center rounded-full" aria-hidden="true">
                                         <FiBookOpen />
                                     </span>
@@ -510,7 +510,7 @@ export default function AdminFaculties() {
                 className="faculties-modal__panel w-full rounded-3xl bg-white shadow-xl"
             >
                 <form className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" onSubmit={handleSubmit} noValidate>
-                    <header className="faculties-modal__header shrink-0 flex items-start justify-between gap-4 p-6 pb-4 border-b border-[var(--neutral-border)]">
+                    <header className="faculties-modal__header shrink-0 flex items-start justify-between gap-4 p-6 pb-4 bg-[var(--surface-tint)]">
                         <div className="faculties-modal__heading">
                             <span className="faculties-modal__eyebrow">{modalStatus === "create" ? "New record" : "Update record"}</span>
                             <h3 id="faculties-modal-title" className="faculties-modal__title mt-0.5 text-xl font-bold">
@@ -532,7 +532,7 @@ export default function AdminFaculties() {
                                 <input
                                     id="faculty-email"
                                     type="email"
-                                    className="faculties-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                    className="faculties-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                     placeholder="faculty@school.edu.ph"
                                     autoFocus
                                     onChange={handleCreateModalInputChange}
@@ -545,7 +545,7 @@ export default function AdminFaculties() {
                                 <input
                                     id="faculty-firstname"
                                     type="text"
-                                    className="faculties-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                    className="faculties-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                     placeholder="Maria"
                                     onChange={handleCreateModalInputChange}
                                     name="firstname"
@@ -557,7 +557,7 @@ export default function AdminFaculties() {
                                 <input
                                     id="faculty-middlename"
                                     type="text"
-                                    className="faculties-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                    className="faculties-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                     placeholder="Santos"
                                     onChange={handleCreateModalInputChange}
                                     name="middlename"
@@ -569,7 +569,7 @@ export default function AdminFaculties() {
                                 <input
                                     id="faculty-lastname"
                                     type="text"
-                                    className="faculties-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                    className="faculties-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                     placeholder="Dela Cruz"
                                     onChange={handleCreateModalInputChange}
                                     name="lastname"
@@ -582,7 +582,7 @@ export default function AdminFaculties() {
                                 </label>
                                 <select
                                     id="faculty-suffix"
-                                    className="faculties-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                    className="faculties-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                     defaultValue=""
                                     onChange={handleCreateModalInputChange}
                                     name="suffix"
@@ -602,7 +602,7 @@ export default function AdminFaculties() {
                                 </label>
                                 <select
                                     id="faculty-gender"
-                                    className="faculties-form__input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                    className="faculties-form__input w-full rounded-lg px-3 py-2.5 text-sm"
                                     onChange={handleCreateModalInputChange}
                                     name="gender"
                                     value={form.gender ?? ""}
@@ -619,7 +619,7 @@ export default function AdminFaculties() {
                                 </label>
                                 <select
                                     id="faculty-role"
-                                    className="faculties-form__input w-full rounded-lg border px-3 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-60"
+                                    className="faculties-form__input w-full rounded-lg px-3 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-60"
                                     onChange={handleCreateModalInputChange}
                                     name="role"
                                     value={form.role}
@@ -644,8 +644,8 @@ export default function AdminFaculties() {
                         </div>
                     </div>
 
-                    <footer className="faculties-form__footer shrink-0 flex justify-end gap-3 border-t border-[var(--neutral-border)] p-4 px-6 bg-neutral-50">
-                        <button type="button" className="faculties-form__cancel rounded-lg border px-4 py-2.5 text-sm font-semibold" onClick={closeModal}>
+                    <footer className="faculties-form__footer shrink-0 flex justify-end gap-3 p-4 px-6 bg-[var(--surface-tint)]">
+                        <button type="button" className="faculties-form__cancel rounded-lg px-4 py-2.5 text-sm font-semibold" onClick={closeModal}>
                             Cancel
                         </button>
                         <button type="submit" disabled={submitting} className="faculties-form__submit inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold">

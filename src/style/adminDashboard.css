@@ -102,21 +102,22 @@
 /* ---------- Quick action buttons ---------- */
 .dashboard__quick {
   background: var(--surface-white);
-  box-shadow: var(--shadow-sm);
+  border: none;
+  box-shadow: none;
   transition:
-    border-color var(--transition-base),
+    background var(--transition-base),
     box-shadow var(--transition-base),
     transform var(--transition-base);
 }
 
 .dashboard__quick:hover {
-  border-color: var(--primary);
-  box-shadow: var(--shadow-md);
+  background: var(--surface-tint);
+  box-shadow: var(--shadow-sm);
   transform: translateY(-2px);
 }
 
 .dashboard__quick:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -137,12 +138,14 @@
 
 /* ---------- Recent activity ---------- */
 .dashboard__activity-item {
-  padding: 0.875rem 0;
-  border-bottom: 1px solid var(--neutral-border);
+  padding: 0.875rem 0.5rem;
+  border-bottom: none;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
 }
 
-.dashboard__activity-item:last-child {
-  border-bottom: none;
+.dashboard__activity-item:hover {
+  background: var(--surface-tint);
 }
 
 .dashboard__activity-icon {
@@ -166,19 +169,17 @@
 
 /* ---------- Attention Required ---------- */
 .dashboard__attention-item {
-  border-color: #F5E6B8;
+  border: none;
   background: var(--accent-light);
-  transition:
-    border-color var(--transition-base),
-    box-shadow var(--transition-base);
+  transition: background var(--transition-base);
 }
 
 .dashboard__attention-item:hover {
-  box-shadow: var(--shadow-sm);
+  background: #FAF0D7;
 }
 
 .dashboard__attention-item--error {
-  border-color: #FECACA;
+  border: none;
   background: #FEF2F2;
 }
 
@@ -195,12 +196,11 @@
 .dashboard__attention-action {
   color: var(--primary-dark);
   background: var(--surface-white);
-  border: 1px solid var(--neutral-border);
+  border: none;
 }
 
 .dashboard__attention-action:hover {
-  background: var(--surface-bg);
-  border-color: var(--primary);
+  background: var(--primary-light);
 }
 
 /* ---------- Academic Progress ---------- */
@@ -221,12 +221,12 @@
 
 /* ---------- Enrollment status ---------- */
 .dashboard__status {
-  border-color: #C8E6D0;
+  border: none;
   background: var(--primary-light);
 }
 
 .dashboard__status--closed {
-  border-color: #FECACA;
+  border: none;
   background: #FEF2F2;
 }
 
@@ -313,16 +313,17 @@
 /* ---------- At-a-glance snapshot ---------- */
 .dashboard__snapshot {
   background: var(--surface-white);
-  box-shadow: var(--shadow-sm);
+  border: none;
+  box-shadow: none;
   transition:
-    border-color var(--transition-base),
+    background var(--transition-base),
     box-shadow var(--transition-base),
     transform var(--transition-base);
 }
 
 .dashboard__snapshot:hover {
-  border-color: var(--primary);
-  box-shadow: var(--shadow-md);
+  background: var(--surface-tint);
+  box-shadow: var(--shadow-sm);
   transform: translateY(-2px);
 }
 

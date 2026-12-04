@@ -299,7 +299,7 @@ export default function DeveloperUsers() {
 
             {/* ==================== Role login switches ==================== */}
             <div className="analytics__card section overflow-hidden">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--surface-tint)] p-5">
                     <div className="min-w-0">
                         <h4 className="text-sm font-bold text-neutral-800">Role login switches</h4>
                         <p className="mt-0.5 text-[0.75rem] text-neutral-500">
@@ -315,7 +315,7 @@ export default function DeveloperUsers() {
                     {flagsLoading ? (
                         <div className="grid grid-cols-1 gap-3">
                             {Array.from({ length: 3 }).map((_, index) => (
-                                <div key={index} className="flex items-center gap-4 rounded-xl border border-[var(--neutral-border)] p-4">
+                                <div key={index} className="flex items-center gap-4 rounded-xl bg-[var(--surface-tint)] p-4">
                                     <SkeletonLine width="2.75rem" height="2.75rem" radius="0.75rem" />
                                     <div className="min-w-0 flex-1">
                                         <SkeletonLine width="30%" height="0.875rem" />
@@ -334,7 +334,7 @@ export default function DeveloperUsers() {
                                 return (
                                     <li
                                         key={sw.key}
-                                        className={`developer-feature flex flex-wrap items-center gap-4 rounded-xl border border-[var(--neutral-border)] p-4 ${enabled ? "" : "developer-feature--disabled"}`}
+                                        className={`developer-feature flex flex-wrap items-center gap-4 rounded-xl p-4 ${enabled ? "" : "developer-feature--disabled"}`}
                                     >
                                         <span className="developer-feature__icon inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg" aria-hidden="true">
                                             <RoleIcon />
@@ -371,7 +371,7 @@ export default function DeveloperUsers() {
 
             {/* ==================== Filters + list ==================== */}
             <div className="analytics__card section overflow-hidden">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--surface-tint)] p-5">
                     <div className="min-w-0">
                         <h4 className="text-sm font-bold text-neutral-800">All accounts</h4>
                         <p className="mt-0.5 text-[0.75rem] text-neutral-500">
@@ -386,13 +386,13 @@ export default function DeveloperUsers() {
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
                             placeholder="Search by email or ID…"
-                            className="developer-search w-56 rounded-lg border py-2 pl-9 pr-3 text-sm"
+                            className="developer-search w-56 rounded-lg py-2 pl-9 pr-3 text-sm"
                             aria-label="Search accounts by email or ID"
                         />
                     </label>
                 </div>
 
-                <div className="flex flex-wrap gap-2 border-b px-5 py-3" role="group" aria-label="Filter by role">
+                <div className="flex flex-wrap gap-2 bg-[var(--surface-tint)] px-5 py-3" role="group" aria-label="Filter by role">
                     {ROLE_FILTERS.map((filter) => (
                         <button
                             key={filter.value}
@@ -414,7 +414,7 @@ export default function DeveloperUsers() {
                     {loading ? (
                         <div className="grid grid-cols-1 gap-3">
                             {Array.from({ length: 4 }).map((_, index) => (
-                                <div key={index} className="flex items-center gap-4 rounded-xl border border-[var(--neutral-border)] p-4">
+                                <div key={index} className="flex items-center gap-4 rounded-xl bg-[var(--surface-tint)] p-4">
                                     <SkeletonLine width="2.75rem" height="2.75rem" radius="0.75rem" />
                                     <div className="min-w-0 flex-1">
                                         <SkeletonLine width="35%" height="0.875rem" />
@@ -444,7 +444,7 @@ export default function DeveloperUsers() {
                                 return (
                                     <li
                                         key={account.id}
-                                        className={`developer-feature flex flex-wrap items-center gap-4 rounded-xl border border-[var(--neutral-border)] p-4 ${active ? "" : "developer-feature--disabled"}`}
+                                        className={`developer-feature flex flex-wrap items-center gap-4 rounded-xl p-4 ${active ? "" : "developer-feature--disabled"}`}
                                     >
                                         <span className="developer-feature__icon inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg" aria-hidden="true">
                                             <RoleIcon />
@@ -475,7 +475,7 @@ export default function DeveloperUsers() {
                                                 value={account.role}
                                                 disabled={busy}
                                                 onChange={(event) => handleRolePick(account, event.target.value as UserRoles)}
-                                                className="developer-input rounded-lg border px-2.5 py-1.5 text-xs font-semibold"
+                                                className="developer-input rounded-lg px-2.5 py-1.5 text-xs font-semibold"
                                             >
                                                 {!ROLE_META[account.role] && (
                                                     <option value={account.role}>
@@ -499,7 +499,7 @@ export default function DeveloperUsers() {
                                                 setResetTarget(account);
                                                 setTempPassword(null);
                                             }}
-                                            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--neutral-border)] px-2.5 py-1.5 text-xs font-semibold text-neutral-600 transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:opacity-50"
+                                            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs font-semibold text-neutral-600 transition-colors hover:bg-[var(--primary-light)] hover:text-[var(--primary)] disabled:opacity-50"
                                         >
                                             <FiKey aria-hidden="true" />
                                             <span className="sr-only sm:not-sr-only">Reset password</span>
@@ -607,7 +607,7 @@ export default function DeveloperUsers() {
                                     <button
                                         type="button"
                                         onClick={() => void handleCopyPassword()}
-                                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--neutral-border)] px-2.5 py-2 text-xs font-semibold text-neutral-600 transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                                        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-2.5 py-2 text-xs font-semibold text-neutral-600 transition-colors hover:bg-[var(--primary-light)] hover:text-[var(--primary)]"
                                     >
                                         {copied ? <FiCheckCircle className="text-[var(--success)]" aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
                                         {copied ? "Copied" : "Copy"}

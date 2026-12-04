@@ -60,13 +60,13 @@ export function AttendanceSessionDetailModal({
       open={open}
       onClose={onClose}
       scrollable
-      className="w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+      className="w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
       ariaLabel="Attendance Session Details"
     >
       {/* Modal Header */}
-      <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-6 py-4 bg-[#F7FAF8]">
+      <div className="flex shrink-0 items-center justify-between px-6 py-4 bg-[#F7FAF8]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#EAF5EE] text-[#176B3A] flex items-center justify-center flex-shrink-0 shadow-xs border border-[#C4E3D1]">
+          <div className="w-10 h-10 rounded-xl bg-[#EAF5EE] text-[#176B3A] flex items-center justify-center flex-shrink-0">
             <FiClipboard size={20} />
           </div>
           <div>
@@ -128,7 +128,7 @@ export function AttendanceSessionDetailModal({
                 <div className="att-modal-info-item">
                   <span className="att-modal-info-label">Session Status</span>
                   <span className="att-modal-info-value">
-                    <span className="inline-flex items-center gap-1.5 text-[#03543F] bg-[#DEF7EC] border border-[#BCF0DA] px-2.5 py-0.5 rounded-full font-bold text-xs">
+                    <span className="inline-flex items-center gap-1.5 text-[#03543F] bg-[#DEF7EC] px-2.5 py-0.5 rounded-full font-bold text-xs">
                       <FiCheckCircle size={13} />
                       {info?.status || "Submitted"}
                     </span>
@@ -234,7 +234,7 @@ export function AttendanceSessionDetailModal({
       </div>
 
       {/* Modal Footer */}
-      <div className="flex shrink-0 items-center justify-between border-t border-slate-200 px-6 py-3.5 bg-[#F7FAF8]">
+      <div className="flex shrink-0 items-center justify-between px-6 py-3.5 bg-[#F7FAF8]">
         <div className="text-xs text-slate-500">
           {info?.date && (
             <span>
@@ -245,7 +245,7 @@ export function AttendanceSessionDetailModal({
         <button
           type="button"
           onClick={onClose}
-          className="px-5 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg text-sm font-semibold hover:bg-[#EAF5EE] hover:text-[#176B3A] hover:border-[#176B3A] transition shadow-xs"
+          className="px-5 py-2 bg-[var(--surface-subtle)] text-slate-700 rounded-lg text-sm font-semibold hover:bg-[#EAF5EE] hover:text-[#176B3A] transition"
         >
           Close
         </button>

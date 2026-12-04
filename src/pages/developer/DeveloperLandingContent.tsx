@@ -78,7 +78,7 @@ interface FieldProps {
 }
 
 function Field({ label, value, onChange, textarea, maxLength, placeholder }: FieldProps) {
-    const sharedClassName = "developer-input w-full rounded-lg border px-3 py-2 text-sm";
+    const sharedClassName = "developer-input w-full rounded-lg px-3 py-2 text-sm";
     const id = useMemo(() => `fld-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, [label]);
     return (
         <div className="flex flex-col gap-1.5">
@@ -127,7 +127,7 @@ function StringList({ label, items, onChange, addLabel, max }: StringListProps) 
                     <li key={index} className="flex items-center gap-2">
                         <input
                             type="text"
-                            className="developer-input flex-1 rounded-lg border px-3 py-2 text-sm"
+                            className="developer-input flex-1 rounded-lg px-3 py-2 text-sm"
                             value={item}
                             maxLength={500}
                             aria-label={`${label} ${index + 1}`}
@@ -196,7 +196,7 @@ function ImageField({ label, value, onChange }: ImageFieldProps) {
                 </span>
                 <input
                     type="url"
-                    className="developer-input min-w-[12rem] flex-1 rounded-lg border px-3 py-2 text-sm"
+                    className="developer-input min-w-[12rem] flex-1 rounded-lg px-3 py-2 text-sm"
                     value={value}
                     placeholder="https://… or /assets/…"
                     aria-label={`${label} URL`}
@@ -258,7 +258,7 @@ function IconField({ label, value, onChange }: IconFieldProps) {
                     {renderIconPreview(value)}
                 </span>
                 <select
-                    className="developer-input flex-1 rounded-lg border px-3 py-2 text-sm"
+                    className="developer-input flex-1 rounded-lg px-3 py-2 text-sm"
                     value={value}
                     aria-label={label}
                     onChange={(event) => onChange(event.target.value)}
@@ -291,7 +291,7 @@ function SectionCard({ sectionKey, dirty, saving, error, savedAt, children, onSa
     const meta = SECTION_META[sectionKey];
     return (
         <div className="analytics__card section overflow-hidden">
-            <header className="flex flex-wrap items-center justify-between gap-3 border-b p-5">
+            <header className="flex flex-wrap items-center justify-between gap-3 bg-[var(--surface-tint)] p-5">
                 <div className="min-w-0">
                     <h3 className="text-base font-bold text-neutral-800">{meta.label}</h3>
                     <p className="mt-0.5 text-[0.8125rem] text-neutral-500">{meta.description}</p>
@@ -310,7 +310,7 @@ function SectionCard({ sectionKey, dirty, saving, error, savedAt, children, onSa
                     )}
                     <button
                         type="button"
-                        className="inline-flex items-center gap-2 rounded-xl border border-[var(--neutral-border)] px-3 py-2 text-xs font-bold text-neutral-700 shadow-sm transition hover:border-[var(--primary)] disabled:opacity-50"
+                        className="inline-flex items-center gap-2 rounded-xl bg-[var(--surface-subtle)] px-3 py-2 text-xs font-bold text-neutral-700 transition hover:bg-[var(--primary-light)] hover:text-[var(--primary)] disabled:opacity-50"
                         onClick={onReset}
                         disabled={!dirty || saving}
                     >
@@ -330,7 +330,7 @@ function SectionCard({ sectionKey, dirty, saving, error, savedAt, children, onSa
             </header>
             <div className="flex flex-col gap-4 p-5">{children}</div>
             {error && (
-                <p className="flex items-center gap-2 border-t px-5 py-3 text-[0.8125rem] font-semibold text-[#B91C1C]" role="alert">
+                <p className="flex items-center gap-2 bg-[#fef2f2] px-5 py-3 text-[0.8125rem] font-semibold text-[#B91C1C]" role="alert">
                     <FiXCircle aria-hidden="true" />
                     {error}
                 </p>
@@ -463,7 +463,7 @@ function StatsEditor({ value, patch }: { value: StatsContent; patch: (partial: P
                     <div className="flex min-w-0 items-center gap-2">
                         <input
                             type="text"
-                            className="developer-input w-20 shrink-0 rounded-lg border px-2 py-2 text-center text-sm font-bold"
+                            className="developer-input w-20 shrink-0 rounded-lg px-2 py-2 text-center text-sm font-bold"
                             value={row.value}
                             maxLength={50}
                             aria-label={`Stat ${index + 1} value`}
@@ -475,7 +475,7 @@ function StatsEditor({ value, patch }: { value: StatsContent; patch: (partial: P
                         />
                         <input
                             type="text"
-                            className="developer-input min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm"
+                            className="developer-input min-w-0 flex-1 rounded-lg px-3 py-2 text-sm"
                             value={row.label}
                             maxLength={200}
                             aria-label={`Stat ${index + 1} label`}
@@ -519,7 +519,7 @@ interface HeadingEditorProps {
 
 function HeadingEditor({ heading, onChange }: HeadingEditorProps) {
     return (
-        <div className="flex flex-col gap-3 rounded-xl border border-dashed border-[var(--neutral-border)] p-4">
+        <div className="flex flex-col gap-3 rounded-xl bg-[var(--surface-tint)] p-4">
             <span className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-neutral-400">Section heading</span>
             <Field label="Eyebrow" value={heading.eyebrow} maxLength={100} onChange={(eyebrow) => onChange({ ...heading, eyebrow })} />
             <Field label="Title" value={heading.title} maxLength={300} onChange={(title) => onChange({ ...heading, title })} />
@@ -942,7 +942,7 @@ function LandingContentEditor() {
                             // (client-side only — nothing is saved to the DB).
                             if (draft) storeLandingPreview(draft);
                         }}
-                        className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[var(--neutral-border)] px-3.5 py-2 text-xs font-bold text-neutral-700 shadow-sm transition hover:border-[var(--primary)]"
+                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-bold text-neutral-700 transition hover:bg-[var(--primary-light)] hover:text-[var(--primary)]"
                     >
                         <FiLink aria-hidden="true" />
                         Preview page

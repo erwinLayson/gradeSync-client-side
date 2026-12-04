@@ -66,40 +66,28 @@
 .student-dashboard__stat-card {
   background: var(--surface-white, #ffffff);
   border-radius: 0.875rem;
-  border: 1px solid var(--neutral-border, #e5e7eb);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+  border: none;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04);
   padding: 1.25rem 1.25rem 1.125rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 7.25rem;
-  border-left-width: 4px;
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 
 .student-dashboard__stat-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px -4px rgba(23, 107, 58, 0.08);
+  background: var(--surface-tint, #f7faf8);
 }
 
-/* Card 1: GradeSync Signature Forest Green */
-.student-dashboard__stat-card--primary {
-  border-left-color: var(--primary, #176B3A);
-}
-
-/* Card 2: GradeSync Accent Warm Gold */
-.student-dashboard__stat-card--accent {
-  border-left-color: var(--accent, #D4A72C);
-}
-
-/* Card 3: GradeSync Deep Forest Navy */
-.student-dashboard__stat-card--dark {
-  border-left-color: var(--primary-dark, #0D4F2B);
-}
-
-/* Card 4: GradeSync Mid-Green Status */
+/* Variant classes kept as non-border hooks; accent carried by inner stat icon */
+.student-dashboard__stat-card--primary,
+.student-dashboard__stat-card--accent,
+.student-dashboard__stat-card--dark,
 .student-dashboard__stat-card--status {
-  border-left-color: var(--primary-mid, #1A7E43);
+  border: none;
 }
 
 .student-dashboard__stat-icon {
@@ -158,7 +146,7 @@
   font-weight: 600;
   background: var(--primary-light, #EAF5EE);
   color: var(--primary, #176B3A);
-  border: 1px solid rgba(23, 107, 58, 0.22);
+  border: none;
   width: fit-content;
 }
 
@@ -166,8 +154,8 @@
 .student-dashboard__section-card {
   background: var(--surface-white, #ffffff);
   border-radius: 1rem;
-  border: 1px solid var(--neutral-border, #e5e7eb);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+  border: none;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04);
   padding: 1.5rem;
 }
 
@@ -206,24 +194,21 @@
 }
 
 .student-dashboard__subject-card {
-  background: var(--surface-white, #ffffff);
+  background: var(--surface-tint, #f7faf8);
   border-radius: 0.75rem;
-  border: 1px solid var(--neutral-border, #e5e7eb);
-  border-top: 3px solid var(--primary, #176B3A);
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  border: none;
   padding: 1.25rem 1.25rem 1rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 
 .student-dashboard__subject-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px -4px rgba(23, 107, 58, 0.12);
-  border-color: rgba(23, 107, 58, 0.35);
-  border-top-color: var(--primary-dark, #0D4F2B);
+  background: var(--surface-white, #ffffff);
 }
 
 .student-dashboard__subject-head {

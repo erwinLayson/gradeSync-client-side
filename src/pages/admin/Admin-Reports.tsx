@@ -379,7 +379,7 @@ export default function AdminReports() {
                         <label key={field.label} className="flex min-w-[10rem] flex-1 flex-col gap-1.5">
                             <span className="reports__field-label text-[0.6875rem] font-bold uppercase tracking-[0.08em]">{field.label}</span>
                             <select
-                                className="reports__select w-full rounded-lg border px-3 py-2.5 text-sm"
+                                className="reports__select w-full rounded-lg px-3 py-2.5 text-sm"
                                 value={field.value}
                                 onChange={(event) => field.setter(event.target.value)}
                             >
@@ -415,7 +415,7 @@ export default function AdminReports() {
                     <PreviewTable type={selectedType} />
                 </div>
 
-                <div className="flex items-center justify-between gap-3 border-t p-4">
+                <div className="flex items-center justify-between gap-3 bg-[var(--surface-tint)] p-4">
                     <p className="reports__subtitle flex items-center gap-2 text-[0.8125rem]">
                         <FiFile aria-hidden="true" />
                         Sample data only — connect to the live database for the full report.

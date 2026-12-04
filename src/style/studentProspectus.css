@@ -65,16 +65,16 @@
 
 /* ---------- Quick stats ---------- */
 .student-prospectus__stat {
-  border-color: var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 
 .student-prospectus__stat:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary);
+  background: var(--surface-tint);
 }
 
 .student-prospectus__stat-icon {
@@ -116,14 +116,14 @@
 
 /* ---------- School year card ---------- */
 .student-prospectus__year-card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   box-shadow: var(--shadow-sm);
   border-radius: var(--radius-lg);
 }
 
 .student-prospectus__year-head {
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-tint);
 }
 
 .student-prospectus__year-badge {
@@ -135,13 +135,11 @@
 .student-prospectus__promoted {
   color: #065f46;
   background: #d1fae5;
-  border: 1px solid #a7f3d0;
 }
 
 .student-prospectus__retained {
   color: #991b1b;
   background: #fee2e2;
-  border: 1px solid #fecaca;
 }
 
 /* ---------- Grades table ---------- */
@@ -155,21 +153,19 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.6875rem;
-  border-bottom: 1px solid var(--neutral-border);
-  background: #f8fafc;
+  background: var(--surface-subtle);
 }
 
 .student-prospectus__table td {
-  border-bottom: 1px solid var(--neutral-border);
   color: var(--text-dark);
 }
 
-.student-prospectus__table tbody tr:last-child td {
-  border-bottom: none;
+.student-prospectus__table tbody tr:nth-child(even) {
+  background: var(--surface-tint);
 }
 
 .student-prospectus__table tbody tr:hover {
-  background: #f8fafc;
+  background: var(--primary-light);
 }
 
 .student-prospectus__grade-passed {
@@ -192,8 +188,7 @@
 
 /* ---------- Attendance summary row ---------- */
 .student-prospectus__attendance {
-  border-top: 1px solid var(--neutral-border);
-  background: #f8fafc;
+  background: var(--surface-tint);
 }
 
 .student-prospectus__attendance-chip {

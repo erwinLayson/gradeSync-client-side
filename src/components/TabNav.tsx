@@ -148,7 +148,7 @@ function renderTabIcon(
       role="tablist"
       aria-label={ariaLabel}
       className={`${fullWidth ? "flex w-full" : "inline-flex"
-        } items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100/80 p-1.5 shadow-2xs dark:border-slate-800 dark:bg-slate-900/60 ${className}`}
+        } items-center gap-1.5 rounded-xl bg-[var(--surface-subtle)] p-1.5 dark:bg-slate-900/70 ${className}`}
     >
       {tabs.map((tab, idx) => {
         const isActive = activeTab === tab.id;
@@ -171,8 +171,8 @@ function renderTabIcon(
             onKeyDown={(e) => handleKeyDown(e, idx)}
             className={`group inline-flex items-center gap-2 rounded-lg font-bold transition-all duration-150 ease-in-out select-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed ${fullWidth ? "flex-1 justify-center" : ""
               } ${sizeClasses} ${isActive
-                ? "border border-slate-200/80 bg-white text-emerald-800 shadow-xs dark:border-slate-700 dark:bg-slate-800 dark:text-emerald-400"
-                : "border border-transparent text-slate-600 hover:bg-white/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/40 dark:hover:text-white"
+                ? "bg-white text-emerald-800 shadow-xs dark:bg-slate-800 dark:text-emerald-400"
+                : "text-slate-600 hover:bg-white/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/40 dark:hover:text-white"
               } ${tabClassName}`}
           >
             {iconNode}

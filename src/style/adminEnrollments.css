@@ -143,10 +143,9 @@
 
 /* ---------- Stepper ---------- */
 .enrollments__steps {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-xl);
   background: var(--surface-white);
-  box-shadow: var(--shadow-sm);
   scrollbar-width: none;
 }
 
@@ -156,12 +155,11 @@
 
 .enrollments__step-badge {
   border-radius: 9999px;
-  border: 1px solid var(--neutral-border);
+  border: none;
   color: var(--text-muted);
-  background: var(--surface-bg);
+  background: var(--surface-subtle);
   transition: color var(--transition-fast), background var(--transition-fast),
-    border-color var(--transition-fast), box-shadow var(--transition-fast),
-    transform var(--transition-fast);
+    box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .enrollments__step--active .enrollments__step-badge {
@@ -217,10 +215,9 @@
 
 /* ---------- Panels ---------- */
 .enrollments__panel {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-xl);
   background: var(--surface-white);
-  box-shadow: var(--shadow-sm);
   overflow: hidden;
   animation: enrollments-panel-in 360ms ease-out backwards;
 }
@@ -245,7 +242,7 @@
 }
 
 .enrollments__panel-head {
-  border-bottom: 1px solid var(--neutral-border);
+  border-bottom: none;
 }
 
 .enrollments__step-tag {
@@ -253,7 +250,7 @@
   letter-spacing: 0.08em;
   color: var(--primary-dark);
   background: var(--accent-light);
-  border: 1px solid var(--neutral-border);
+  border: none;
 }
 
 .enrollments__panel-title {
@@ -398,9 +395,9 @@
 
 /* ---------- Selected student profile ---------- */
 .enrollments__profile {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-lg);
-  background: var(--surface-bg);
+  background: var(--surface-tint);
   animation: enrollments-panel-in var(--transition-base) ease-out backwards;
 }
 
@@ -423,7 +420,7 @@
 }
 
 .enrollments__profile-stat {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-md);
   background: var(--surface-white);
 }
@@ -475,11 +472,11 @@
 
 /* ---------- Classroom picker ---------- */
 .enrollments__class {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-lg);
-  background: var(--surface-white);
+  background: var(--surface-tint);
   transition: transform var(--transition-base), box-shadow var(--transition-base),
-    border-color var(--transition-base), background var(--transition-base);
+    background var(--transition-base);
 }
 
 /* Soft gradient sheen over the whole card */
@@ -501,8 +498,7 @@
 
 .enrollments__class:hover {
   transform: translateY(-2px);
-  border-color: var(--primary-light);
-  box-shadow: var(--shadow-md);
+  background: var(--primary-light);
 }
 
 .enrollments__class:hover::after {
@@ -510,15 +506,14 @@
 }
 
 .enrollments__class:focus-within {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
 .enrollments__class--active,
 .enrollments__class--active:hover {
-  border-color: var(--primary);
-  background: linear-gradient(180deg, var(--accent-light), var(--surface-white));
-  box-shadow: 0 0 0 3px var(--primary-light), var(--shadow-md);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 2px var(--primary);
   transform: translateY(-2px);
 }
 
@@ -555,10 +550,9 @@
   border-radius: 9999px;
   font-size: 0.8125rem;
   color: transparent;
-  background: var(--surface-bg);
-  border: 1px solid var(--neutral-border);
-  transition: background var(--transition-fast), color var(--transition-fast),
-    border-color var(--transition-fast), transform var(--transition-fast);
+  background: var(--surface-white);
+  border: none;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .enrollments__class--active .enrollments__class-check {
@@ -696,21 +690,19 @@
 }
 
 .enrollments__subject {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-md);
-  background: var(--surface-white);
-  transition: border-color var(--transition-fast), background var(--transition-fast),
-    box-shadow var(--transition-fast), transform var(--transition-fast);
+  background: var(--surface-tint);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .enrollments__subject:hover {
-  border-color: var(--primary-light);
-  background: var(--surface-bg);
+  background: var(--surface-subtle);
   transform: translateY(-1px);
 }
 
 .enrollments__subject:focus-within {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -721,9 +713,8 @@
 }
 
 .enrollments__subject--checked {
-  border-color: var(--primary);
-  background: var(--accent-light);
-  box-shadow: 0 0 0 3px var(--primary-light);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 .enrollments__subject-check {
@@ -732,10 +723,9 @@
   border-radius: 9999px;
   font-size: 0.75rem;
   color: transparent;
-  background: var(--surface-bg);
-  border: 1px solid var(--neutral-border);
-  transition: background var(--transition-fast), color var(--transition-fast),
-    border-color var(--transition-fast), transform var(--transition-fast);
+  background: var(--surface-white);
+  border: none;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .enrollments__subject--checked .enrollments__subject-check {
@@ -788,13 +778,12 @@
 }
 
 .enrollments__summary-row {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-md);
-  background: var(--surface-bg);
+  background: var(--surface-tint);
 }
 
 .enrollments__summary-row--empty {
-  border-style: dashed;
   color: var(--text-muted);
 }
 
@@ -940,10 +929,9 @@
 
 /* Top Stepper Bar */
 .enrollments__stepper-wrap {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-xl);
   background: var(--surface-white);
-  box-shadow: var(--shadow-xs);
 }
 
 .enrollments__stepper-circle {
@@ -971,15 +959,15 @@
 }
 
 .enrollments__stepper-circle--inactive {
-  background: var(--surface-bg);
+  background: var(--surface-subtle);
   color: var(--text-muted);
-  border: 1px solid var(--neutral-border);
+  border: none;
 }
 
 .enrollments__stepper-line {
   height: 2px;
   border-radius: 9999px;
-  background: var(--neutral-border);
+  background: var(--surface-subtle);
   flex: 1;
   min-width: 1.25rem;
   transition: background var(--transition-fast);
@@ -991,11 +979,10 @@
 
 /* Numbered Step Cards */
 .enrollments__card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-xl);
   background: var(--surface-white);
-  box-shadow: var(--shadow-xs);
-  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  transition: background var(--transition-base), box-shadow var(--transition-base);
 }
 
 .enrollments__step-num {
@@ -1040,18 +1027,18 @@
 
 /* Previous School Years Box */
 .enrollments__past-years-box {
-  border: 1px solid rgba(22, 101, 52, 0.16);
+  border: none;
   border-radius: var(--radius-lg);
-  background: rgba(240, 253, 244, 0.5);
+  background: var(--surface-tint);
 }
 
 /* Grade Level Square Buttons */
 .enrollments__grade-square {
   width: 3rem;
   height: 3rem;
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-md);
-  background: var(--surface-white);
+  background: var(--surface-subtle);
   color: var(--text-dark);
   font-size: 0.9375rem;
   font-weight: 700;
@@ -1063,40 +1050,37 @@
 }
 
 .enrollments__grade-square:hover:not(:disabled) {
-  border-color: var(--primary);
-  background: var(--surface-bg);
+  background: var(--primary-light);
+  color: var(--primary-dark);
   transform: translateY(-1px);
 }
 
 .enrollments__grade-square--active {
   background: var(--primary) !important;
   color: #fff !important;
-  border-color: var(--primary) !important;
-  box-shadow: 0 4px 12px -2px rgba(22, 101, 52, 0.35);
+  box-shadow: 0 4px 12px -2px rgba(22, 101, 52, 0.25);
 }
 
 /* Summary Card */
 .enrollments__summary-card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-xl);
   background: var(--surface-white);
-  box-shadow: var(--shadow-sm);
 }
 
 .enrollments__summary-divider {
-  border-top: 1px solid var(--neutral-border);
+  border-top: none;
 }
 
 .enrollments__guidance-box {
   border-radius: var(--radius-md);
   background: #fefce8;
-  border: 1px solid #fef08a;
+  border: none;
   color: #854d0e;
 }
 
 .enrollments__guidance-box--ready {
   background: #f0fdf4;
-  border-color: #bbf7d0;
   color: #166534;
 }
 

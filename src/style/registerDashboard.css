@@ -11,7 +11,7 @@
 /* Context Banner */
 .register-context {
   background: #ffffff;
-  border: 1px solid var(--neutral-border, #e2e8f0);
+  border: none;
   border-radius: var(--radius-xl, 0.75rem);
   box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
   padding: 1.25rem 1.5rem;
@@ -50,8 +50,8 @@
   gap: 0.875rem;
   padding: 0.75rem 1rem;
   border-radius: var(--radius-lg, 0.5rem);
-  background: var(--surface-subtle, #f8fafc);
-  border: 1px solid var(--neutral-border, #e2e8f0);
+  background: var(--surface-tint, #f7faf8);
+  border: none;
 }
 
 .register-context__icon {
@@ -100,17 +100,17 @@
   flex-direction: column;
   justify-content: space-between;
   background: #ffffff;
-  border: 1px solid var(--neutral-border, #e2e8f0);
+  border: none;
   border-radius: var(--radius-xl, 0.75rem);
   padding: 1.5rem;
   box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 .register-action-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
-  border-color: #176b3a;
+  background: var(--surface-tint, #f7faf8);
 }
 
 .register-action-card__icon-wrap {
@@ -185,12 +185,13 @@
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--neutral-border, #e2e8f0);
+  padding: 0.875rem 0.75rem;
+  border-radius: var(--radius-md, 0.5rem);
+  border-bottom: none;
 }
 
-.register-activity-item:last-child {
-  border-bottom: none;
+.register-activity-item:nth-child(even) {
+  background: var(--surface-tint, #f7faf8);
 }
 
 .register-activity-item__icon {
@@ -254,7 +255,7 @@
 /* SF10 Guidance Box */
 .register-guidance-box {
   background: #ffffff;
-  border: 1px solid var(--neutral-border, #e2e8f0);
+  border: none;
   border-radius: var(--radius-xl, 0.75rem);
   padding: 1.5rem;
   box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));

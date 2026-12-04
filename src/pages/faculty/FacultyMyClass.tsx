@@ -231,7 +231,7 @@ export default function FacultyMyClass() {
 
             {/* Quick stats */}
             <div className="faculty-classes__stats grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div className="faculty-classes__stat flex items-center gap-3 rounded-xl border p-4">
+                <div className="faculty-classes__stat flex items-center gap-3 rounded-xl p-4">
                     <span className="faculty-classes__stat-icon faculty-classes__stat-icon--green inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" aria-hidden="true">
                         <FiHome />
                     </span>
@@ -242,7 +242,7 @@ export default function FacultyMyClass() {
                         </span>
                     </div>
                 </div>
-                <div className="faculty-classes__stat flex items-center gap-3 rounded-xl border p-4">
+                <div className="faculty-classes__stat flex items-center gap-3 rounded-xl p-4">
                     <span className="faculty-classes__stat-icon faculty-classes__stat-icon--blue inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" aria-hidden="true">
                         <FiUsers />
                     </span>
@@ -251,7 +251,7 @@ export default function FacultyMyClass() {
                         <span className="faculty-classes__stat-value mt-0.5 block text-[1.125rem] font-bold">{students.length}</span>
                     </div>
                 </div>
-                <div className="faculty-classes__stat flex items-center gap-3 rounded-xl border p-4">
+                <div className="faculty-classes__stat flex items-center gap-3 rounded-xl p-4">
                     <span className="faculty-classes__stat-icon faculty-classes__stat-icon--amber inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" aria-hidden="true">
                         <FiBookOpen />
                     </span>
@@ -440,7 +440,7 @@ export default function FacultyMyClass() {
                                                     <td className="data-table__td data-table__td--primary data-table__sticky">
                                                         {isStudentColCollapsed ? (
                                                             <span
-                                                                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#EAF5EE] text-[#176B3A] font-bold text-xs border border-[#176B3A]/20"
+                                                                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#EAF5EE] text-[#176B3A] font-bold text-xs"
                                                                 title={sg.fullname}
                                                             >
                                                                 {getInitials(sg.fullname)}

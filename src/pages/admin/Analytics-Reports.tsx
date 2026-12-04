@@ -291,7 +291,7 @@ export default function AnalyticsReports() {
                     <label className="flex items-center gap-2">
                         <span className="page__meta">School Year</span>
                         <select
-                            className="analytics__select rounded-lg border px-3 py-2 text-sm"
+                            className="analytics__select rounded-lg px-3 py-2 text-sm"
                             value={schoolYearId ?? ""}
                             onChange={(event) => setSchoolYearId(Number(event.target.value))}
                         >
@@ -355,7 +355,7 @@ export default function AnalyticsReports() {
                                     />
                                 ))}
                             </div>
-                            <div className="mt-3 flex gap-3 border-t pt-3">
+                            <div className="mt-3 flex gap-3 pt-3">
                                 {GRADES.map((grade) => (
                                     <span key={grade} className="flex-1 text-center text-[0.75rem] font-bold" style={{ color: "var(--text-muted)" }}>
                                         G{grade}
@@ -382,7 +382,7 @@ export default function AnalyticsReports() {
                                     </div>
                                 ))}
                             </div>
-                            <div className="mt-3 flex gap-3 border-t pt-3">
+                            <div className="mt-3 flex gap-3 pt-3">
                                 {enrollmentSeries.map((row) => (
                                     <span key={row.grade} className="analytics__bar-label flex-1 text-center text-[0.75rem]">{row.grade}</span>
                                 ))}
@@ -436,7 +436,7 @@ export default function AnalyticsReports() {
                                     <span className="analytics__legend-label text-[0.8125rem]">Failed</span>
                                     <span className="analytics__legend-value ml-auto text-[0.8125rem] font-bold">{failedCount}</span>
                                 </div>
-                                <div className="mt-2 rounded-xl border p-3">
+                                <div className="mt-2 rounded-xl bg-[var(--surface-tint)] p-3">
                                     <p className="analytics__legend-label flex items-center gap-1.5 text-[0.75rem]">
                                         <FiCheckCircle className="text-[var(--success)]" aria-hidden="true" />
                                         {passingCount} of {gradedEnrollments} graded learners passed
@@ -506,7 +506,7 @@ export default function AnalyticsReports() {
                     {loading ? (
                         <div className="px-5 pb-5">
                             <SkeletonLine width="100%" height="8.125rem" radius="0.75rem" />
-                            <div className="mt-2 flex gap-3 border-t pt-2.5">
+                            <div className="mt-2 flex gap-3 pt-2.5">
                                 {Array.from({ length: 6 }).map((_, index) => (
                                     <SkeletonLine key={index} width="100%" height="0.625rem" className="flex-1" />
                                 ))}
@@ -550,7 +550,7 @@ export default function AnalyticsReports() {
                                     </>
                                 )}
                             </svg>
-                            <div className="mt-2 flex gap-3 border-t pt-2.5">
+                            <div className="mt-2 flex gap-3 pt-2.5">
                                 {attendanceTrend.length > 0 ? (
                                     attendanceTrend.map((row) => (
                                         <span key={row.month} className="analytics__bar-label flex-1 text-center text-[0.6875rem]">{monthLabel(row.month)}</span>
@@ -586,7 +586,7 @@ export default function AnalyticsReports() {
                             <span className="hidden sm:inline text-gray-500">School Year:</span>
                             <select
                                 aria-label="Filter rankings by School Year"
-                                className="analytics__select rounded-lg border px-2.5 py-1.5 text-xs font-medium"
+                                className="analytics__select rounded-lg px-2.5 py-1.5 text-xs font-medium"
                                 value={rankingSchoolYearId ?? ""}
                                 onChange={(e) => setRankingSchoolYearId(Number(e.target.value))}
                             >
@@ -602,7 +602,7 @@ export default function AnalyticsReports() {
                             <span className="hidden sm:inline text-gray-500">Quarter:</span>
                             <select
                                 aria-label="Filter rankings by Quarter"
-                                className="analytics__select rounded-lg border px-2.5 py-1.5 text-xs font-medium"
+                                className="analytics__select rounded-lg px-2.5 py-1.5 text-xs font-medium"
                                 value={rankingQuarter}
                                 onChange={(e) => setRankingQuarter(Number(e.target.value))}
                             >
@@ -617,7 +617,7 @@ export default function AnalyticsReports() {
                             <span className="hidden sm:inline text-gray-500">Grade Level:</span>
                             <select
                                 aria-label="Filter rankings by Grade Level"
-                                className="analytics__select rounded-lg border px-2.5 py-1.5 text-xs font-medium"
+                                className="analytics__select rounded-lg px-2.5 py-1.5 text-xs font-medium"
                                 value={rankingGradeLevel}
                                 onChange={(e) => {
                                     const val = e.target.value;
@@ -696,7 +696,7 @@ export default function AnalyticsReports() {
                                 );
 
                                 return (
-                                    <div key={group.gradeLevel} className="border-t first:border-t-0">
+                                    <div key={group.gradeLevel} className="mt-2 first:mt-0">
                                         {/* Grade level section heading */}
                                         <div className="analytics__group-header flex flex-wrap items-center justify-between gap-2 px-6 py-3">
                                             <div className="flex items-center gap-2.5">
@@ -765,7 +765,7 @@ export default function AnalyticsReports() {
                                                 </div>
 
                                                 {totalPages > 1 && (
-                                                    <div className="flex flex-wrap items-center justify-between gap-3 border-t px-6 py-3 text-xs text-gray-600">
+                                                    <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--surface-tint)] px-6 py-3 text-xs text-gray-600">
                                                         <span>
                                                             Showing {(currentPage - 1) * PAGE_SIZE + 1} to{" "}
                                                             {Math.min(currentPage * PAGE_SIZE, group.totalEligible)} of {group.totalEligible} students

@@ -194,10 +194,10 @@ export function AmendStudentRecordModal({
       lockClose={isSaving || isCompleting}
       scrollable
       labelledById={titleId}
-      className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+      className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900"
     >
       {/* Header */}
-      <div className="flex shrink-0 items-start justify-between border-b border-slate-100 p-6 pb-4 dark:border-slate-800">
+      <div className="flex shrink-0 items-start justify-between p-6 pb-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
             <FiEdit3 className="h-5 w-5" aria-hidden="true" />
@@ -230,7 +230,7 @@ export function AmendStudentRecordModal({
       ) : (
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
           {/* Active Permission Banner */}
-          <div className="flex items-center justify-between border-b border-emerald-100 bg-emerald-50/70 px-6 py-2.5 text-xs text-emerald-900 dark:border-emerald-900/40 dark:bg-emerald-950/30 dark:text-emerald-300">
+          <div className="flex items-center justify-between bg-emerald-50/80 px-6 py-2.5 text-xs text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300">
             <div className="flex items-center gap-2">
               <FiShield className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <span className="font-bold">
@@ -244,7 +244,7 @@ export function AmendStudentRecordModal({
           </div>
 
           {/* Navigation Tabs */}
-          <div className="border-b border-slate-100 bg-slate-50/80 px-6 py-2.5 dark:border-slate-800 dark:bg-slate-850">
+          <div className="bg-[var(--surface-tint)] px-6 py-2.5 dark:bg-slate-850">
               <TabNav<'grades' | 'attendance'>
               size="sm"
               tabs={[
@@ -275,7 +275,7 @@ export function AmendStudentRecordModal({
                     Written Work Assessments ({writtenWorks.length})
                   </h4>
                   {writtenWorks.length === 0 ? (
-                    <p className="rounded-lg border border-dashed border-slate-200 p-3 text-slate-400">
+                    <p className="rounded-lg bg-[var(--surface-tint)] p-3 text-slate-400">
                       No written work assessments defined for Q{quarter}.
                     </p>
                   ) : (
@@ -290,9 +290,9 @@ export function AmendStudentRecordModal({
                         return (
                           <div
                             key={a.id}
-                            className={`flex items-center justify-between gap-3 rounded-xl border p-3 transition ${isChanged
-                                ? 'border-emerald-500 bg-emerald-50/40 dark:border-emerald-600 dark:bg-emerald-950/20'
-                                : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-850'
+                            className={`flex items-center justify-between gap-3 rounded-xl p-3 transition ${isChanged
+                                ? 'bg-emerald-50/80 ring-1 ring-emerald-500/40 dark:bg-emerald-950/20'
+                                : 'bg-[var(--surface-tint)] dark:bg-slate-850'
                               }`}
                           >
                             <div className="min-w-0">
@@ -319,7 +319,7 @@ export function AmendStudentRecordModal({
                                   setScores((prev) => ({ ...prev, [a.id]: e.target.value }))
                                 }
                                 placeholder="Score"
-                                className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-center font-mono text-xs font-bold text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                className="w-20 rounded-lg bg-white px-2.5 py-1 text-center font-mono text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:bg-slate-800 dark:text-white"
                               />
                             </div>
                           </div>
@@ -335,7 +335,7 @@ export function AmendStudentRecordModal({
                     Performance Tasks ({performanceTasks.length})
                   </h4>
                   {performanceTasks.length === 0 ? (
-                    <p className="rounded-lg border border-dashed border-slate-200 p-3 text-slate-400">
+                    <p className="rounded-lg bg-[var(--surface-tint)] p-3 text-slate-400">
                       No performance tasks defined for Q{quarter}.
                     </p>
                   ) : (
@@ -350,9 +350,9 @@ export function AmendStudentRecordModal({
                         return (
                           <div
                             key={a.id}
-                            className={`flex items-center justify-between gap-3 rounded-xl border p-3 transition ${isChanged
-                                ? 'border-emerald-500 bg-emerald-50/40 dark:border-emerald-600 dark:bg-emerald-950/20'
-                                : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-850'
+                            className={`flex items-center justify-between gap-3 rounded-xl p-3 transition ${isChanged
+                                ? 'bg-emerald-50/80 ring-1 ring-emerald-500/40 dark:bg-emerald-950/20'
+                                : 'bg-[var(--surface-tint)] dark:bg-slate-850'
                               }`}
                           >
                             <div className="min-w-0">
@@ -379,7 +379,7 @@ export function AmendStudentRecordModal({
                                   setScores((prev) => ({ ...prev, [a.id]: e.target.value }))
                                 }
                                 placeholder="Score"
-                                className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-center font-mono text-xs font-bold text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                className="w-20 rounded-lg bg-white px-2.5 py-1 text-center font-mono text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:bg-slate-800 dark:text-white"
                               />
                             </div>
                           </div>
@@ -395,7 +395,7 @@ export function AmendStudentRecordModal({
                     Quarterly Assessment
                   </h4>
                   {quarterlyExams.length === 0 ? (
-                    <p className="rounded-lg border border-dashed border-slate-200 p-3 text-slate-400">
+                    <p className="rounded-lg bg-[var(--surface-tint)] p-3 text-slate-400">
                       No quarterly exam defined for Q{quarter}.
                     </p>
                   ) : (
@@ -410,9 +410,9 @@ export function AmendStudentRecordModal({
                         return (
                           <div
                             key={a.id}
-                            className={`flex items-center justify-between gap-3 rounded-xl border p-3 transition ${isChanged
-                                ? 'border-emerald-500 bg-emerald-50/40 dark:border-emerald-600 dark:bg-emerald-950/20'
-                                : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-850'
+                            className={`flex items-center justify-between gap-3 rounded-xl p-3 transition ${isChanged
+                                ? 'bg-emerald-50/80 ring-1 ring-emerald-500/40 dark:bg-emerald-950/20'
+                                : 'bg-[var(--surface-tint)] dark:bg-slate-850'
                               }`}
                           >
                             <div className="min-w-0">
@@ -439,7 +439,7 @@ export function AmendStudentRecordModal({
                                   setScores((prev) => ({ ...prev, [a.id]: e.target.value }))
                                 }
                                 placeholder="Score"
-                                className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-center font-mono text-xs font-bold text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                                className="w-20 rounded-lg bg-white px-2.5 py-1 text-center font-mono text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:bg-slate-800 dark:text-white"
                               />
                             </div>
                           </div>
@@ -460,7 +460,7 @@ export function AmendStudentRecordModal({
                 </div>
 
                 {/* Add new date input */}
-                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/40">
+                <div className="flex flex-wrap items-center gap-2 rounded-xl bg-[var(--surface-tint)] p-3 dark:bg-slate-800/40">
                   <div className="min-w-[140px] flex-1">
                     <label className="block text-[10px] font-semibold text-slate-500 dark:text-slate-400">
                       Add Date:
@@ -469,7 +469,7 @@ export function AmendStudentRecordModal({
                       type="date"
                       value={newAttendanceDate}
                       onChange={(e) => setNewAttendanceDate(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                      className="mt-1 w-full rounded-lg bg-white px-2.5 py-1 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:bg-slate-800 dark:text-white"
                     />
                   </div>
                   <div className="w-32">
@@ -479,7 +479,7 @@ export function AmendStudentRecordModal({
                     <select
                       value={newAttendanceStatus}
                       onChange={(e) => setNewAttendanceStatus(e.target.value as 'present' | 'absent' | 'late' | 'excused')}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                      className="mt-1 w-full rounded-lg bg-white px-2.5 py-1 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:bg-slate-800 dark:text-white"
                     >
                       <option value="present">Present</option>
                       <option value="absent">Absent</option>
@@ -500,16 +500,16 @@ export function AmendStudentRecordModal({
                 </div>
 
                 {/* Attendance table */}
-                <div className="max-h-72 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                <div className="max-h-72 overflow-y-auto rounded-xl bg-[var(--surface-tint)] dark:bg-slate-800/40">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b bg-slate-50 text-[11px] font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
+                      <tr className="bg-[var(--surface-subtle)] text-[11px] font-semibold text-slate-600 dark:bg-slate-800/60 dark:text-slate-400">
                         <th className="px-4 py-2.5">Date</th>
                         <th className="px-4 py-2.5">Original</th>
                         <th className="px-4 py-2.5 text-right">Corrected Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody>
                       {Object.keys(attendance).length === 0 ? (
                         <tr>
                           <td colSpan={3} className="py-6 text-center text-slate-400">
@@ -549,9 +549,9 @@ export function AmendStudentRecordModal({
                                         [d]: e.target.value,
                                       }))
                                     }
-                                    className={`rounded-lg border px-2.5 py-1 text-xs font-semibold capitalize focus:outline-none ${isChanged
-                                        ? 'border-emerald-500 bg-white text-emerald-800 dark:border-emerald-600 dark:bg-slate-800 dark:text-emerald-300'
-                                        : 'border-slate-300 bg-white text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold capitalize focus:outline-none focus:ring-2 focus:ring-emerald-600 ${isChanged
+                                        ? 'bg-emerald-50 text-emerald-800 dark:bg-slate-800 dark:text-emerald-300'
+                                        : 'bg-white text-slate-800 dark:bg-slate-800 dark:text-slate-200'
                                       }`}
                                   >
                                     <option value="present">Present</option>
@@ -572,7 +572,7 @@ export function AmendStudentRecordModal({
           </div>
 
           {/* Footer Actions */}
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/70 px-6 py-4 dark:border-slate-800 dark:bg-slate-850">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 bg-[var(--surface-tint)] px-6 py-4 dark:bg-slate-850">
             <div className="flex items-center gap-2 text-xs">
               <span className="font-semibold text-slate-700 dark:text-slate-300">
                 Pending Modifications:
@@ -592,7 +592,7 @@ export function AmendStudentRecordModal({
                 type="button"
                 onClick={onClose}
                 disabled={isSaving || isCompleting}
-                className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                className="rounded-lg bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50 dark:bg-slate-800 dark:text-slate-300"
               >
                 Cancel
               </button>
@@ -601,7 +601,7 @@ export function AmendStudentRecordModal({
                 type="button"
                 onClick={() => handleSave(false)}
                 disabled={isSaving || isCompleting || totalModificationsCount === 0}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-700 shadow-sm transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
               >
                 {isSaving ? (
                   <FiLoader className="h-3.5 w-3.5 animate-spin" />

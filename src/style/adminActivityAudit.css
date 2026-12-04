@@ -29,19 +29,19 @@
 
 .audit-kpi {
   background: var(--surface-white, #ffffff);
-  border: 1px solid var(--neutral-border, #e2e8f0);
+  border: none;
   border-radius: var(--radius-lg, 0.75rem);
   padding: 1rem 1.25rem;
   display: flex;
   align-items: center;
   gap: 1rem;
   transition: all var(--transition-fast, 150ms) ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .audit-kpi:hover {
-  border-color: var(--primary-light, #94a3b8);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.06);
+  background: var(--surface-tint, #f7faf8);
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
 }
 
 .audit-kpi__icon {
@@ -94,7 +94,7 @@
 /* ---------- Toolbar & Filters ---------- */
 .audit-toolbar {
   background: var(--surface-white, #ffffff);
-  border: 1px solid var(--neutral-border, #e2e8f0);
+  border: none;
   border-radius: var(--radius-lg, 0.75rem);
   padding: 1.25rem;
   margin-bottom: 1.5rem;
@@ -128,32 +128,35 @@
 .audit-search-input input {
   width: 100%;
   padding: 0.5rem 0.75rem 0.5rem 2.25rem;
-  border: 1px solid var(--neutral-border, #cbd5e1);
+  border: none;
   border-radius: var(--radius-md, 0.375rem);
   font-size: 0.875rem;
-  background: #ffffff;
+  background: var(--surface-subtle, #ecf1ee);
   color: var(--text-primary, #0f172a);
   outline: none;
+  transition: background var(--transition-fast, 150ms), box-shadow var(--transition-fast, 150ms);
 }
 
 .audit-search-input input:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+  background: var(--surface-white, #ffffff);
+  box-shadow: 0 0 0 2px var(--primary, #176b3a);
 }
 
 .audit-select {
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--neutral-border, #cbd5e1);
+  border: none;
   border-radius: var(--radius-md, 0.375rem);
   font-size: 0.875rem;
-  background: #ffffff;
+  background: var(--surface-subtle, #ecf1ee);
   color: var(--text-primary, #0f172a);
   outline: none;
   min-width: 140px;
+  transition: background var(--transition-fast, 150ms), box-shadow var(--transition-fast, 150ms);
 }
 
 .audit-select:focus {
-  border-color: #3b82f6;
+  background: var(--surface-white, #ffffff);
+  box-shadow: 0 0 0 2px var(--primary, #176b3a);
 }
 
 .audit-date-group {
@@ -164,10 +167,17 @@
 
 .audit-date-input {
   padding: 0.45rem 0.6rem;
-  border: 1px solid var(--neutral-border, #cbd5e1);
+  border: none;
   border-radius: var(--radius-md, 0.375rem);
+  background: var(--surface-subtle, #ecf1ee);
+  color: var(--text-primary, #0f172a);
   font-size: 0.8125rem;
   outline: none;
+}
+
+.audit-date-input:focus {
+  background: var(--surface-white, #ffffff);
+  box-shadow: 0 0 0 2px var(--primary, #176b3a);
 }
 
 .audit-btn-reset {
@@ -177,27 +187,26 @@
   padding: 0.5rem 0.875rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: #64748b;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  color: var(--text-body, #334155);
+  background: var(--surface-subtle, #ecf1ee);
+  border: none;
   border-radius: var(--radius-md, 0.375rem);
   cursor: pointer;
   transition: all 150ms ease;
 }
 
 .audit-btn-reset:hover {
-  background: #e2e8f0;
-  color: #334155;
+  background: var(--surface-subtle-hover, #e2eae5);
+  color: var(--text-dark, #0f172a);
 }
 
 /* ---------- Table Styles ---------- */
 .audit-table-wrapper {
   background: var(--surface-white, #ffffff);
-  border: 1px solid var(--neutral-border, #e2e8f0);
+  border: none;
   border-radius: var(--radius-lg, 0.75rem);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
   width: 100%;
   position: relative;
 }
@@ -232,14 +241,14 @@
 }
 
 .audit-table th {
-  background: #f8fafc;
+  background: var(--surface-subtle, #ecf1ee);
   padding: 0.75rem 1rem;
   font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #64748b;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -248,10 +257,14 @@
 
 .audit-table td {
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: none;
   vertical-align: middle;
   color: #334155;
   overflow: hidden;
+}
+
+.audit-table tbody tr:nth-child(even) td {
+  background: var(--surface-tint, #f7faf8);
 }
 
 .audit-table-row {
@@ -260,16 +273,12 @@
 }
 
 .audit-table-row:hover td {
-  background: #f8fafc;
+  background: var(--primary-light, #eaf5ee);
 }
 
 .audit-table-row:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid var(--primary, #176b3a);
   outline-offset: -2px;
-}
-
-.audit-table tbody tr:last-child td {
-  border-bottom: none;
 }
 
 /* Column Specific Constraints */
@@ -388,37 +397,37 @@
 .audit-action-badge--report {
   background: #fdf2f8;
   color: #be185d;
-  border: 1px solid #fbcfe8;
+  border: none;
 }
 
 .audit-action-badge--grade {
   background: #f0fdf4;
   color: #15803d;
-  border: 1px solid #bbf7d0;
+  border: none;
 }
 
 .audit-action-badge--assessment {
   background: #eff6ff;
   color: #1d4ed8;
-  border: 1px solid #bfdbfe;
+  border: none;
 }
 
 .audit-action-badge--attendance {
   background: #fefce8;
   color: #a16207;
-  border: 1px solid #fef08a;
+  border: none;
 }
 
 .audit-action-badge--enrollment {
   background: #faf5ff;
   color: #7e22ce;
-  border: 1px solid #e9d5ff;
+  border: none;
 }
 
 .audit-action-badge--default {
-  background: #f1f5f9;
+  background: var(--surface-subtle, #ecf1ee);
   color: #475569;
-  border: 1px solid #e2e8f0;
+  border: none;
 }
 
 /* Status Badge (inline in table) */
@@ -491,8 +500,8 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.2rem 0.45rem;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--surface-subtle, #ecf1ee);
+  border: none;
   border-radius: 0.375rem;
   font-size: 0.6875rem;
   font-weight: 500;
@@ -503,9 +512,8 @@
 }
 
 .audit-btn-inspect-inline:hover {
-  background: #f1f5f9;
-  border-color: #94a3b8;
-  color: #1d4ed8;
+  background: var(--primary-light, #eaf5ee);
+  color: var(--primary-dark, #0d4f2b);
 }
 
 /* Action button (legacy / modal) */
@@ -514,8 +522,8 @@
   align-items: center;
   gap: 0.3rem;
   padding: 0.35rem 0.65rem;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--surface-subtle, #ecf1ee);
+  border: none;
   border-radius: 0.375rem;
   font-size: 0.75rem;
   font-weight: 500;
@@ -525,9 +533,8 @@
 }
 
 .audit-btn-inspect:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
-  color: #0f172a;
+  background: var(--primary-light, #eaf5ee);
+  color: var(--primary-dark, #0d4f2b);
 }
 
 /* ---------- Academic Context ---------- */
@@ -650,8 +657,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.25rem;
-  background: var(--surface-white, #ffffff);
-  border-top: 1px solid #e2e8f0;
+  background: var(--surface-tint, #f7faf8);
   font-size: 0.8125rem;
   color: #64748b;
 }
@@ -664,8 +670,8 @@
 
 .audit-pagination__btn {
   padding: 0.35rem 0.75rem;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--surface-subtle, #ecf1ee);
+  border: none;
   border-radius: 0.375rem;
   font-size: 0.8125rem;
   font-weight: 500;
@@ -674,8 +680,8 @@
 }
 
 .audit-pagination__btn:hover:not(:disabled) {
-  background: #f1f5f9;
-  border-color: #94a3b8;
+  background: var(--surface-subtle-hover, #e2eae5);
+  color: var(--primary-dark, #0d4f2b);
 }
 
 .audit-pagination__btn:disabled {
@@ -695,7 +701,7 @@
   background: var(--surface-white, #ffffff);
   border-radius: var(--radius-xl, 0.75rem);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--neutral-border, #e2e8f0);
+  border: none;
 }
 
 .audit-modal-header {
@@ -704,8 +710,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.5rem;
-  border-bottom: 1px solid var(--neutral-border, #e2e8f0);
-  background: #ffffff;
+  background: var(--surface-tint, #f7faf8);
 }
 
 .audit-modal-title {
@@ -775,8 +780,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.875rem 1.5rem;
-  border-top: 1px solid var(--neutral-border, #e2e8f0);
-  background: #f8fafc;
+  background: var(--surface-tint, #f7faf8);
 }
 
 .audit-modal-footer-meta {
@@ -793,16 +797,15 @@
   font-size: 0.875rem;
   font-weight: 500;
   border-radius: var(--radius-md, 0.375rem);
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--surface-subtle, #ecf1ee);
+  border: none;
   color: #334155;
   cursor: pointer;
   transition: all 150ms ease;
 }
 
 .audit-modal-btn-close:hover {
-  background: #f1f5f9;
-  border-color: #94a3b8;
+  background: var(--surface-subtle-hover, #e2eae5);
   color: #0f172a;
 }
 
@@ -858,8 +861,8 @@
 }
 
 .audit-diff-viewer {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--surface-subtle, #ecf1ee);
+  border: none;
   border-radius: 0.5rem;
   padding: 0.75rem;
   font-family: monospace;

@@ -234,7 +234,7 @@ export default function AdminTeacherAttendance() {
             type="button"
             onClick={loadMonitoringData}
             disabled={loading}
-            className="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 transition disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-3 py-2 bg-[var(--surface-subtle)] rounded-lg text-sm font-semibold text-slate-700 hover:bg-[var(--surface-subtle-hover)] transition disabled:opacity-50"
           >
             <FiRefreshCw className={loading ? "animate-spin" : ""} />
             Refresh

@@ -1,25 +1,24 @@
 /* ============================================================
-   Minimal page structure
+   Borderless page structure
    The shared frame every authenticated page renders inside:
    PageShell  -> .page           (vertical rhythm)
-   PageHeader -> .page__header   (flat title block, no card)
-   PageSection-> .section__*     (flat card with a titled head)
-   StatTile   -> .stat-*         (flat small stat block)
+   PageHeader -> .page__header   (flat title block on canvas)
+   PageSection-> .section__*     (borderless elevated surface)
+   StatTile   -> .stat-*         (borderless stat surface)
 
-   Design rules: no gradients, no glows, no shadows. Surfaces are
-   white with a single hairline border; colour is used only for
-   meaning (status), never for decoration. Tokens come from
-   src/index.css.
+   Design rules: Borderless surfaces distinguished by tonal contrast
+   (--surface-white cards on --surface-bg canvas, --surface-subtle for
+   recessed headers/controls). No unnecessary borders or stacked shadows.
    ============================================================ */
 
 /* ---------- Page shell ---------- */
 .page {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
-/* ---------- Page header (flat, sits on the page background) ---------- */
+/* ---------- Page header (flat, sits on the page canvas) ---------- */
 .page__header {
   display: flex;
   flex-wrap: wrap;
@@ -61,10 +60,10 @@
   white-space: nowrap;
 }
 
-/* ---------- Sections (flat cards) ---------- */
+/* ---------- Sections (borderless white containers) ---------- */
 .section {
-  border: 1px solid var(--neutral-border);
-  border-radius: var(--radius-lg);
+  border: none;
+  border-radius: var(--radius-xl);
   background: var(--surface-white);
   overflow: hidden;
 }
@@ -75,10 +74,9 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem 1rem;
-  padding: 1.125rem 1.5rem;
-  border-bottom: 1px solid var(--neutral-border);
-  background: var(--surface-bg);
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface-tint);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
 }
 
 .section__head-text {
@@ -114,20 +112,20 @@
   padding: 0;
 }
 
-/* ---------- Stat tiles ---------- */
+/* ---------- Stat tiles (borderless white tiles) ---------- */
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 0.75rem;
+  gap: 0.875rem;
 }
 
 .stat-tile {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1rem;
-  border: 1px solid var(--neutral-border);
-  border-radius: var(--radius-lg);
+  gap: 0.875rem;
+  padding: 1.125rem 1.25rem;
+  border: none;
+  border-radius: var(--radius-xl);
   background: var(--surface-white);
 }
 
@@ -166,15 +164,11 @@
 }
 
 /* ============================================================
-   Minimal flattening
-   Neutralizes the legacy decorative treatments that predate the
-   shared structure — gradient hero banners, glows, colored chips
-   and stacked shadows — so every authenticated page reads as one
-   flat surface system. Layered here (and loaded globally) so it
-   wins over the per-page stylesheets.
+   Borderless surface normalization
+   Ensures legacy containers render with clean background contrast
+   instead of heavy borders, glows, or stacked shadows.
    ============================================================ */
 
-/* Legacy hero banners: flat white surface, hairline border, no glow. */
 .faculty-classes__hero,
 .faculty-classes__hero-main,
 .faculty-attendance__hero,
@@ -192,33 +186,16 @@
   background: var(--surface-white) !important;
   background-image: none !important;
   box-shadow: none !important;
+  border: none !important;
+  border-radius: var(--radius-xl) !important;
 }
 
-.faculty-classes__hero,
-.faculty-attendance__hero,
-.faculty-dashboard__hero,
-.faculty-gradebook__hero,
-.faculty-records__hero,
-.student-dashboard__hero,
-.student-classes__hero,
-.student-classes__details-hero,
-.student-prospectus__hero,
-.tracker__hero,
-.dashboard__hero,
-.settings__hero,
-.faculty-settings__hero {
-  border: 1px solid var(--neutral-border) !important;
-  border-radius: var(--radius-lg) !important;
-}
-
-/* Glow layers are decoration only. */
 .dashboard__hero-glow,
 .dashboard__hero-glow--accent,
 .dashboard__hero-glow--leaf {
   display: none !important;
 }
 
-/* Legacy cards: drop shadows, keep one hairline border. */
 .analytics__card,
 .analytics__kpi,
 .dashboard__quick,
@@ -235,10 +212,10 @@
 .faculty-gradebook__card,
 .faculty-records__loading,
 .faculty-records__empty {
+  border: none !important;
   box-shadow: none !important;
 }
 
-/* Decorative pills/chips read as plain muted text. */
 .analytics__chip,
 .dashboard__hero-badge,
 .reports__preview-badge,
@@ -263,7 +240,6 @@
   color: var(--text-muted) !important;
 }
 
-/* Decorative icon tints collapse to one neutral accent. */
 .faculty-classes__stat-icon,
 .faculty-attendance__stat-icon,
 .faculty-dashboard__stat-icon,

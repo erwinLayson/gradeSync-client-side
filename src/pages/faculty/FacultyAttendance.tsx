@@ -875,7 +875,7 @@ export default function FacultyAttendance() {
                 <>
                     {/* ==================== Locked Quarter Alert Banner ==================== */}
                     {isQuarterLocked && (
-                        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-700/50 dark:bg-amber-950/30">
+                        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-amber-50 p-4 dark:bg-amber-950/30">
                             <div className="flex items-center gap-3">
                                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300">
                                     <FiLock className="w-5 h-5" aria-hidden="true" />
@@ -902,7 +902,7 @@ export default function FacultyAttendance() {
                     )}
 
                     {/* ==================== Toolbar: subject + school year + quarter + date range ==================== */}
-                    <div className="faculty-attendance__toolbar flex flex-wrap items-end justify-between gap-3 rounded-xl border bg-white p-4 shadow-sm">
+                    <div className="faculty-attendance__toolbar flex flex-wrap items-end justify-between gap-3 rounded-xl bg-white p-4 shadow-sm">
                         <div className="faculty-attendance__filters flex flex-wrap items-end gap-3">
                             <div className="flex flex-col gap-1">
                                 <label className="faculty-attendance__filter-label text-[0.625rem] font-bold uppercase tracking-[0.08em]" htmlFor="attendance-subject">
@@ -910,7 +910,7 @@ export default function FacultyAttendance() {
                                 </label>
                                 <select
                                     id="attendance-subject"
-                                    className="faculty-attendance__day inline-flex cursor-pointer rounded-lg border px-3.5 py-2 text-[0.8125rem] font-bold"
+                                    className="faculty-attendance__day inline-flex cursor-pointer rounded-lg px-3.5 py-2 text-[0.8125rem] font-bold"
                                     value={selectedSubjectId ?? ""}
                                     onChange={(event) => setSelectedSubjectId(Number(event.target.value))}
                                 >
@@ -928,7 +928,7 @@ export default function FacultyAttendance() {
                                 </label>
                                 <select
                                     id="attendance-school-year"
-                                    className="faculty-attendance__day inline-flex cursor-pointer rounded-lg border px-3.5 py-2 text-[0.8125rem] font-bold"
+                                    className="faculty-attendance__day inline-flex cursor-pointer rounded-lg px-3.5 py-2 text-[0.8125rem] font-bold"
                                     value={schoolYearFilter}
                                     onChange={(event) =>
                                         setSchoolYearFilter(
@@ -953,7 +953,7 @@ export default function FacultyAttendance() {
                                 <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by quarter">
                                     <button
                                         type="button"
-                                        className={`faculty-attendance__day inline-flex cursor-pointer rounded-lg border px-3.5 py-2 text-[0.6875rem] font-bold${
+                                        className={`faculty-attendance__day inline-flex cursor-pointer rounded-lg px-3.5 py-2 text-[0.6875rem] font-bold${
                                             quarterFilter === ALL_QUARTERS ? " faculty-attendance__day--active" : ""
                                         }`}
                                         onClick={() => setQuarterFilter(ALL_QUARTERS)}
@@ -965,7 +965,7 @@ export default function FacultyAttendance() {
                                         <button
                                             key={quarter}
                                             type="button"
-                                            className={`faculty-attendance__day inline-flex cursor-pointer rounded-lg border px-3.5 py-2 text-[0.6875rem] font-bold${
+                                            className={`faculty-attendance__day inline-flex cursor-pointer rounded-lg px-3.5 py-2 text-[0.6875rem] font-bold${
                                                 quarterFilter === quarter ? " faculty-attendance__day--active" : ""
                                             }`}
                                             onClick={() => setQuarterFilter(quarter)}
@@ -1017,7 +1017,7 @@ export default function FacultyAttendance() {
                             <button
                                 type="button"
                                 ref={createTriggerRef}
-                                className={`faculty-attendance__save faculty-attendance__save--primary inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-bold ${
+                                className={`faculty-attendance__save faculty-attendance__save--primary inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-bold ${
                                     isQuarterLocked ? "opacity-50 cursor-not-allowed" : ""
                                 }`}
                                 onClick={openCreateDialog}
@@ -1029,7 +1029,7 @@ export default function FacultyAttendance() {
                             </button>
                             <button
                                 type="button"
-                                className="faculty-attendance__save inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-bold"
+                                className="faculty-attendance__save inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-bold"
                                 onClick={applyThisMonth}
                             >
                                 <FiCalendar aria-hidden="true" />
@@ -1037,7 +1037,7 @@ export default function FacultyAttendance() {
                             </button>
                             <button
                                 type="button"
-                                className="faculty-attendance__foot-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-bold"
+                                className="faculty-attendance__foot-btn inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-bold"
                                 onClick={resetFilters}
                             >
                                 <FiRefreshCw aria-hidden="true" />
@@ -1048,7 +1048,7 @@ export default function FacultyAttendance() {
 
                     {/* ==================== Quick stats (scoped to the filters) ==================== */}
                     <div className="faculty-attendance__stats grid grid-cols-2 gap-3 lg:grid-cols-4">
-                        <div className="faculty-attendance__stat flex items-center gap-3 rounded-xl border p-4">
+                        <div className="faculty-attendance__stat flex items-center gap-3 rounded-xl p-4">
                             <span className="faculty-attendance__stat-icon faculty-attendance__stat-icon--total inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" aria-hidden="true">
                                 <FiUsers />
                             </span>
@@ -1057,7 +1057,7 @@ export default function FacultyAttendance() {
                                 <span className="faculty-attendance__stat-value mt-0.5 block text-[1.125rem] font-bold">{students.length}</span>
                             </div>
                         </div>
-                        <div className="faculty-attendance__stat flex items-center gap-3 rounded-xl border p-4">
+                        <div className="faculty-attendance__stat flex items-center gap-3 rounded-xl p-4">
                             <span className="faculty-attendance__stat-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" aria-hidden="true">
                                 <FiGrid />
                             </span>
@@ -1066,7 +1066,7 @@ export default function FacultyAttendance() {
                                 <span className="faculty-attendance__stat-value mt-0.5 block text-[1.125rem] font-bold">{gridDates.length}</span>
                             </div>
                         </div>
-                        <div className="faculty-attendance__stat flex items-center gap-3 rounded-xl border p-4">
+                        <div className="faculty-attendance__stat flex items-center gap-3 rounded-xl p-4">
                             <span className="faculty-attendance__stat-icon faculty-attendance__stat-icon--absent inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" aria-hidden="true">
                                 <FiXCircle />
                             </span>
@@ -1075,7 +1075,7 @@ export default function FacultyAttendance() {
                                 <span className="faculty-attendance__stat-value mt-0.5 block text-[1.125rem] font-bold">{totals.absent}</span>
                             </div>
                         </div>
-                        <div className="faculty-attendance__stat flex items-center gap-3 rounded-xl border p-4">
+                        <div className="faculty-attendance__stat flex items-center gap-3 rounded-xl p-4">
                             <span className="faculty-attendance__stat-icon faculty-attendance__stat-icon--present inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" aria-hidden="true">
                                 <FiUserCheck />
                             </span>
@@ -1128,7 +1128,7 @@ export default function FacultyAttendance() {
                                                 type="button"
                                                 onClick={handleDiscardChanges}
                                                 disabled={savingBulk}
-                                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 disabled:opacity-50"
+                                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50"
                                                 title="Discard unsaved changes"
                                             >
                                                 <FiRotateCcw className="text-xs" aria-hidden="true" />
@@ -1142,7 +1142,7 @@ export default function FacultyAttendance() {
                                             className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold shadow-sm transition ${
                                                 unsavedCount > 0
                                                     ? "bg-emerald-600 text-white hover:bg-emerald-700 active:scale-[0.98] ring-2 ring-emerald-400/50"
-                                                    : "bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200"
+                                                    : "bg-gray-100 text-gray-400 cursor-not-allowed"
                                             }`}
                                         >
                                             <FiSave className="text-xs" aria-hidden="true" />
@@ -1155,7 +1155,7 @@ export default function FacultyAttendance() {
 
                         {/* Why the grid is read-only / why nothing is shown. */}
                         {!canEdit && (
-                            <p className="faculty-attendance__hint border-b px-5 py-3 text-[0.8125rem]">
+                            <p className="faculty-attendance__hint px-5 py-3 text-[0.8125rem]">
                                 Showing every quarter — pick a specific quarter (or use Create Attendance) to record or change attendance.
                             </p>
                         )}
@@ -1194,7 +1194,7 @@ export default function FacultyAttendance() {
                                 </p>
                                 <button
                                     type="button"
-                                    className="faculty-attendance__save faculty-attendance__save--primary mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-bold"
+                                    className="faculty-attendance__save faculty-attendance__save--primary mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-bold"
                                     onClick={openCreateDialog}
                                     disabled={subjects.length === 0}
                                 >
@@ -1317,7 +1317,7 @@ export default function FacultyAttendance() {
                                                                         className={`faculty-attendance__input-cell faculty-attendance__input-cell--${
                                                                             status ?? "none"
                                                                         }${isDirty ? " faculty-attendance__input-cell--dirty" : ""}${
-                                                                            hasPermission ? " ring-2 ring-emerald-500 border-emerald-500 bg-emerald-50/50" : ""
+                                                                            hasPermission ? " ring-2 ring-emerald-500 bg-emerald-50/50" : ""
                                                                         }${isCellLocked ? " cursor-not-allowed bg-slate-100 opacity-70" : ""}`}
                                                                         onFocus={(e) => e.target.select()}
                                                                         onKeyDown={(e) => {
@@ -1462,7 +1462,7 @@ export default function FacultyAttendance() {
 
                     {/* Floating sticky bar for unsaved changes */}
                     {canEdit && unsavedCount > 0 && (
-                        <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-white/95 p-3.5 shadow-2xl backdrop-blur-md">
+                        <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3 rounded-2xl bg-white/95 p-3.5 shadow-2xl backdrop-blur-md">
                             <div className="flex items-center gap-2">
                                 <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
                                 <span className="text-xs font-semibold text-gray-800">
@@ -1474,7 +1474,7 @@ export default function FacultyAttendance() {
                                     type="button"
                                     onClick={handleDiscardChanges}
                                     disabled={savingBulk}
-                                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-gray-300 bg-white px-2.5 py-1 text-xs font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+                                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1 text-xs font-semibold text-gray-600 hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50"
                                 >
                                     <FiRotateCcw className="text-xs" />
                                     Discard
@@ -1506,7 +1506,7 @@ export default function FacultyAttendance() {
                         restoreFocusRef={createTriggerRef}
                     >
                         <form className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" onSubmit={handleCreateAttendance} noValidate>
-                            <header className="faculty-attendance__modal-header shrink-0 flex items-start justify-between gap-4 p-6 pb-4 border-b border-[var(--neutral-border)]">
+                            <header className="faculty-attendance__modal-header shrink-0 flex items-start justify-between gap-4 bg-[var(--surface-tint)] p-6 pb-4">
                                 <div className="min-w-0">
                                     <span className="faculty-attendance__modal-eyebrow text-[0.625rem] font-bold uppercase tracking-[0.08em]">
                                         New record
@@ -1538,7 +1538,7 @@ export default function FacultyAttendance() {
                                     </label>
                                     <select
                                         id="attendance-create-subject"
-                                        className="faculty-attendance__form-input w-full cursor-pointer rounded-lg border px-3 py-2.5 text-sm"
+                                        className="faculty-attendance__form-input w-full cursor-pointer rounded-lg px-3 py-2.5 text-sm"
                                         autoFocus
                                         value={createForm.classSubjectId ?? ""}
                                         onChange={(event) =>
@@ -1568,7 +1568,7 @@ export default function FacultyAttendance() {
                                         <input
                                             id="attendance-create-date"
                                             type="date"
-                                            className="faculty-attendance__form-input w-full rounded-lg border px-3 py-2.5 text-sm"
+                                            className="faculty-attendance__form-input w-full rounded-lg px-3 py-2.5 text-sm"
                                             value={createForm.date}
                                             max={toDateInputValue(new Date())}
                                             onChange={(event) =>
@@ -1586,7 +1586,7 @@ export default function FacultyAttendance() {
                                         </label>
                                         <select
                                             id="attendance-create-quarter"
-                                            className="faculty-attendance__form-input w-full cursor-pointer rounded-lg border px-3 py-2.5 text-sm"
+                                            className="faculty-attendance__form-input w-full cursor-pointer rounded-lg px-3 py-2.5 text-sm"
                                             value={createForm.quarter}
                                             onChange={(event) =>
                                                 setCreateForm((prev) => ({ ...prev, quarter: Number(event.target.value) }))
@@ -1615,17 +1615,17 @@ export default function FacultyAttendance() {
                                 </p>
                             </div>
 
-                            <div className="faculty-attendance__form-footer shrink-0 flex items-center justify-end gap-2 border-t border-[var(--neutral-border)] p-4 px-6 bg-neutral-50">
+                            <div className="faculty-attendance__form-footer shrink-0 flex items-center justify-end gap-2 bg-[var(--surface-tint)] p-4 px-6">
                                 <button
                                     type="button"
-                                    className="faculty-attendance__form-cancel inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-bold"
+                                    className="faculty-attendance__form-cancel inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-bold"
                                     onClick={closeCreateDialog}
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
-                                    className="faculty-attendance__form-submit inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[0.8125rem] font-bold"
+                                    className="faculty-attendance__form-submit inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-bold"
                                     disabled={subjects.length === 0 || createChecking}
                                 >
                                     <FiPlus aria-hidden="true" />

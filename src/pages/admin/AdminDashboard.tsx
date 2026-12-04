@@ -187,7 +187,7 @@ export default function AdminDashboard() {
                 {/* Content skeletons */}
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     {Array.from({ length: numQuarters }).map((_, i) => (
-                        <div key={i} className="dashboard__quick flex items-center gap-3 rounded-xl border p-4">
+                        <div key={i} className="dashboard__quick flex items-center gap-3 rounded-xl p-4">
                             <SkeletonLine width="2.5rem" height="2.5rem" radius="var(--radius-lg)" />
                             <div className="flex flex-1 flex-col gap-2">
                                 <SkeletonLine width="6rem" height="0.875rem" />
@@ -216,7 +216,7 @@ export default function AdminDashboard() {
                         <button
                             type="button"
                             onClick={handleRetry}
-                            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--neutral-border)] px-4 py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:border-[var(--primary)]"
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-4 py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:bg-[var(--primary-light)] hover:text-[var(--primary-dark)]"
                         >
                             <FiRefreshCw aria-hidden="true" />
                             Retry
@@ -268,7 +268,7 @@ export default function AdminDashboard() {
                             key={action.label}
                             type="button"
                             onClick={() => navigate(action.path)}
-                            className="dashboard__quick flex cursor-pointer items-center gap-3 rounded-xl border p-4 text-left"
+                            className="dashboard__quick flex cursor-pointer items-center gap-3 rounded-xl p-4 text-left"
                         >
                             <span className={`dashboard__quick-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg ${action.accent ? "dashboard__quick-icon--accent" : ""}`} aria-hidden="true">
                                 <Icon />
@@ -304,7 +304,7 @@ export default function AdminDashboard() {
                         {summary.attentionItems.map((item) => (
                             <div
                                 key={item.id}
-                                className={`dashboard__attention-item flex flex-wrap items-start gap-3 rounded-xl border p-4 ${
+                                className={`dashboard__attention-item flex flex-wrap items-start gap-3 rounded-xl p-4 ${
                                     item.type === "error"
                                         ? "dashboard__attention-item--error"
                                         : "dashboard__attention-item--warning"
@@ -384,7 +384,7 @@ export default function AdminDashboard() {
                         )}
 
                         {summary.academicProgress.classesWithoutAdviser > 0 && (
-                            <div className="flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
+                            <div className="flex items-center gap-3 rounded-xl bg-amber-50 p-4">
                                 <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-600" aria-hidden="true">
                                     <FiAlertCircle />
                                 </span>
@@ -399,7 +399,7 @@ export default function AdminDashboard() {
                                 <button
                                     type="button"
                                     onClick={() => navigate("/admin/classrooms")}
-                                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-[0.75rem] font-bold text-amber-700 transition-colors hover:bg-amber-50"
+                                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-[0.75rem] font-bold text-amber-700 transition-colors hover:bg-amber-100"
                                 >
                                     Manage
                                     <FiArrowRight aria-hidden="true" />
@@ -428,7 +428,7 @@ export default function AdminDashboard() {
                     </div>
 
                     <div className="flex flex-col gap-5 p-5">
-                        <div className={`dashboard__status flex flex-wrap items-center gap-3 rounded-xl border p-4 ${enrollmentOpen === false ? "dashboard__status--closed" : ""}`}>
+                        <div className={`dashboard__status flex flex-wrap items-center gap-3 rounded-xl p-4 ${enrollmentOpen === false ? "dashboard__status--closed" : ""}`}>
                             <span className={`dashboard__status-dot ${enrollmentOpen === false ? "dashboard__status-dot--closed" : ""}`} aria-hidden="true" />
                             <div className="min-w-0 flex-1">
                                 {enrollmentOpen === false ? (
@@ -553,7 +553,7 @@ export default function AdminDashboard() {
                         ].map((item) => {
                             const Icon = item.icon;
                             return (
-                                <div key={item.label} className="dashboard__snapshot flex items-center gap-3 rounded-xl border p-4">
+                                <div key={item.label} className="dashboard__snapshot flex items-center gap-3 rounded-xl p-4">
                                     {loading ? (
                                         <SkeletonLine width="2.5rem" height="2.5rem" radius="0.5rem" />
                                     ) : (
@@ -690,7 +690,7 @@ function StudentsPerSchoolYearCard({ loading: parentLoading }: { loading: boolea
                             );
                         })}
                     </svg>
-                    <div className="mt-2 flex gap-3 border-t pt-2.5">
+                    <div className="mt-2 flex gap-3 pt-2.5">
                         {chartData.map((row, index) => (
                             <span key={row.schoolYearId ? `lbl-${row.schoolYearId}` : `${row.startYear}-${row.endYear}-${index}`} className="analytics__bar-label flex-1 text-center text-[0.75rem]">
                                 {row.startYear}
@@ -700,7 +700,7 @@ function StudentsPerSchoolYearCard({ loading: parentLoading }: { loading: boolea
                 </div>
             ) : (
                 <div className="px-5 pb-5">
-                    <p className="rounded-xl border border-dashed border-neutral-200 px-4 py-6 text-center text-sm font-semibold text-neutral-500">
+                    <p className="rounded-xl bg-[var(--surface-tint)] px-4 py-6 text-center text-sm font-semibold text-neutral-500">
                         No enrollment data available
                     </p>
                 </div>

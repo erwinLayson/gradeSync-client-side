@@ -47,7 +47,7 @@ export default function FacultyDashboard() {
                 </div>
                 <div className="faculty-dashboard__stats grid grid-cols-2 gap-3 lg:grid-cols-4">
                     {quarters.map((i) => (
-                        <div className="faculty-dashboard__stat flex items-center gap-3 rounded-xl border p-4" key={i}>
+                        <div className="faculty-dashboard__stat flex items-center gap-3 rounded-xl p-4" key={i}>
                             <div className="faculty-dashboard__skeleton-bar faculty-dashboard__skeleton-bar--icon" />
                             <div className="min-w-0 flex-1">
                                 <div className="faculty-dashboard__skeleton-bar faculty-dashboard__skeleton-bar--short" />
@@ -126,7 +126,7 @@ export default function FacultyDashboard() {
                             {hasAdvisoryClass && (
                                 <button
                                     type="button"
-                                    className="faculty-dashboard__action flex cursor-pointer flex-col gap-3 rounded-xl border p-4 text-left"
+                                    className="faculty-dashboard__action flex cursor-pointer flex-col gap-3 rounded-xl p-4 text-left"
                                     onClick={() => navigate("/faculty/my-class")}
                                 >
                                     <span className="faculty-dashboard__action-icon inline-flex h-10 w-10 items-center justify-center rounded-lg text-base" aria-hidden="true">
@@ -143,7 +143,7 @@ export default function FacultyDashboard() {
 
                             <button
                                 type="button"
-                                className="faculty-dashboard__action flex cursor-pointer flex-col gap-3 rounded-xl border p-4 text-left"
+                                className="faculty-dashboard__action flex cursor-pointer flex-col gap-3 rounded-xl p-4 text-left"
                                 onClick={() => {
                                     if (firstClass?.subjects[0]) {
                                         navigate(`/faculty/classes/${firstClass.subjects[0].classSubjectId}/gradebook`);
@@ -164,7 +164,7 @@ export default function FacultyDashboard() {
 
                             <button
                                 type="button"
-                                className="faculty-dashboard__action flex cursor-pointer flex-col gap-3 rounded-xl border p-4 text-left"
+                                className="faculty-dashboard__action flex cursor-pointer flex-col gap-3 rounded-xl p-4 text-left"
                                 onClick={() => navigate("/faculty/attendance")}
                             >
                                 <span className="faculty-dashboard__action-icon inline-flex h-10 w-10 items-center justify-center rounded-lg text-base" aria-hidden="true">
@@ -180,7 +180,7 @@ export default function FacultyDashboard() {
 
                             <button
                                 type="button"
-                                className="faculty-dashboard__action flex cursor-pointer flex-col gap-3 rounded-xl border p-4 text-left"
+                                className="faculty-dashboard__action flex cursor-pointer flex-col gap-3 rounded-xl p-4 text-left"
                                 onClick={() => navigate("/faculty/student-records")}
                             >
                                 <span className="faculty-dashboard__action-icon inline-flex h-10 w-10 items-center justify-center rounded-lg text-base" aria-hidden="true">
@@ -196,7 +196,7 @@ export default function FacultyDashboard() {
                         </div>
 
                         {/* Mini announcement */}
-                        <div className="faculty-dashboard__announcement flex items-start gap-3 border-t p-5">
+                        <div className="faculty-dashboard__announcement flex items-start gap-3 rounded-b-xl p-5">
                             <span className="faculty-dashboard__announcement-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm" aria-hidden="true">
                                 <FiBell />
                             </span>
@@ -290,7 +290,7 @@ export default function FacultyDashboard() {
                     ) : (
                         <ol className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 xl:grid-cols-3">
                             {honorStudents.students.map((student) => (
-                                <li className="faculty-dashboard__honor flex items-center gap-3 rounded-xl border p-3.5" key={student.enrollmentId}>
+                                <li className="faculty-dashboard__honor flex items-center gap-3 rounded-xl p-3.5" key={student.enrollmentId}>
                                     <span
                                         className={`faculty-dashboard__honor-rank faculty-dashboard__honor-rank--${Math.min(student.rank, 3)} inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[0.8125rem] font-bold`}
                                         aria-label={`Rank ${student.rank}`}

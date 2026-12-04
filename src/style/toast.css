@@ -1,4 +1,4 @@
-/* ===== Toast Notifications ===== */
+/* ===== Toast Notifications (Borderless Floating Surface) ===== */
 
 .toast-container {
     position: fixed;
@@ -22,11 +22,10 @@
     align-items: flex-start;
     gap: 0.75rem;
     width: 100%;
-    padding: 0.875rem 0.875rem 1.125rem;
+    padding: 0.9375rem 0.9375rem 1.125rem;
     background: var(--surface-white);
-    border: 1px solid var(--neutral-border);
-    border-left: 4px solid var(--toast-color);
-    border-radius: var(--radius-md);
+    border: none;
+    border-radius: var(--radius-lg);
     box-shadow: var(--shadow-xl);
     overflow: hidden;
     pointer-events: auto;
@@ -49,7 +48,7 @@
 
 .toast--warning {
     --toast-color: var(--warning);
-    --toast-tint: rgba(212, 167, 44, 0.12);
+    --toast-tint: rgba(212, 167, 44, 0.14);
 }
 
 .toast--info {
@@ -107,7 +106,7 @@
 }
 
 .toast__close:hover {
-    background: var(--surface-bg);
+    background: var(--surface-subtle);
     color: var(--text-dark);
 }
 

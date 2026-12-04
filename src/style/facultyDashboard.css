@@ -65,16 +65,16 @@
 
 /* ---------- Quick stats ---------- */
 .faculty-dashboard__stat {
-  border-color: var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 
 .faculty-dashboard__stat:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary);
+  background: var(--surface-tint);
 }
 
 .faculty-dashboard__stat-icon {
@@ -93,7 +93,7 @@
 
 /* ---------- Card shell ---------- */
 .faculty-dashboard__card {
-  border: 1px solid var(--neutral-border);
+  border: none;
   border-radius: var(--radius-xl);
   animation: faculty-dashboard-card-in var(--transition-slow) ease-out forwards;
 }
@@ -110,7 +110,7 @@
 }
 
 .faculty-dashboard__card-head {
-  border-bottom: 1px solid var(--neutral-border);
+  background: var(--surface-tint);
 }
 
 .faculty-dashboard__card-title {
@@ -139,12 +139,11 @@
 
 /* ---------- Schedule ---------- */
 .faculty-dashboard__period {
-  border-bottom: 1px solid var(--neutral-border);
   transition: background var(--transition-fast);
 }
 
-.faculty-dashboard__period:last-child {
-  border-bottom: none;
+.faculty-dashboard__period:nth-child(even) {
+  background: var(--surface-tint);
 }
 
 .faculty-dashboard__period:hover {
@@ -164,12 +163,11 @@
 }
 
 .faculty-dashboard__period-time {
-  border-color: var(--neutral-border);
-  background: var(--surface-white);
+  border: none;
+  background: var(--surface-subtle);
 }
 
 .faculty-dashboard__period--now .faculty-dashboard__period-time {
-  border-color: var(--primary);
   background: var(--surface-white);
   box-shadow: var(--shadow-sm);
 }
@@ -211,16 +209,16 @@
 
 /* ---------- Quick action tiles ---------- */
 .faculty-dashboard__action {
-  border-color: var(--neutral-border);
+  border: none;
   background: var(--surface-white);
   font-family: var(--font-sans);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
 }
 
 .faculty-dashboard__action:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary);
+  background: var(--surface-tint);
 }
 
 .faculty-dashboard__action:focus-visible {
@@ -244,8 +242,8 @@
 
 /* ---------- Announcement ---------- */
 .faculty-dashboard__announcement {
-  border-color: var(--neutral-border);
-  background: var(--surface-bg);
+  border: none;
+  background: var(--surface-tint);
 }
 
 .faculty-dashboard__announcement-icon {
@@ -264,13 +262,13 @@
 /* ---------- Class cards ---------- */
 .faculty-dashboard__class {
   background: var(--surface-white);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  border: none;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 
 .faculty-dashboard__class:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary);
 }
 
 .faculty-dashboard__class-head {
@@ -295,19 +293,18 @@
 .faculty-dashboard__class-icon {
   border-radius: var(--radius-sm);
   color: var(--text-on-dark);
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid var(--border-on-dark);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 /* Subject row inside a class card */
 .faculty-dashboard__class-subject {
-  border-color: var(--neutral-border);
-  background: var(--surface-bg);
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  border: none;
+  background: var(--surface-tint);
+  transition: background var(--transition-fast);
 }
 
 .faculty-dashboard__class:hover .faculty-dashboard__class-subject {
-  border-color: var(--primary-light);
+  background: var(--primary-light);
 }
 
 .faculty-dashboard__class-subject-code {
@@ -324,7 +321,7 @@
 }
 
 .faculty-dashboard__class-foot {
-  border-top: 1px solid var(--neutral-border);
+  background: var(--surface-tint);
 }
 
 .faculty-dashboard__class-stat {
@@ -354,12 +351,11 @@
 
 /* ---------- Pending tasks ---------- */
 .faculty-dashboard__task {
-  border-bottom: 1px solid var(--neutral-border);
   transition: background var(--transition-fast);
 }
 
-.faculty-dashboard__task:last-child {
-  border-bottom: none;
+.faculty-dashboard__task:nth-child(even) {
+  background: var(--surface-tint);
 }
 
 .faculty-dashboard__task:hover {
@@ -425,7 +421,7 @@
 
 /* ---------- Card foot ---------- */
 .faculty-dashboard__card-foot {
-  border-color: var(--neutral-border);
+  background: var(--surface-tint);
 }
 
 .faculty-dashboard__foot-note {
@@ -499,16 +495,15 @@
   position: relative;
   border-radius: var(--radius-xl, 1rem);
   overflow: hidden;
-  border: 1px solid var(--neutral-border);
+  border: none;
   background: var(--surface-white, #fff);
   min-height: 240px;
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .faculty-dashboard__adviser-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary);
 }
 
 /* Info overlay pinned to the bottom of the card */
@@ -619,20 +614,19 @@
 .faculty-dashboard__action:disabled:hover {
   transform: none;
   box-shadow: none;
-  border-color: var(--neutral-border);
 }
 
 /* ---------- Honor students ---------- */
 .faculty-dashboard__honor {
-  border-color: var(--neutral-border);
-  background: var(--surface-white);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  border: none;
+  background: var(--surface-tint);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 
 .faculty-dashboard__honor:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
-  border-color: var(--primary-light);
+  background: var(--primary-light);
 }
 
 .faculty-dashboard__honor-rank {
