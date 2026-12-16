@@ -352,137 +352,136 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
     }
 
     const printModal = (
-            <ModalDialog
-                open={printModalOpen}
-                onClose={() => setPrintModalOpen(false)}
-                labelledById="print-records-modal-title"
-                scrollable
-                maxWidth="max-w-[34rem]"
-                className="students-modal__panel w-full rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
-            >
-                <div className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" role="document">
-                    <header className="students-modal__header shrink-0 flex items-start justify-between gap-4 border-b border-[var(--border-subtle,#e4e9e6)] p-6 pb-4">
-                        <div className="students-modal__heading">
-                            <span className="students-modal__eyebrow">SF10 / Form-137</span>
-                            <h3 id="print-records-modal-title" className="students-modal__title mt-0.5 text-xl font-bold">
-                                Select School Years to Print
-                            </h3>
-                            <p className="students-modal__subtitle mt-1 text-[0.8125rem] text-neutral-500">
-                                Choose which school year academic records to include in the printable document for {viewStudent?.fullname}.
-                            </p>
-                        </div>
-                        <button
-                            type="button"
-                            className="students-modal__close grid h-9 w-9 shrink-0 place-items-center rounded-full text-lg cursor-pointer text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
-                            onClick={() => setPrintModalOpen(false)}
-                            aria-label="Close modal"
-                        >
-                            <FiX aria-hidden="true" />
-                        </button>
-                    </header>
+        <ModalDialog
+            open={printModalOpen}
+            onClose={() => setPrintModalOpen(false)}
+            labelledById="print-records-modal-title"
+            scrollable
+            maxWidth="max-w-[34rem]"
+            className="students-modal__panel w-full rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
+        >
+            <div className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" role="document">
+                <header className="students-modal__header shrink-0 flex items-start justify-between gap-4 border-b border-[var(--border-subtle,#e4e9e6)] p-6 pb-4">
+                    <div className="students-modal__heading">
+                        <span className="students-modal__eyebrow">SF10 / Form-137</span>
+                        <h3 id="print-records-modal-title" className="students-modal__title mt-0.5 text-xl font-bold">
+                            Select School Years to Print
+                        </h3>
+                        <p className="students-modal__subtitle mt-1 text-[0.8125rem] text-neutral-500">
+                            Choose which school year academic records to include in the printable document for {viewStudent?.fullname}.
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        className="students-modal__close grid h-9 w-9 shrink-0 place-items-center rounded-full text-lg cursor-pointer text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+                        onClick={() => setPrintModalOpen(false)}
+                        aria-label="Close modal"
+                    >
+                        <FiX aria-hidden="true" />
+                    </button>
+                </header>
 
-                    <div className="min-h-0 flex-1 overflow-y-auto p-6 flex flex-col gap-4">
-                        {/* Quick selection toolbar */}
-                        <div className="flex items-center justify-between text-xs text-neutral-600">
-                            <span className="font-semibold">
-                                Selected: {selectedEnrollmentIds.length} of {academicHistory?.classes.length ?? 0} {academicHistory?.classes.length === 1 ? "record" : "records"}
-                            </span>
-                            <div className="flex items-center gap-2">
-                                <button
-                                    type="button"
-                                    onClick={selectAllEnrollments}
-                                    className="font-medium text-blue-600 hover:underline cursor-pointer"
-                                >
-                                    Select All
-                                </button>
-                                <span>·</span>
-                                <button
-                                    type="button"
-                                    onClick={clearAllEnrollments}
-                                    className="font-medium text-neutral-500 hover:underline cursor-pointer"
-                                >
-                                    Deselect All
-                                </button>
-                            </div>
-                        </div>
-
-                        {/* List of available school year records */}
-                        <div className="flex flex-col gap-2.5">
-                            {academicHistory?.classes.map((cls) => {
-                                const isSelected = selectedEnrollmentIds.includes(cls.enrollmentId);
-                                const qCount = cls.numQuarters ?? (cls.subjects[0]?.quarters.length || 4);
-                                return (
-                                    <label
-                                        key={cls.enrollmentId}
-                                        className={`flex items-start gap-3.5 p-3.5 rounded-xl transition-all cursor-pointer ${
-                                            isSelected
-                                                ? "bg-blue-50/70 ring-1 ring-blue-500/40"
-                                                : "bg-[var(--surface-tint)] hover:bg-[var(--surface-subtle)]"
-                                        }`}
-                                    >
-                                        <input
-                                            type="checkbox"
-                                            checked={isSelected}
-                                            onChange={() => toggleEnrollmentSelection(cls.enrollmentId)}
-                                            className="mt-1 h-4 w-4 rounded border-neutral-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
-                                        />
-                                        <div className="flex-1 min-w-0">
-                                            <div className="flex items-center justify-between gap-2">
-                                                <span className="font-bold text-sm text-neutral-900">
-                                                    Grade {cls.gradeLevel} &middot; {cls.section}
-                                                </span>
-                                                <span className="text-xs font-semibold text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded-md">
-                                                    SY {cls.schoolYear}
-                                                </span>
-                                            </div>
-                                            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-neutral-600">
-                                                <span>Adviser: <strong className="text-neutral-800">{cls.adviser ?? "—"}</strong></span>
-                                                <span>&middot;</span>
-                                                <span>{qCount} {qCount === 1 ? "Quarter" : "Quarters"}</span>
-                                                <span>&middot;</span>
-                                                <span>
-                                                    Average:{" "}
-                                                    <strong className={cls.generalAverage !== null && isPassing(cls.generalAverage) ? "text-emerald-700" : "text-neutral-800"}>
-                                                        {cls.generalAverage ?? "In progress"}
-                                                    </strong>
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </label>
-                                );
-                            })}
-                        </div>
-
-                        {/* Notice about SF10 format */}
-                        <div className="rounded-xl bg-amber-50/90 p-3.5 text-[0.75rem] text-amber-800">
-                            <strong>SF10 Layout:</strong> The official DepEd Form 137 format accommodates up to 2 school years on Page 1 (Grades 7–8) and 2 school years on Page 2 (Grades 9–10). Only your selected records will appear in the printed document.
+                <div className="min-h-0 flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+                    {/* Quick selection toolbar */}
+                    <div className="flex items-center justify-between text-xs text-neutral-600">
+                        <span className="font-semibold">
+                            Selected: {selectedEnrollmentIds.length} of {academicHistory?.classes.length ?? 0} {academicHistory?.classes.length === 1 ? "record" : "records"}
+                        </span>
+                        <div className="flex items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={selectAllEnrollments}
+                                className="font-medium text-blue-600 hover:underline cursor-pointer"
+                            >
+                                Select All
+                            </button>
+                            <span>·</span>
+                            <button
+                                type="button"
+                                onClick={clearAllEnrollments}
+                                className="font-medium text-neutral-500 hover:underline cursor-pointer"
+                            >
+                                Deselect All
+                            </button>
                         </div>
                     </div>
 
-                    <footer className="students-form__footer shrink-0 flex items-center justify-end gap-3 p-4 px-6 bg-[var(--surface-tint)]">
-                        <button
-                            type="button"
-                            className="students-form__cancel rounded-lg px-4 py-2 text-sm font-semibold"
-                            onClick={() => setPrintModalOpen(false)}
-                        >
-                            Cancel
-                        </button>
-                        <button
-                            type="button"
-                            className="students-form__submit inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white"
-                            disabled={selectedEnrollmentIds.length === 0 || pdfLoading}
-                            onClick={() => {
-                                if (!viewStudent || selectedEnrollmentIds.length === 0) return;
-                                setPrintModalOpen(false);
-                                openStudentRecordPdf(viewStudent, selectedEnrollmentIds);
-                            }}
-                        >
-                            <FiPrinter aria-hidden="true" />
-                            {pdfLoading ? "Preparing…" : `Print Selected (${selectedEnrollmentIds.length})`}
-                        </button>
-                    </footer>
+                    {/* List of available school year records */}
+                    <div className="flex flex-col gap-2.5">
+                        {academicHistory?.classes.map((cls) => {
+                            const isSelected = selectedEnrollmentIds.includes(cls.enrollmentId);
+                            const qCount = cls.numQuarters ?? (cls.subjects[0]?.quarters.length || 4);
+                            return (
+                                <label
+                                    key={cls.enrollmentId}
+                                    className={`flex items-start gap-3.5 p-3.5 rounded-xl transition-all cursor-pointer ${isSelected
+                                        ? "bg-blue-50/70 ring-1 ring-blue-500/40"
+                                        : "bg-[var(--surface-tint)] hover:bg-[var(--surface-subtle)]"
+                                        }`}
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={isSelected}
+                                        onChange={() => toggleEnrollmentSelection(cls.enrollmentId)}
+                                        className="mt-1 h-4 w-4 rounded border-neutral-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                                    />
+                                    <div className="flex-1 min-w-0">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="font-bold text-sm text-neutral-900">
+                                                Grade {cls.gradeLevel} &middot; {cls.section}
+                                            </span>
+                                            <span className="text-xs font-semibold text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded-md">
+                                                SY {cls.schoolYear}
+                                            </span>
+                                        </div>
+                                        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-neutral-600">
+                                            <span>Adviser: <strong className="text-neutral-800">{cls.adviser ?? "—"}</strong></span>
+                                            <span>&middot;</span>
+                                            <span>{qCount} {qCount === 1 ? "Quarter" : "Quarters"}</span>
+                                            <span>&middot;</span>
+                                            <span>
+                                                Average:{" "}
+                                                <strong className={cls.generalAverage !== null && isPassing(cls.generalAverage) ? "text-emerald-700" : "text-neutral-800"}>
+                                                    {cls.generalAverage ?? "In progress"}
+                                                </strong>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </label>
+                            );
+                        })}
+                    </div>
+
+                    {/* Notice about SF10 format */}
+                    <div className="rounded-xl bg-amber-50/90 p-3.5 text-[0.75rem] text-amber-800">
+                        <strong>SF10 Layout:</strong> The official DepEd Form 137 format accommodates up to 2 school years on Page 1 (Grades 7–8) and 2 school years on Page 2 (Grades 9–10). Only your selected records will appear in the printed document.
+                    </div>
                 </div>
-            </ModalDialog>
+
+                <footer className="students-form__footer shrink-0 flex items-center justify-end gap-3 p-4 px-6 bg-[var(--surface-tint)]">
+                    <button
+                        type="button"
+                        className="students-form__cancel rounded-lg px-4 py-2 text-sm font-semibold"
+                        onClick={() => setPrintModalOpen(false)}
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        type="button"
+                        className="students-form__submit inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white"
+                        disabled={selectedEnrollmentIds.length === 0 || pdfLoading}
+                        onClick={() => {
+                            if (!viewStudent || selectedEnrollmentIds.length === 0) return;
+                            setPrintModalOpen(false);
+                            openStudentRecordPdf(viewStudent, selectedEnrollmentIds);
+                        }}
+                    >
+                        <FiPrinter aria-hidden="true" />
+                        {pdfLoading ? "Preparing…" : `Print Selected (${selectedEnrollmentIds.length})`}
+                    </button>
+                </footer>
+            </div>
+        </ModalDialog>
     );
 
     /* =================== Navigation between list and details =================== */
@@ -860,13 +859,12 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                                                 </p>
                                                                 <div className="students-detail__average flex items-center gap-2">
                                                                     <span className="text-[0.625rem] font-bold uppercase tracking-[0.08em] text-neutral-400">General Average</span>
-                                                                    <span className={`inline-flex min-w-[3rem] items-center justify-center rounded-full px-2.5 py-1 text-xs font-bold ${
-                                                                        cls.generalAverage === null
-                                                                            ? "bg-neutral-100 text-neutral-400"
-                                                                            : isPassing(cls.generalAverage)
-                                                                                ? "students-detail__grade-pass"
-                                                                                : "students-detail__grade-fail"
-                                                                    }`}>
+                                                                    <span className={`inline-flex min-w-[3rem] items-center justify-center rounded-full px-2.5 py-1 text-xs font-bold ${cls.generalAverage === null
+                                                                        ? "bg-neutral-100 text-neutral-400"
+                                                                        : isPassing(cls.generalAverage)
+                                                                            ? "students-detail__grade-pass"
+                                                                            : "students-detail__grade-fail"
+                                                                        }`}>
                                                                         {cls.generalAverage ?? "—"}
                                                                     </span>
                                                                 </div>
@@ -895,7 +893,6 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                                                             <tr>
                                                                                 <th scope="col" className="data-table__th w-56">Subject</th>
                                                                                 <th scope="col" className="data-table__th w-24">Code</th>
-                                                                                <th scope="col" className="data-table__th data-table__th--center w-20">Units</th>
                                                                                 {classQuarters.map((q) => (
                                                                                     <th key={q} scope="col" className="data-table__th data-table__th--center w-20">Q{q}</th>
                                                                                 ))}
@@ -906,53 +903,51 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                                                         <tbody>
                                                                             {cls.subjects.map((subject) => (
                                                                                 <Fragment key={subject.classSubjectId ?? subject.name}>
-                                                                                <tr className="data-table__row">
-                                                                                    <td className="data-table__td">
-                                                                                        <span className="data-table__value">{subject.name}</span>
-                                                                                        <span className="data-table__sub">{subject.faculty ?? "—"}</span>
-                                                                                    </td>
-                                                                                    <td className="data-table__td data-table__td--muted">{subject.code}</td>
-                                                                                    <td className="data-table__td data-table__td--center">{subject.unit ?? "—"}</td>
-                                                                                    {classQuarters.map((_q, index) => (
-                                                                                        <td key={index} className="data-table__td data-table__td--center">
-                                                                                            {subject.quarters[index] ?? "—"}
+                                                                                    <tr className="data-table__row">
+                                                                                        <td className="data-table__td">
+                                                                                            <span className="data-table__value">{subject.name}</span>
+                                                                                            <span className="data-table__sub">{subject.faculty ?? "—"}</span>
                                                                                         </td>
-                                                                                    ))}
-                                                                                    <td className={`data-table__td data-table__td--center data-table__td--primary${isPassing(subject.final) ? " students-detail__final--pass" : ""}`}>
-                                                                                        {subject.final ?? "—"}
-                                                                                    </td>
-                                                                                    <td className="data-table__td">
-                                                                                        <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${
-                                                                                            subject.remarks === null
+                                                                                        <td className="data-table__td data-table__td--muted">{subject.code}</td>
+                                                                                        {classQuarters.map((_q, index) => (
+                                                                                            <td key={index} className="data-table__td data-table__td--center">
+                                                                                                {subject.quarters[index] ?? "—"}
+                                                                                            </td>
+                                                                                        ))}
+                                                                                        <td className={`data-table__td data-table__td--center data-table__td--primary${isPassing(subject.final) ? " students-detail__final--pass" : ""}`}>
+                                                                                            {subject.final ?? "—"}
+                                                                                        </td>
+                                                                                        <td className="data-table__td">
+                                                                                            <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${subject.remarks === null
                                                                                                 ? "bg-neutral-100 text-neutral-400"
                                                                                                 : isPassing(subject.final)
                                                                                                     ? "students-detail__grade-pass"
                                                                                                     : "students-detail__grade-fail"
-                                                                                        }`}>
-                                                                                            {subject.remarks ?? "—"}
-                                                                                        </span>
-                                                                                    </td>
-                                                                                </tr>
-                                                                                {(subject.componentBreakdown ?? []).map((comp) => (
-                                                                                    <tr key={`${subject.classSubjectId ?? subject.name}-${comp.componentId}`} className="data-table__row students-detail__component-row">
-                                                                                        <td className="data-table__td data-table__td--muted">
-                                                                                            <span className="block pl-5 text-xs">└ {comp.name}</span>
+                                                                                                }`}>
+                                                                                                {subject.remarks ?? "—"}
+                                                                                            </span>
                                                                                         </td>
-                                                                                        <td className="data-table__td data-table__td--muted text-xs">{comp.code}</td>
-                                                                                        <td className="data-table__td data-table__td--center text-xs">
-                                                                                            {comp.weight === null ? "—" : `${comp.weight}%`}
-                                                                                        </td>
-                                                                                        {classQuarters.map((_quarter, index) => (
-                                                                                            <td key={index} className="data-table__td data-table__td--center data-table__td--muted text-xs">
-                                                                                                {comp.grades[index] ?? "—"}
-                                                                                            </td>
-                                                                                        ))}
-                                                                                        <td className="data-table__td data-table__td--center data-table__td--muted text-xs">
-                                                                                            {comp.final ?? "—"}
-                                                                                        </td>
-                                                                                        <td className="data-table__td"></td>
                                                                                     </tr>
-                                                                                ))}
+                                                                                    {(subject.componentBreakdown ?? []).map((comp) => (
+                                                                                        <tr key={`${subject.classSubjectId ?? subject.name}-${comp.componentId}`} className="data-table__row students-detail__component-row">
+                                                                                            <td className="data-table__td data-table__td--muted">
+                                                                                                <span className="block pl-5 text-xs">└ {comp.name}</span>
+                                                                                            </td>
+                                                                                            <td className="data-table__td data-table__td--muted text-xs">{comp.code}</td>
+                                                                                            <td className="data-table__td data-table__td--center text-xs">
+                                                                                                {comp.weight === null ? "—" : `${comp.weight}%`}
+                                                                                            </td>
+                                                                                            {classQuarters.map((_quarter, index) => (
+                                                                                                <td key={index} className="data-table__td data-table__td--center data-table__td--muted text-xs">
+                                                                                                    {comp.grades[index] ?? "—"}
+                                                                                                </td>
+                                                                                            ))}
+                                                                                            <td className="data-table__td data-table__td--center data-table__td--muted text-xs">
+                                                                                                {comp.final ?? "—"}
+                                                                                            </td>
+                                                                                            <td className="data-table__td"></td>
+                                                                                        </tr>
+                                                                                    ))}
                                                                                 </Fragment>
                                                                             ))}
                                                                         </tbody>
@@ -1197,125 +1192,125 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
 
                     <div className="min-h-0 flex-1 overflow-y-auto p-6">
                         <div className="students-form__grid grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                <div className="students-form__field flex flex-col gap-1.5">
-                                    <label htmlFor="student-lrn" className="students-form__label text-[0.8125rem] font-semibold">LRN</label>
-                                    <input
-                                        id="student-lrn"
-                                        type="text"
-                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
-                                        placeholder="12-digit LRN"
-                                        autoFocus
-                                        onChange={handleCreateModalInputChange}
-                                        name="lrn"
-                                        value={newStudent.lrn}
-                                    />
-                                </div>
-                                <div className="students-form__field flex flex-col gap-1.5">
-                                    <label htmlFor="student-email" className="students-form__label text-[0.8125rem] font-semibold">Email</label>
-                                    <input
-                                        id="student-email"
-                                        type="email"
-                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
-                                        placeholder="student@school.edu.ph"
-                                        onChange={handleCreateModalInputChange}
-                                        name="email"
-                                        value={newStudent.email}
-                                    />
-                                </div>
-                                <div className="students-form__field flex flex-col gap-1.5">
-                                    <label htmlFor="student-firstname" className="students-form__label text-[0.8125rem] font-semibold">First Name</label>
-                                    <input
-                                        id="student-firstname"
-                                        type="text"
-                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
-                                        placeholder="Juan"
-                                        onChange={handleCreateModalInputChange}
-                                        name="firstname"
-                                        value={newStudent.firstname}
-                                    />
-                                </div>
-                                <div className="students-form__field flex flex-col gap-1.5">
-                                    <label htmlFor="student-middlename" className="students-form__label text-[0.8125rem] font-semibold">Middle Name</label>
-                                    <input
-                                        id="student-middlename"
-                                        type="text"
-                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
-                                        placeholder="Santos"
-                                        onChange={handleCreateModalInputChange}
-                                        name="middlename"
-                                        value={newStudent.middlename}
-                                    />
-                                </div>
-                                <div className="students-form__field flex flex-col gap-1.5">
-                                    <label htmlFor="student-lastname" className="students-form__label text-[0.8125rem] font-semibold">Last Name</label>
-                                    <input
-                                        id="student-lastname"
-                                        type="text"
-                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
-                                        placeholder="Dela Cruz"
-                                        onChange={handleCreateModalInputChange}
-                                        name="lastname"
-                                        value={newStudent.lastname}
-                                    />
-                                </div>
-                                <div className="students-form__field flex flex-col gap-1.5">
-                                    <label htmlFor="student-suffix" className="students-form__label text-[0.8125rem] font-semibold">
-                                        Suffix <span className="students-form__optional">(optional)</span>
-                                    </label>
-                                    <select
-                                        id="student-suffix"
-                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
-                                        onChange={handleCreateModalInputChange}
-                                        name="suffix"
-                                        value={newStudent.suffix ?? ""}
-                                    >
-                                        <option value="">None</option>
-                                        <option value="Jr.">Jr.</option>
-                                        <option value="Sr.">Sr.</option>
-                                        <option value="II">II</option>
-                                        <option value="III">III</option>
-                                        <option value="IV">IV</option>
-                                    </select>
-                                </div>
-                                <div className="students-form__field flex flex-col gap-1.5">
-                                    <label htmlFor="student-birthdate" className="students-form__label text-[0.8125rem] font-semibold">Birthdate</label>
-                                    <input
-                                        id="student-birthdate"
-                                        type="date"
-                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
-                                        value={newStudent.birthdate}
-                                        onChange={handleCreateModalInputChange}
-                                        name="birthdate"
-                                    />
-                                </div>
-                                <div className="students-form__field flex flex-col gap-1.5">
-                                    <label htmlFor="student-sex" className="students-form__label text-[0.8125rem] font-semibold">Sex</label>
-                                    <select
-                                        id="student-sex"
-                                        className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
-                                        value={newStudent.sex}
-                                        onChange={handleCreateModalInputChange}
-                                        name="sex"
-                                    >
-                                        <option value="" disabled>Select sex</option>
-                                        <option value="male">Male</option>
-                                        <option value="female">Female</option>
-                                    </select>
-                                </div>
+                            <div className="students-form__field flex flex-col gap-1.5">
+                                <label htmlFor="student-lrn" className="students-form__label text-[0.8125rem] font-semibold">LRN</label>
+                                <input
+                                    id="student-lrn"
+                                    type="text"
+                                    className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
+                                    placeholder="12-digit LRN"
+                                    autoFocus
+                                    onChange={handleCreateModalInputChange}
+                                    name="lrn"
+                                    value={newStudent.lrn}
+                                />
+                            </div>
+                            <div className="students-form__field flex flex-col gap-1.5">
+                                <label htmlFor="student-email" className="students-form__label text-[0.8125rem] font-semibold">Email</label>
+                                <input
+                                    id="student-email"
+                                    type="email"
+                                    className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
+                                    placeholder="student@school.edu.ph"
+                                    onChange={handleCreateModalInputChange}
+                                    name="email"
+                                    value={newStudent.email}
+                                />
+                            </div>
+                            <div className="students-form__field flex flex-col gap-1.5">
+                                <label htmlFor="student-firstname" className="students-form__label text-[0.8125rem] font-semibold">First Name</label>
+                                <input
+                                    id="student-firstname"
+                                    type="text"
+                                    className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
+                                    placeholder="Juan"
+                                    onChange={handleCreateModalInputChange}
+                                    name="firstname"
+                                    value={newStudent.firstname}
+                                />
+                            </div>
+                            <div className="students-form__field flex flex-col gap-1.5">
+                                <label htmlFor="student-middlename" className="students-form__label text-[0.8125rem] font-semibold">Middle Name</label>
+                                <input
+                                    id="student-middlename"
+                                    type="text"
+                                    className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
+                                    placeholder="Santos"
+                                    onChange={handleCreateModalInputChange}
+                                    name="middlename"
+                                    value={newStudent.middlename}
+                                />
+                            </div>
+                            <div className="students-form__field flex flex-col gap-1.5">
+                                <label htmlFor="student-lastname" className="students-form__label text-[0.8125rem] font-semibold">Last Name</label>
+                                <input
+                                    id="student-lastname"
+                                    type="text"
+                                    className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
+                                    placeholder="Dela Cruz"
+                                    onChange={handleCreateModalInputChange}
+                                    name="lastname"
+                                    value={newStudent.lastname}
+                                />
+                            </div>
+                            <div className="students-form__field flex flex-col gap-1.5">
+                                <label htmlFor="student-suffix" className="students-form__label text-[0.8125rem] font-semibold">
+                                    Suffix <span className="students-form__optional">(optional)</span>
+                                </label>
+                                <select
+                                    id="student-suffix"
+                                    className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
+                                    onChange={handleCreateModalInputChange}
+                                    name="suffix"
+                                    value={newStudent.suffix ?? ""}
+                                >
+                                    <option value="">None</option>
+                                    <option value="Jr.">Jr.</option>
+                                    <option value="Sr.">Sr.</option>
+                                    <option value="II">II</option>
+                                    <option value="III">III</option>
+                                    <option value="IV">IV</option>
+                                </select>
+                            </div>
+                            <div className="students-form__field flex flex-col gap-1.5">
+                                <label htmlFor="student-birthdate" className="students-form__label text-[0.8125rem] font-semibold">Birthdate</label>
+                                <input
+                                    id="student-birthdate"
+                                    type="date"
+                                    className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
+                                    value={newStudent.birthdate}
+                                    onChange={handleCreateModalInputChange}
+                                    name="birthdate"
+                                />
+                            </div>
+                            <div className="students-form__field flex flex-col gap-1.5">
+                                <label htmlFor="student-sex" className="students-form__label text-[0.8125rem] font-semibold">Sex</label>
+                                <select
+                                    id="student-sex"
+                                    className="students-form__input w-full rounded-lg px-3 py-2.5 text-sm"
+                                    value={newStudent.sex}
+                                    onChange={handleCreateModalInputChange}
+                                    name="sex"
+                                >
+                                    <option value="" disabled>Select sex</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
                             </div>
                         </div>
+                    </div>
 
-                        <footer className="students-form__footer shrink-0 flex justify-end gap-3 p-4 px-6 bg-[var(--surface-tint)]">
-                            <button type="button" className="students-form__cancel rounded-lg px-4 py-2.5 text-sm font-semibold" onClick={closeModal}>
-                                Cancel
-                            </button>
-                            <button type="submit" disabled={submitting} className="students-form__submit inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold">
-                                {submitting
-                                    ? (modalStatus === "edit" ? "Saving…" : "Creating…")
-                                    : (modalStatus === "edit" ? "Save Changes" : "Create Student")}
-                            </button>
-                        </footer>
-                    </form>
+                    <footer className="students-form__footer shrink-0 flex justify-end gap-3 p-4 px-6 bg-[var(--surface-tint)]">
+                        <button type="button" className="students-form__cancel rounded-lg px-4 py-2.5 text-sm font-semibold" onClick={closeModal}>
+                            Cancel
+                        </button>
+                        <button type="submit" disabled={submitting} className="students-form__submit inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold">
+                            {submitting
+                                ? (modalStatus === "edit" ? "Saving…" : "Creating…")
+                                : (modalStatus === "edit" ? "Save Changes" : "Create Student")}
+                        </button>
+                    </footer>
+                </form>
             </ModalDialog>
 
             {printModal}
