@@ -4,7 +4,6 @@ import {
   FiChevronLeft,
   FiChevronRight,
   FiPercent,
-  FiRefreshCw,
   FiRotateCcw,
   FiUserCheck,
   FiUserX,
@@ -229,17 +228,6 @@ export default function AdminTeacherAttendance() {
       <PageHeader
         title="Teacher Attendance Monitoring"
         description="Spreadsheet-style monthly student attendance monitoring across classrooms and subjects."
-        actions={
-          <button
-            type="button"
-            onClick={loadMonitoringData}
-            disabled={loading}
-            className="inline-flex items-center gap-2 px-3 py-2 bg-[var(--surface-subtle)] rounded-lg text-sm font-semibold text-slate-700 hover:bg-[var(--surface-subtle-hover)] transition disabled:opacity-50"
-          >
-            <FiRefreshCw className={loading ? "animate-spin" : ""} />
-            Refresh
-          </button>
-        }
       />
 
       {/* SECTION A: Attendance Summary Cards */}

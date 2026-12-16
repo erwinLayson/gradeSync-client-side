@@ -62,7 +62,6 @@ export default function DeveloperDataWipe() {
     const [status, setStatus] = useState<WipeStatusRow[] | null>(null);
     const [statusLoading, setStatusLoading] = useState(true);
     const [statusError, setStatusError] = useState(false);
-    const [refreshing, setRefreshing] = useState(false);
 
     const [wipeModal, setWipeModal] = useState<WipeModalState | null>(null);
     const [confirmation, setConfirmation] = useState("");
@@ -77,8 +76,7 @@ export default function DeveloperDataWipe() {
     const phraseInputRef = useRef<HTMLInputElement>(null);
 
     const fetchStatus = useCallback(async (silent: boolean) => {
-        if (silent) setRefreshing(true);
-        else setStatusLoading(true);
+        if (!silent) setStatusLoading(true);
         try {
             const body = await getAPICall<{ tables: WipeStatusRow[] }>("/system/wipe/status", {
                 skipErrorToast: silent,
@@ -89,7 +87,6 @@ export default function DeveloperDataWipe() {
             setStatusError(true);
         } finally {
             setStatusLoading(false);
-            setRefreshing(false);
         }
     }, []);
 
@@ -178,15 +175,6 @@ export default function DeveloperDataWipe() {
                                 {formatCount(totalRows)} rows total
                             </span>
                         )}
-                        <button
-                            type="button"
-                            className="data-wipe__refresh inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
-                            onClick={() => void fetchStatus(true)}
-                            disabled={refreshing || statusLoading}
-                        >
-                            <FiRefreshCw className={refreshing ? "data-wipe__spin" : ""} aria-hidden="true" />
-                            Refresh
-                        </button>
                     </div>
                 </div>
 

@@ -644,16 +644,6 @@ return (
                     <FiPlus aria-hidden="true" />
                     <span className="hidden md:block">Add Classroom</span>
                 </button>
-
-                <button
-                    type="button"
-                    className="classrooms__refresh inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
-                    onClick={() => refetchClassroom()}
-                    aria-label="Refresh classroom list"
-                >
-                    <span className="classrooms__refresh-icon" aria-hidden="true">⟳</span>
-                    <span className="hidden md:block">Refresh</span>
-                </button>
             </div>
         ) : (
             <div className="flex items-center gap-2">
@@ -674,16 +664,6 @@ return (
                 >
                     <FiPlus aria-hidden="true" />
                     <span className="hidden md:block">Add Classroom</span>
-                </button>
-
-                <button
-                    type="button"
-                    className="classrooms__refresh inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
-                    onClick={() => refetchClassroom()}
-                    aria-label="Refresh classroom list"
-                >
-                    <span className="classrooms__refresh-icon" aria-hidden="true">⟳</span>
-                    <span className="hidden md:block">Refresh</span>
                 </button>
             </div>
         )

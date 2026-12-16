@@ -38,36 +38,6 @@
   background: var(--neutral-border);
 }
 
-.classrooms__refresh {
-  border: none;
-  color: var(--primary-dark);
-  background: var(--surface-subtle);
-  font-family: var(--font-sans);
-  cursor: pointer;
-  transition: background var(--transition-fast);
-}
-
-.classrooms__refresh:hover {
-  background: var(--primary-light);
-}
-
-.classrooms__refresh:active {
-  transform: translateY(1px);
-}
-
-.classrooms__refresh:focus-visible {
-  outline: 2px solid var(--primary-light);
-  outline-offset: 2px;
-}
-
-.classrooms__refresh-icon {
-  transition: transform var(--transition-base);
-}
-
-.classrooms__refresh:hover .classrooms__refresh-icon {
-  transform: rotate(180deg);
-}
-
 .classrooms__add {
   border: none;
   color: var(--text-on-dark);

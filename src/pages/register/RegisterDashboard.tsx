@@ -130,18 +130,6 @@ export default function RegisterDashboard() {
             <span>Today · {today}</span>
           </div>
         }
-        actions={
-          <button
-            type="button"
-            onClick={() => void refetch()}
-            disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-[var(--primary-light)] hover:text-[#176B3A] disabled:opacity-50"
-            title="Refresh dashboard data"
-          >
-            <FiRefreshCw className={loading ? "animate-spin" : ""} aria-hidden="true" />
-            <span>Refresh</span>
-          </button>
-        }
       />
 
       {/* ============================================================ */}

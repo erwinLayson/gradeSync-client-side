@@ -242,7 +242,6 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
   // Data states
   const [requests, setRequests] = useState<AmendmentRequest[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isRefreshing, setIsRefreshing] = useState(false);
 
   // Filter states
   const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -279,8 +278,6 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
     if (userLoading) return;
     if (showIndicator) {
       setLoading(true);
-    } else {
-      setIsRefreshing(true);
     }
 
     try {
@@ -296,7 +293,6 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
       toast.error(msg);
     } finally {
       setLoading(false);
-      setIsRefreshing(false);
     }
   }, [userLoading, isFacultyWorkspace, isTeacher, canReview]);
 
@@ -471,20 +467,6 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
               ? "Track the status of your submitted grade and attendance amendment requests."
               : "Review, approve, or reject formal faculty requests to modify locked quarterly records."
           }
-          actions={
-            <button
-              type="button"
-              onClick={() => fetchRequests(false)}
-              disabled={isRefreshing || loading}
-              className="flex items-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-            >
-              <FiRefreshCw
-                className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
-                aria-hidden="true"
-              />
-              <span>Refresh</span>
-            </button>
-          }
         />
       )}
 
@@ -539,22 +521,6 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
             <span>Amendment Requests</span>
             <span className="amendments-count">{filteredRequests.length}</span>
           </div>
-        }
-        actions={
-          embedded ? (
-            <button
-              type="button"
-              onClick={() => fetchRequests(false)}
-              disabled={isRefreshing || loading}
-              className="flex items-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-            >
-              <FiRefreshCw
-                className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
-                aria-hidden="true"
-              />
-              <span>Refresh</span>
-            </button>
-          ) : undefined
         }
       >
         {/* Filters and Search Bar */}

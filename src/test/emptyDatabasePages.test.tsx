@@ -285,11 +285,7 @@ const PAGES: PageCase[] = [
     {
         route: "/developer/data-wipe",
         role: DEVELOPER,
-        marker: async () => {
-            const refresh = await screen.findByRole("button", { name: "Refresh" });
-            await waitFor(() => expect(refresh).not.toBeDisabled());
-            return refresh;
-        },
+        marker: () => screen.findByText(/rows total/i),
     },
     {
         route: "/developer/settings",

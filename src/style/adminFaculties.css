@@ -61,37 +61,6 @@
   outline-offset: 2px;
 }
 
-.faculties__refresh {
-  border: none;
-  color: var(--primary-dark);
-  background: var(--surface-subtle);
-  font-family: var(--font-sans);
-  cursor: pointer;
-  transition: background var(--transition-fast);
-}
-
-.faculties__refresh:hover {
-  background: var(--primary-light);
-}
-
-.faculties__refresh:active {
-  transform: translateY(1px);
-}
-
-.faculties__refresh:focus-visible {
-  outline: 2px solid var(--primary-light);
-  outline-offset: 2px;
-}
-
-.faculties__refresh-icon {
-  display: inline-block;
-  transition: transform var(--transition-base);
-}
-
-.faculties__refresh:hover .faculties__refresh-icon {
-  transform: rotate(180deg);
-}
-
 /* Row action (edit) button */
 .faculties__edit {
   border: none;

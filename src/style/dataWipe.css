@@ -40,16 +40,6 @@
     cursor: not-allowed;
 }
 
-.data-wipe__spin {
-    animation: data-wipe-spin 0.9s linear infinite;
-}
-
-@keyframes data-wipe-spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
 .data-wipe__status-row {
     border: none;
     background: var(--surface-tint, #f7faf8);

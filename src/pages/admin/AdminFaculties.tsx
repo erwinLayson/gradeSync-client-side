@@ -294,15 +294,6 @@ export default function AdminFaculties() {
                                 <FiPlus aria-hidden="true" />
                                 Add Faculty
                             </button>
-                            <button
-                                type="button"
-                                className="faculties__refresh inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
-                                onClick={() => fetchFaculties("/faculties")}
-                                aria-label="Refresh faculty list"
-                            >
-                                <span className="faculties__refresh-icon" aria-hidden="true">⟳</span>
-                                Refresh
-                            </button>
                         </>
                     )
                 }

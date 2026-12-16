@@ -37,36 +37,6 @@
   background: var(--neutral-border);
 }
 
-.subjects__refresh {
-  border: none;
-  color: var(--primary-dark);
-  background: var(--surface-subtle);
-  font-family: var(--font-sans);
-  cursor: pointer;
-  transition: background var(--transition-fast);
-}
-
-.subjects__refresh:hover {
-  background: var(--primary-light);
-}
-
-.subjects__refresh:active {
-  transform: translateY(1px);
-}
-
-.subjects__refresh:focus-visible {
-  outline: 2px solid var(--primary-light);
-  outline-offset: 2px;
-}
-
-.subjects__refresh-icon {
-  transition: transform var(--transition-base);
-}
-
-.subjects__refresh:hover .subjects__refresh-icon {
-  transform: rotate(180deg);
-}
-
 .subjects__add {
   border: none;
   color: var(--text-on-dark);
