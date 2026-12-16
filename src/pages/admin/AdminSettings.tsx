@@ -254,9 +254,25 @@ export default function AdminSettings() {
         enrollmentOpen: true,
         submissionsLocked: false
     });
+    interface GradingImpactSummary {
+        schoolYearId: number;
+        status: string;
+        numQuarters: number;
+        currentQuarter: number;
+        enrollmentsCount: number;
+        recordedGradesCount: number;
+        quarter4Counts: Record<string, number>;
+        hasQuarter4Data: boolean;
+    }
+
     const [numQuarters, setNumQuarters] = useState(4);
     const [numQuartersSaving, setNumQuartersSaving] = useState(false);
     const [q4Warning, setQ4Warning] = useState<Record<string, number> | null>(null);
+    const [pendingPeriodChange, setPendingPeriodChange] = useState<{
+        targetNumQuarters: number;
+        schoolYearId: number;
+        impact: GradingImpactSummary;
+    } | null>(null);
     const [schoolYears, setSchoolYears] = useState<SchoolYear[]>([]);
     const [selectedSchoolYearId, setSelectedSchoolYearId] = useState("");
     // The school year that was active when the page loaded — used to sync
@@ -285,9 +301,13 @@ export default function AdminSettings() {
                 const years = yearsResponse.data ?? [];
                 setSchoolYears(years);
                 const active = years.find((sy) => Boolean(sy.isActive));
-                const initialId = active ? String(active.id) : years.length > 0 ? String(years[0].id) : "";
+                const initialYear = active ?? years[0] ?? null;
+                const initialId = initialYear ? String(initialYear.id) : "";
                 setSelectedSchoolYearId(initialId);
                 setInitialActiveSchoolYearId(initialId);
+                if (typeof initialYear?.numQuarters === "number") {
+                    setNumQuarters(initialYear.numQuarters);
+                }
             } catch {
                 // Error toast is handled by the axios interceptor in api.ts
             } finally {
@@ -299,6 +319,16 @@ export default function AdminSettings() {
     }, []);
 
     const selectedSchoolYear = schoolYears.find((sy) => String(sy.id) === selectedSchoolYearId) ?? null;
+
+    function handleSelectSchoolYear(nextId: string) {
+        setSelectedSchoolYearId(nextId);
+        setQ4Warning(null);
+        setPendingPeriodChange(null);
+        const match = schoolYears.find((sy) => String(sy.id) === nextId);
+        if (typeof match?.numQuarters === "number") {
+            setNumQuarters(match.numQuarters);
+        }
+    }
 
     // ============ School-year completion (gates faculty role changes) ============
     // PATCH /schoolYear/:id/status is the OFFICIAL completion switch (plan §7).
@@ -350,7 +380,11 @@ export default function AdminSettings() {
                 setSchoolYears(refreshed);
                 const active = refreshed.find((sy) => Boolean(sy.isActive));
                 setInitialActiveSchoolYearId(active ? String(active.id) : String(targetId));
+                if (active && typeof active.numQuarters === "number" && String(active.id) === selectedSchoolYearId) {
+                    setNumQuarters(active.numQuarters);
+                }
             }
+            notifyAcademicSettingsUpdated();
             setConfirmActivateOpen(false);
         } catch {
             // Error toast handled by axios interceptor in api.ts
@@ -395,6 +429,7 @@ export default function AdminSettings() {
                     const active = refreshed.find((sy) => Boolean(sy.isActive));
                     setInitialActiveSchoolYearId(active ? String(active.id) : selectedSchoolYearId);
                 }
+                notifyAcademicSettingsUpdated();
             }
 
             handleSave("academic");
@@ -406,9 +441,74 @@ export default function AdminSettings() {
     }
 
     async function handleSaveNumQuarters(newNum: number, confirmForce?: boolean) {
+        if (selectedYearCompleted) return;
+        const effectiveCurrent = typeof selectedSchoolYear?.numQuarters === "number"
+            ? selectedSchoolYear.numQuarters
+            : numQuarters;
+        if (newNum === effectiveCurrent && !confirmForce) return;
+
         setNumQuartersSaving(true);
         setQ4Warning(null);
+        if (confirmForce) {
+            setPendingPeriodChange(null);
+        }
+
         try {
+            if (selectedSchoolYear) {
+                if (!confirmForce) {
+                    const impactResponse = await getAPICall<GradingImpactSummary>(
+                        `/schoolYear/${selectedSchoolYear.id}/grading-impact`,
+                        { toast: false }
+                    );
+                    const impact = impactResponse.data;
+                    const needsConfirmation = impact && (
+                        (newNum === 3 && impact.hasQuarter4Data) ||
+                        impact.enrollmentsCount > 0 ||
+                        impact.recordedGradesCount > 0
+                    );
+                    if (needsConfirmation && impact) {
+                        setPendingPeriodChange({
+                            targetNumQuarters: newNum,
+                            schoolYearId: selectedSchoolYear.id,
+                            impact,
+                        });
+                        return;
+                    }
+                }
+
+                const response = await patchAPICall<
+                    { numQuarters: number; confirmForce?: boolean },
+                    {
+                        settings?: AcademicSettingsData & { quarter4Warning?: Record<string, number> };
+                        schoolYears?: SchoolYear[];
+                        quarter4Warning?: Record<string, number>;
+                    }
+                >(
+                    `/schoolYear/${selectedSchoolYear.id}/academic-config`,
+                    { numQuarters: newNum, ...(confirmForce ? { confirmForce: true } : {}) },
+                    { toast: true }
+                );
+
+                const warning = response.data?.quarter4Warning ?? response.data?.settings?.quarter4Warning;
+                if (warning) {
+                    setQ4Warning(warning);
+                    return;
+                }
+
+                if (response.data?.schoolYears) {
+                    setSchoolYears(response.data.schoolYears);
+                } else {
+                    setSchoolYears((prev) =>
+                        prev.map((sy) => (sy.id === selectedSchoolYear.id ? { ...sy, numQuarters: newNum } : sy))
+                    );
+                }
+                setNumQuarters(newNum);
+                setPendingPeriodChange(null);
+                notifyAcademicSettingsUpdated();
+                handleSave("academic");
+                return;
+            }
+
             const response = await patchAPICall<
                 { numQuarters: number; confirmForce?: boolean },
                 AcademicSettingsData & { quarter4Warning?: Record<string, number> }
@@ -628,12 +728,39 @@ export default function AdminSettings() {
             <PageSection
                 className="settings__card"
                 title="Academic Period"
-                description="Configure the number of grading quarters for the school year."
+                description="Configure the number of grading quarters independently for each school year."
             >
                 <div>
+                    {schoolYears.length > 0 && (
+                        <div className="mb-4 flex flex-col gap-1.5 sm:max-w-xs">
+                            <label htmlFor="settings-period-school-year" className="settings__field-label text-[0.6875rem] font-bold uppercase tracking-[0.08em]">
+                                Target School Year
+                            </label>
+                            <select
+                                id="settings-period-school-year"
+                                className="settings__select w-full rounded-lg px-3 py-2 text-sm"
+                                value={selectedSchoolYearId}
+                                onChange={(event) => handleSelectSchoolYear(event.target.value)}
+                                disabled={academicLoading || numQuartersSaving}
+                            >
+                                {schoolYears.map((sy) => (
+                                    <option key={sy.id} value={sy.id}>
+                                        SY {sy.startYear}–{sy.endYear}
+                                        {sy.isActive ? " (Active)" : ""}
+                                        {sy.status === "completed" ? " (Completed)" : ""}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                    )}
+                    {selectedYearCompleted && selectedSchoolYear && (
+                        <div className="mb-4 rounded-lg bg-amber-50 p-3 text-xs text-amber-800" role="status">
+                            <strong>SY {selectedSchoolYear.startYear}–{selectedSchoolYear.endYear}</strong> is marked as <strong>Completed</strong>. Its grading structure is locked so historical student records and averages remain unchanged.
+                        </div>
+                    )}
                     <p className="settings__field-label mb-3 text-[0.6875rem] font-bold uppercase tracking-[0.08em]">Grading Periods</p>
                     <div className="flex flex-col gap-3">
-                        <label className={`settings__radio-label flex cursor-pointer items-center gap-3 rounded-lg p-3 ${numQuarters === 3 ? "settings__radio-label--active bg-[var(--primary-light)]" : "bg-[var(--surface-tint)]"}`}>
+                        <label className={`settings__radio-label flex items-center gap-3 rounded-lg p-3 ${selectedYearCompleted ? "cursor-not-allowed opacity-70" : "cursor-pointer"} ${numQuarters === 3 ? "settings__radio-label--active bg-[var(--primary-light)]" : "bg-[var(--surface-tint)]"}`}>
                             <input
                                 type="radio"
                                 name="numQuarters"
@@ -641,7 +768,7 @@ export default function AdminSettings() {
                                 checked={numQuarters === 3}
                                 onChange={() => {}}
                                 onClick={() => handleSaveNumQuarters(3)}
-                                disabled={numQuartersSaving || academicLoading}
+                                disabled={numQuartersSaving || academicLoading || selectedYearCompleted}
                                 className="settings__radio"
                             />
                             <div>
@@ -649,7 +776,7 @@ export default function AdminSettings() {
                                 <span className="ml-2 text-[0.75rem] text-[var(--text-muted)]">Quarter 1, Quarter 2, Quarter 3</span>
                             </div>
                         </label>
-                        <label className={`settings__radio-label flex cursor-pointer items-center gap-3 rounded-lg p-3 ${numQuarters === 4 ? "settings__radio-label--active bg-[var(--primary-light)]" : "bg-[var(--surface-tint)]"}`}>
+                        <label className={`settings__radio-label flex items-center gap-3 rounded-lg p-3 ${selectedYearCompleted ? "cursor-not-allowed opacity-70" : "cursor-pointer"} ${numQuarters === 4 ? "settings__radio-label--active bg-[var(--primary-light)]" : "bg-[var(--surface-tint)]"}`}>
                             <input
                                 type="radio"
                                 name="numQuarters"
@@ -657,7 +784,7 @@ export default function AdminSettings() {
                                 checked={numQuarters === 4}
                                 onChange={() => {}}
                                 onClick={() => handleSaveNumQuarters(4)}
-                                disabled={numQuartersSaving || academicLoading}
+                                disabled={numQuartersSaving || academicLoading || selectedYearCompleted}
                                 className="settings__radio"
                             />
                             <div>
@@ -667,9 +794,67 @@ export default function AdminSettings() {
                         </label>
                     </div>
                     <p className="mt-3 text-[0.8125rem] text-[var(--text-muted)]">
-                        Current configuration: <strong>{numQuarters} Quarters</strong>
+                        Current configuration{selectedSchoolYear ? ` for SY ${selectedSchoolYear.startYear}–${selectedSchoolYear.endYear}` : ""}: <strong>{numQuarters} Quarters</strong>
                     </p>
                 </div>
+
+                {/* Safe Grading-Period Switch Confirmation Dialog */}
+                {pendingPeriodChange && (
+                    <div className="p-5 pt-0">
+                        <div className="rounded-lg bg-amber-50 p-4" role="alert">
+                            <p className="mb-2 text-sm font-semibold text-amber-800">
+                                Confirm grading structure change ({pendingPeriodChange.impact.numQuarters} → {pendingPeriodChange.targetNumQuarters} Quarters)
+                            </p>
+                            <p className="mb-2 text-[0.8125rem] text-amber-800">
+                                This school year already contains active academic data:
+                            </p>
+                            <ul className="mb-3 list-inside list-disc text-[0.8125rem] text-amber-700">
+                                {pendingPeriodChange.impact.enrollmentsCount > 0 && (
+                                    <li>{pendingPeriodChange.impact.enrollmentsCount} student enrollment(s)</li>
+                                )}
+                                {pendingPeriodChange.impact.recordedGradesCount > 0 && (
+                                    <li>{pendingPeriodChange.impact.recordedGradesCount} recorded grade entry/entries</li>
+                                )}
+                                {pendingPeriodChange.targetNumQuarters === 3 && pendingPeriodChange.impact.quarter4Counts.assessments > 0 && (
+                                    <li>{pendingPeriodChange.impact.quarter4Counts.assessments} Quarter 4 assessment(s)</li>
+                                )}
+                                {pendingPeriodChange.targetNumQuarters === 3 && pendingPeriodChange.impact.quarter4Counts.scores > 0 && (
+                                    <li>{pendingPeriodChange.impact.quarter4Counts.scores} Quarter 4 student score(s)</li>
+                                )}
+                                {pendingPeriodChange.targetNumQuarters === 3 && pendingPeriodChange.impact.quarter4Counts.attendance > 0 && (
+                                    <li>{pendingPeriodChange.impact.quarter4Counts.attendance} Quarter 4 attendance record(s)</li>
+                                )}
+                                {pendingPeriodChange.targetNumQuarters === 3 && pendingPeriodChange.impact.quarter4Counts.dailyAttendance > 0 && (
+                                    <li>{pendingPeriodChange.impact.quarter4Counts.dailyAttendance} Quarter 4 daily attendance record(s)</li>
+                                )}
+                                {pendingPeriodChange.targetNumQuarters === 3 && pendingPeriodChange.impact.quarter4Counts.submissions > 0 && (
+                                    <li>{pendingPeriodChange.impact.quarter4Counts.submissions} Quarter 4 submitted record(s)</li>
+                                )}
+                            </ul>
+                            <p className="mb-3 text-[0.8125rem] text-amber-700">
+                                Existing student grades and records will be preserved in the database and previous school years will not be affected.
+                            </p>
+                            <div className="flex gap-2">
+                                <button
+                                    type="button"
+                                    className="settings__btn rounded-lg bg-[var(--primary-dark)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--primary-deep)]"
+                                    onClick={() => handleSaveNumQuarters(pendingPeriodChange.targetNumQuarters, true)}
+                                    disabled={numQuartersSaving}
+                                >
+                                    {numQuartersSaving ? "Saving…" : `Confirm switch to ${pendingPeriodChange.targetNumQuarters} quarters`}
+                                </button>
+                                <button
+                                    type="button"
+                                    className="settings__btn rounded-lg bg-[var(--surface-subtle)] px-4 py-2 text-sm font-semibold text-[var(--text-body)] hover:bg-[var(--surface-subtle-hover)]"
+                                    onClick={() => setPendingPeriodChange(null)}
+                                    disabled={numQuartersSaving}
+                                >
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}
 
                 {/* Q4 Data Warning Dialog */}
                 {q4Warning && (
@@ -684,7 +869,7 @@ export default function AdminSettings() {
                                 {q4Warning.submissions > 0 && <li>{q4Warning.submissions} submitted record(s)</li>}
                             </ul>
                             <p className="mb-3 text-[0.8125rem] text-amber-700">
-                                Switching to 3 quarters will hide Quarter 4 from all views, but the data will be preserved in the database. If you switch back to 4 quarters later, the data will be visible again.
+                                Switching to 3 quarters will hide Quarter 4 from this school year&apos;s views, while preserving all data in the database.
                             </p>
                             <div className="flex gap-2">
                                 <button
@@ -735,7 +920,7 @@ export default function AdminSettings() {
                             id="settings-school-year"
                             className="settings__select w-full rounded-lg px-3 py-2.5 text-sm"
                             value={selectedSchoolYearId}
-                            onChange={(event) => setSelectedSchoolYearId(event.target.value)}
+                            onChange={(event) => handleSelectSchoolYear(event.target.value)}
                             disabled={academicLoading}
                         >
                             {schoolYears.length > 0 ? (

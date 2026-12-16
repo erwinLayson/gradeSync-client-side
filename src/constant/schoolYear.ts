@@ -6,6 +6,8 @@ export interface SchoolYear {
     endYear: string;
     isActive?: boolean | number;
     status?: SchoolYearStatus | string;
+    numQuarters?: number;
+    currentQuarter?: number;
 }
 
 export interface ActiveSchoolYearResponse {

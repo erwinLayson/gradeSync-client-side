@@ -194,6 +194,11 @@ export default function AnalyticsReports() {
         }
     }, [analytics?.quarter]);
 
+    const selectedRankingYear = schoolYears.find((y) => y.id === rankingSchoolYearId) ?? null;
+    const rankingNumQuarters = selectedRankingYear?.numQuarters ?? 4;
+    const rankingQuarterLabels = ["1st Quarter", "2nd Quarter", "3rd Quarter", "4th Quarter"];
+    const rankingQuarters = Array.from({ length: rankingNumQuarters }, (_, i) => i + 1);
+
     // Fetch student rankings whenever ranking filters change
     useEffect(() => {
         if (rankingSchoolYearId === undefined) {
@@ -588,7 +593,13 @@ export default function AnalyticsReports() {
                                 aria-label="Filter rankings by School Year"
                                 className="analytics__select rounded-lg px-2.5 py-1.5 text-xs font-medium"
                                 value={rankingSchoolYearId ?? ""}
-                                onChange={(e) => setRankingSchoolYearId(Number(e.target.value))}
+                                onChange={(e) => {
+                                    const nextId = Number(e.target.value);
+                                    setRankingSchoolYearId(nextId);
+                                    const nextYear = schoolYears.find((y) => y.id === nextId);
+                                    const maxQ = nextYear?.numQuarters ?? 4;
+                                    setRankingQuarter((prev) => (prev > maxQ ? maxQ : prev));
+                                }}
                             >
                                 {schoolYears.map((year) => (
                                     <option key={year.id} value={year.id}>
@@ -603,13 +614,14 @@ export default function AnalyticsReports() {
                             <select
                                 aria-label="Filter rankings by Quarter"
                                 className="analytics__select rounded-lg px-2.5 py-1.5 text-xs font-medium"
-                                value={rankingQuarter}
+                                value={Math.min(rankingQuarter, rankingNumQuarters)}
                                 onChange={(e) => setRankingQuarter(Number(e.target.value))}
                             >
-                                <option value={1}>1st Quarter</option>
-                                <option value={2}>2nd Quarter</option>
-                                <option value={3}>3rd Quarter</option>
-                                <option value={4}>4th Quarter</option>
+                                {rankingQuarters.map((q) => (
+                                    <option key={q} value={q}>
+                                        {rankingQuarterLabels[q - 1] ?? `Quarter ${q}`}
+                                    </option>
+                                ))}
                             </select>
                         </label>
 

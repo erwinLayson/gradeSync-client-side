@@ -623,6 +623,8 @@ export default function EnrollmentWorkspace({
                     <div className="flex flex-col gap-2">
                       {pastGrades.classes.map((cls) => {
                         const isExpanded = Boolean(expandedYears[cls.enrollmentId]);
+                        const qCount = cls.numQuarters ?? (cls.subjects[0]?.quarters.length || 4);
+                        const quarterNumbers = Array.from({ length: qCount }, (_, i) => i + 1);
 
                         return (
                           <div
@@ -645,7 +647,7 @@ export default function EnrollmentWorkspace({
                                   </span>
                                   <span className="text-[0.6875rem] text-neutral-500 truncate">
                                     Grade {cls.gradeLevel} · {cls.section}
-                                    {cls.adviser ? ` · Adviser: ${cls.adviser}` : ""} · completed
+                                    {cls.adviser ? ` · Adviser: ${cls.adviser}` : ""} · completed · {qCount} Quarters
                                   </span>
                                 </div>
                               </div>
@@ -665,10 +667,11 @@ export default function EnrollmentWorkspace({
                                     <thead>
                                       <tr className="bg-[var(--surface-subtle)] text-[0.625rem] font-bold uppercase tracking-wider text-neutral-500">
                                         <th className="py-1.5 px-2">Subject</th>
-                                        <th className="py-1.5 px-2 text-center">Quarter 1</th>
-                                        <th className="py-1.5 px-2 text-center">Quarter 2</th>
-                                        <th className="py-1.5 px-2 text-center">Quarter 3</th>
-                                        <th className="py-1.5 px-2 text-center">Quarter 4</th>
+                                        {quarterNumbers.map((qNum) => (
+                                          <th key={qNum} className="py-1.5 px-2 text-center">
+                                            Quarter {qNum}
+                                          </th>
+                                        ))}
                                         <th className="py-1.5 px-2 text-right">Final Grade</th>
                                       </tr>
                                     </thead>
@@ -678,14 +681,17 @@ export default function EnrollmentWorkspace({
                                           <td className="py-1.5 px-2 font-medium text-neutral-800">
                                             {sub.name}
                                           </td>
-                                          {sub.quarters.map((q, qIdx) => (
-                                            <td
-                                              key={qIdx}
-                                              className="py-1.5 px-2 text-center tabular-nums text-neutral-600"
-                                            >
-                                              {q !== null ? q.toFixed(2) : "—"}
-                                            </td>
-                                          ))}
+                                          {quarterNumbers.map((qNum, qIdx) => {
+                                            const q = sub.quarters[qIdx] ?? null;
+                                            return (
+                                              <td
+                                                key={qNum}
+                                                className="py-1.5 px-2 text-center tabular-nums text-neutral-600"
+                                              >
+                                                {q !== null ? q.toFixed(2) : "—"}
+                                              </td>
+                                            );
+                                          })}
                                           <td className="py-1.5 px-2 text-right font-bold tabular-nums text-neutral-900">
                                             {sub.final !== null ? sub.final.toFixed(2) : "—"}
                                           </td>
@@ -694,7 +700,7 @@ export default function EnrollmentWorkspace({
                                     </tbody>
                                     <tfoot>
                                       <tr className="bg-[var(--surface-subtle)] font-bold">
-                                        <td colSpan={5} className="py-2 px-2 text-neutral-700">
+                                        <td colSpan={qCount + 1} className="py-2 px-2 text-neutral-700">
                                           General Average
                                         </td>
                                         <td className="py-2 px-2 text-right tabular-nums text-neutral-900">

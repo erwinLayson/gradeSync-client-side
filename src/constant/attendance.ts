@@ -60,6 +60,8 @@ export interface SchoolYearOption {
     startYear: string;
     endYear: string;
     isActive?: boolean | number;
+    numQuarters?: number;
+    currentQuarter?: number;
     // Authoritative completion marker: only 'completed' unlocks faculty role
     // changes (plan §7). Absent on older payloads — treat as not completed.
     status?: "ongoing" | "completed" | string;

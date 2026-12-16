@@ -67,7 +67,7 @@ function formatSubmittedAt(iso: string | null): string | null {
 // ================= Component =================
 
 export default function RegisterStudentRecords() {
-    const { numQuarters, quarters } = useAcademicSettings();
+    const { numQuarters } = useAcademicSettings();
 
     // ================= State =================
     const [loading, setLoading] = useState(true);
@@ -200,10 +200,21 @@ export default function RegisterStudentRecords() {
         if (yearId === selectedYearId) return;
         setLoading(true);
         setSelectedYearId(yearId);
+        const nextYear = years.find((sy) => String(sy.id) === yearId);
+        const nextNumQuarters = nextYear?.numQuarters ?? numQuarters;
+        if (selectedQuarter !== "all" && Number(selectedQuarter) > nextNumQuarters) {
+            setSelectedQuarter("all");
+        }
     }
 
     const selectedYear = years.find((sy) => String(sy.id) === selectedYearId) ?? null;
     const activeYear = years.find((sy) => Boolean(sy.isActive)) ?? null;
+    const effectiveNumQuarters = selectedYear?.numQuarters ?? numQuarters;
+    const effectiveQuarters = useMemo(
+        () => Array.from({ length: effectiveNumQuarters }, (_, i) => i + 1),
+        [effectiveNumQuarters]
+    );
+    const activeNumQuarters = activeYear?.numQuarters ?? numQuarters;
 
     // ================= Classroom Grouping (Classroom -> Subjects) =================
     const classroomGroups = useMemo<ClassroomMatrixGroup[]>(() => {
@@ -267,9 +278,9 @@ export default function RegisterStudentRecords() {
     }, [summary, selectedGradeLevel]);
 
     const visibleQuarters = useMemo(() => {
-        if (selectedQuarter === "all") return quarters;
+        if (selectedQuarter === "all") return effectiveQuarters;
         return [Number(selectedQuarter)];
-    }, [selectedQuarter, quarters]);
+    }, [selectedQuarter, effectiveQuarters]);
 
     const filteredGroups = useMemo(() => {
         return classroomGroups.filter((group) => {
@@ -341,8 +352,8 @@ export default function RegisterStudentRecords() {
                 ? `Quarter advancement only applies to the active school year (SY ${activeYear.startYear}–${activeYear.endYear}). Switch to the active year to advance.`
                 : currentQuarter === null
                     ? "Loading the current quarter…"
-                    : currentQuarter >= numQuarters
-                        ? `Quarter ${numQuarters} is the final quarter`
+                    : currentQuarter >= activeNumQuarters
+                        ? `Quarter ${activeNumQuarters} is the final quarter`
                         : classesWithoutAdviser.length > 0
                             ? `${classesWithoutAdviser.length} class section(s) have no assigned adviser`
                             : incompleteSubjects.length > 0
@@ -362,7 +373,7 @@ export default function RegisterStudentRecords() {
             });
         }
 
-        if (currentQuarter === null || currentQuarter >= numQuarters || advancing) return;
+        if (currentQuarter === null || currentQuarter >= activeNumQuarters || advancing) return;
         setAdvancing(true);
         try {
             const nextQuarter = currentQuarter + 1;
@@ -539,9 +550,9 @@ export default function RegisterStudentRecords() {
                             aria-label="Filter by Quarter"
                         >
                             <option value="all">All Quarters</option>
-                            {quarters.map((q) => (
+                            {effectiveQuarters.map((q) => (
                                 <option key={q} value={q}>
-                                    Quarter {q}{q === currentQuarter ? " (Current)" : ""}
+                                    Quarter {q}{q === currentQuarter && (!activeYear || selectedYear?.id === activeYear.id) ? " (Current)" : ""}
                                 </option>
                             ))}
                         </select>

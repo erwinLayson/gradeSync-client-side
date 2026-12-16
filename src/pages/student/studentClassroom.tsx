@@ -207,7 +207,13 @@ export default function StudentClassroom() {
                             id="student-class-selector"
                             value={selectedClass.enrollmentId}
                             onChange={(e) => {
-                                setSelectedEnrollmentId(Number(e.target.value));
+                                const nextId = Number(e.target.value);
+                                setSelectedEnrollmentId(nextId);
+                                const nextClass = classes.find((cls) => cls.enrollmentId === nextId);
+                                const nextQCount =
+                                    nextClass?.numQuarters ??
+                                    (nextClass?.subjects[0]?.quarters.length || quarters.length);
+                                setActiveQuarter((prev) => (prev > nextQCount ? nextQCount : prev));
                             }}
                             className="rounded-xl bg-[var(--surface-subtle)] px-3 py-1.5 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
                         >
@@ -329,7 +335,10 @@ export default function StudentClassroom() {
                 />
 
                 <div className="flex items-center gap-1 rounded-xl bg-[var(--surface-subtle)] p-1" role="group" aria-label="Select quarter">
-                    {quarters.map((quarter) => (
+                    {Array.from(
+                        { length: selectedClass.numQuarters ?? (selectedClass.subjects[0]?.quarters.length || quarters.length) },
+                        (_, i) => i + 1
+                    ).map((quarter) => (
                         <button
                             key={quarter}
                             type="button"

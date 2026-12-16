@@ -116,7 +116,10 @@ export default function StudentPastGradesModal({
 
                     {data && data.classes.length > 0 && (
                         <ul className="flex flex-col gap-4">
-                            {data.classes.map((cls) => (
+                            {data.classes.map((cls) => {
+                                const qCount = cls.numQuarters ?? (cls.subjects[0]?.quarters.length || 4);
+                                const quarterNumbers = Array.from({ length: qCount }, (_, i) => i + 1);
+                                return (
                                 <li key={cls.enrollmentId} className="flex flex-col gap-3">
                                     <article className="rounded-xl bg-[var(--surface-tint)] p-4">
                                         <header className="flex flex-wrap items-start justify-between gap-3 pb-3">
@@ -131,6 +134,7 @@ export default function StudentPastGradesModal({
                                                     <p className="text-xs text-neutral-600">
                                                         {cls.schoolYear}
                                                         {cls.adviser ? ` · Adviser: ${cls.adviser}` : ""}
+                                                        {` · ${qCount} Quarters`}
                                                     </p>
                                                 </div>
                                             </div>
@@ -146,10 +150,11 @@ export default function StudentPastGradesModal({
                                                 <tr className="bg-[var(--surface-subtle)]">
                                                     <th className="px-2 py-2 font-semibold uppercase text-[0.625rem] tracking-wide">Subject</th>
                                                     <th className="px-2 py-2 font-semibold uppercase text-[0.625rem] tracking-wide">Code</th>
-                                                    <th className="px-2 py-2 font-semibold uppercase text-[0.625rem] tracking-wide">Q1</th>
-                                                    <th className="px-2 py-2 font-semibold uppercase text-[0.625rem] tracking-wide">Q2</th>
-                                                    <th className="px-2 py-2 font-semibold uppercase text-[0.625rem] tracking-wide">Q3</th>
-                                                    <th className="px-2 py-2 font-semibold uppercase text-[0.625rem] tracking-wide">Q4</th>
+                                                    {quarterNumbers.map((qNum) => (
+                                                        <th key={qNum} className="px-2 py-2 font-semibold uppercase text-[0.625rem] tracking-wide">
+                                                            Q{qNum}
+                                                        </th>
+                                                    ))}
                                                     <th className="px-2 py-2 font-semibold uppercase text-[0.625rem] tracking-wide">Final</th>
                                                 </tr>
                                             </thead>
@@ -163,14 +168,17 @@ export default function StudentPastGradesModal({
                                                         <tr key={subject.code} className="even:bg-[var(--surface-tint)]">
                                                             <td className="px-2 py-2 font-medium">{subject.name}</td>
                                                             <td className="px-2 py-2 text-neutral-600">{subject.code}</td>
-                                                            {subject.quarters.map((q, idx) => (
-                                                                <td
-                                                                    key={idx}
-                                                                    className="px-2 py-2 text-center tabular-nums"
-                                                                >
-                                                                    {q === null ? "—" : q.toFixed(2)}
-                                                                </td>
-                                                            ))}
+                                                            {quarterNumbers.map((qNum, idx) => {
+                                                                const q = subject.quarters[idx] ?? null;
+                                                                return (
+                                                                    <td
+                                                                        key={qNum}
+                                                                        className="px-2 py-2 text-center tabular-nums"
+                                                                    >
+                                                                        {q === null ? "—" : q.toFixed(2)}
+                                                                    </td>
+                                                                );
+                                                            })}
                                                             <td className="px-2 py-2">
                                                                 {final === null ? (
                                                                     <span className="text-neutral-400">—</span>
@@ -202,7 +210,8 @@ export default function StudentPastGradesModal({
                                         </table>
                                     </article>
                                 </li>
-                            ))}
+                                );
+                            })}
                         </ul>
                     )}
                 </div>
@@ -246,6 +255,7 @@ export interface PastClass {
     schoolYearId: number;
     schoolYear: string;
     adviser: string | null;
+    numQuarters?: number;
     subjects: PastSubject[];
     generalAverage: number | null;
 }

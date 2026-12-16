@@ -930,11 +930,18 @@ export default function FacultyAttendance() {
                                     id="attendance-school-year"
                                     className="faculty-attendance__day inline-flex cursor-pointer rounded-lg px-3.5 py-2 text-[0.8125rem] font-bold"
                                     value={schoolYearFilter}
-                                    onChange={(event) =>
-                                        setSchoolYearFilter(
-                                            event.target.value === "all" ? ALL_SCHOOL_YEARS : Number(event.target.value),
-                                        )
-                                    }
+                                    onChange={(event) => {
+                                        const nextVal =
+                                            event.target.value === "all" ? ALL_SCHOOL_YEARS : Number(event.target.value);
+                                        setSchoolYearFilter(nextVal);
+                                        if (nextVal !== ALL_SCHOOL_YEARS) {
+                                            const nextSy = schoolYears.find((s) => s.id === nextVal);
+                                            const nextNumQ = nextSy?.numQuarters ?? quarters.length;
+                                            if (quarterFilter !== ALL_QUARTERS && Number(quarterFilter) > nextNumQ) {
+                                                setQuarterFilter(ALL_QUARTERS);
+                                            }
+                                        }
+                                    }}
                                 >
                                     <option value="all">All School Years</option>
                                     {schoolYears.map((sy) => (
@@ -961,7 +968,17 @@ export default function FacultyAttendance() {
                                     >
                                         All
                                     </button>
-                                    {quarters.map((quarter) => (
+                                    {(() => {
+                                        const selectedFilterYear =
+                                            schoolYearFilter === ALL_SCHOOL_YEARS
+                                                ? null
+                                                : schoolYears.find((s) => s.id === schoolYearFilter) ?? null;
+                                        const filterQuarterCount =
+                                            schoolYearFilter === ALL_SCHOOL_YEARS
+                                                ? 4
+                                                : selectedFilterYear?.numQuarters ?? quarters.length;
+                                        return Array.from({ length: filterQuarterCount }, (_, i) => i + 1);
+                                    })().map((quarter) => (
                                         <button
                                             key={quarter}
                                             type="button"
