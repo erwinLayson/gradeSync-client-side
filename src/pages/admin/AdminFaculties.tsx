@@ -498,7 +498,7 @@ export default function AdminFaculties() {
                 labelledById="faculties-modal-title"
                 scrollable
                 maxWidth="max-w-[50rem]"
-                className="faculties-modal__panel w-full rounded-3xl bg-white shadow-xl"
+                className="faculties-modal__panel w-full rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
             >
                 <form className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" onSubmit={handleSubmit} noValidate>
                     <header className="faculties-modal__header shrink-0 flex items-start justify-between gap-4 p-6 pb-4 bg-[var(--surface-tint)]">

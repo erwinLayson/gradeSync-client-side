@@ -20,13 +20,15 @@
 
 /* ==================== Cards ==================== */
 .faculty-settings__card {
-    background: white;
-    border-radius: 1rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    background: var(--surface-white, #ffffff);
+    border: 1px solid var(--border-subtle, #e4e9e6);
+    border-radius: var(--radius-lg, 14px);
+    box-shadow: none;
 }
 
 .faculty-settings__card-header {
-    background: var(--surface-tint, #f7faf8);
+    background: var(--surface-tint, #f8faf9);
+    border-bottom: 1px solid var(--border-subtle, #e4e9e6);
 }
 
 /* ==================== Form Elements ==================== */
@@ -34,12 +36,13 @@
 .faculty-settings__card input[type="email"],
 .faculty-settings__card input[type="password"] {
     width: 100%;
-    padding: 0.625rem 0.75rem;
-    border: none;
-    background: var(--surface-subtle, #ecf1ee);
-    border-radius: 0.5rem;
+    padding: 0.5625rem 0.75rem;
+    border: 1px solid var(--border-subtle, #e4e9e6);
+    background: var(--surface-white, #ffffff);
+    border-radius: var(--radius-sm, 6px);
     font-size: 0.875rem;
-    transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    color: var(--text-dark, #17211d);
+    transition: border-color 0.14s ease-in-out, box-shadow 0.14s ease-in-out;
 }
 
 .faculty-settings__card input[type="text"]:focus,
@@ -47,7 +50,8 @@
 .faculty-settings__card input[type="password"]:focus {
     outline: none;
     background: #ffffff;
-    box-shadow: 0 0 0 2px var(--primary, #176b3a);
+    border-color: var(--primary, #0d432b);
+    box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
 .faculty-settings__card input[type="text"]:read-only {

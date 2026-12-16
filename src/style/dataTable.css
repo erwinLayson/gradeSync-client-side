@@ -224,3 +224,48 @@
     transition: none;
   }
 }
+
+
+/* ============================================================
+   Enterprise DataTable refinement
+   Subtle horizontal dividers, crisp tabular numerals, muted
+   tinted header bar, and restrained row hover.
+   ============================================================ */
+.data-table__wrap {
+  scrollbar-gutter: stable;
+}
+
+.data-table {
+  border-collapse: collapse;
+}
+
+.data-table thead .data-table__tr {
+  background: var(--surface-tint, #f8faf9);
+  border-bottom: 1px solid var(--border-subtle, #e4e9e6);
+}
+
+.data-table__th {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted, #68736d);
+}
+
+.data-table__row {
+  border-bottom: 1px solid var(--border-subtle, #e4e9e6);
+  transition: background-color 120ms ease;
+}
+
+.data-table__row:last-child {
+  border-bottom: none;
+}
+
+.data-table__row:hover {
+  background: var(--surface-tint, #f8faf9);
+}
+
+.data-table__td {
+  color: var(--text-body, #34403a);
+  font-variant-numeric: tabular-nums;
+}

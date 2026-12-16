@@ -643,6 +643,9 @@ export default function RegisterStudentRecords() {
                     </div>
                 ) : (
                     <div className="sub-matrix-card">
+                        <div className="border-b border-[var(--border-subtle,#e4e9e6)] bg-[var(--surface-tint,#f8faf9)] px-3 py-2 text-[0.75rem] font-medium text-[var(--text-muted,#68736d)] md:hidden">
+                            Swipe sideways inside the table to view Quarter columns →
+                        </div>
                         <div className="sub-matrix-viewport">
                             <table className="sub-matrix-table" aria-label="Spreadsheet Submission Matrix">
                                 <thead>
@@ -837,11 +840,11 @@ export default function RegisterStudentRecords() {
                 labelledById="subject-tracker-modal-title"
                 scrollable
                 maxWidth="max-w-[48rem]"
-                className="tracker__modal-panel w-full rounded-2xl bg-white shadow-2xl dark:bg-slate-900"
+                className="tracker__modal-panel w-full rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
             >
                 {subjectDrilldown && (
                     <div className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" role="document">
-                        <header className="tracker__modal-header shrink-0 flex items-start justify-between gap-4 bg-[var(--surface-tint)] p-6 pb-4 dark:bg-slate-800/40">
+                        <header className="tracker__modal-header shrink-0 flex items-start justify-between gap-4 border-b border-[var(--border-subtle,#e4e9e6)] bg-[var(--surface-tint,#f8faf9)] p-6 pb-4">
                             <div className="tracker__modal-heading min-w-0">
                                 <span className="tracker__modal-eyebrow text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-emerald-700 dark:text-emerald-400">
                                     {subjectDrilldown.row.classSection} &middot; Grade {subjectDrilldown.row.classGradeLevel} &middot; Quarter {subjectDrilldown.quarter}

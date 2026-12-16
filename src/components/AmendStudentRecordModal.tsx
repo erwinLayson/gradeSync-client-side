@@ -194,16 +194,16 @@ export function AmendStudentRecordModal({
       lockClose={isSaving || isCompleting}
       scrollable
       labelledById={titleId}
-      className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900"
+      className="w-full max-w-2xl overflow-hidden rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
     >
       {/* Header */}
-      <div className="flex shrink-0 items-start justify-between p-6 pb-4">
+      <div className="flex shrink-0 items-start justify-between border-b border-[var(--border-subtle,#e4e9e6)] bg-[var(--surface-tint,#f8faf9)] p-6 pb-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md,10px)] bg-[var(--primary-subtle,#eaf4ee)] text-[var(--primary,#0d432b)]">
             <FiEdit3 className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h3 id={titleId} className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 id={titleId} className="text-lg font-semibold text-[var(--text-dark,#17211d)]">
               Amend Student Records
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">

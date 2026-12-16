@@ -29,20 +29,20 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
-      className={`empty-state flex flex-col items-center justify-center px-6 py-14 text-center${
+      className={`empty-state flex flex-col items-center justify-center px-6 py-12 text-center${
         className ? ` ${className}` : ""
       }`}
     >
       <span
-        className={`empty-state__icon inline-flex h-12 w-12 items-center justify-center rounded-full${
+        className={`empty-state__icon inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md,10px)] border border-[var(--border-subtle,#e4e9e6)] bg-[var(--surface-tint,#f8faf9)] text-[var(--text-muted,#68736d)]${
           iconClassName ? ` ${iconClassName}` : ""
         }`}
         aria-hidden="true"
       >
         {icon}
       </span>
-      <p className="empty-state__title mt-3 text-sm font-bold">{title}</p>
-      <p className="empty-state__text mt-1 text-[0.8125rem]">{description}</p>
+      <p className="empty-state__title mt-3 text-sm font-semibold text-[var(--text-dark,#17211d)]">{title}</p>
+      <p className="empty-state__text mt-1 max-w-sm text-[0.8125rem] text-[var(--text-muted,#68736d)]">{description}</p>
       {action}
     </div>
   );

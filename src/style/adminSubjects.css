@@ -12,13 +12,13 @@
 
 /* ---------- Card ---------- */
 .subjects__card {
-  border: none;
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-lg, 14px);
 }
 
 /* ---------- Card header ---------- */
 .subjects__header {
-  border-bottom: none;
+  border-bottom: 1px solid var(--border-subtle, #e4e9e6);
 }
 
 .subjects__title {
@@ -38,22 +38,22 @@
 }
 
 .subjects__add {
-  border: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 6px);
   color: var(--text-on-dark);
-  background: var(--gradient-brand);
+  background: var(--primary);
   font-family: var(--font-sans);
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition-base), filter var(--transition-base), transform var(--transition-base);
+  box-shadow: none;
+  transition: background-color var(--transition-fast);
 }
 
 .subjects__add:hover {
-  box-shadow: var(--shadow-md);
-  filter: brightness(1.1);
+  background: var(--primary-hover);
 }
 
 .subjects__add:active {
-  transform: translateY(1px);
+  opacity: 0.95;
 }
 
 .subjects__add:focus-visible {
@@ -81,14 +81,15 @@
 
 /* ---------- Subject card ---------- */
 .subjects__item {
-  border: none;
-  background: var(--surface-tint);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
+  background: var(--surface-white);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .subjects__item:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong, #cfd7d2);
+  background: var(--surface-tint);
 }
 
 .subjects__item:focus-visible {
@@ -97,7 +98,7 @@
 }
 
 .subjects__item-head {
-  background: var(--gradient-brand);
+  background: var(--primary);
   color: var(--text-on-dark);
 }
 
@@ -266,22 +267,22 @@
 }
 
 .subjects-form__submit {
-  border: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 6px);
   color: var(--text-on-dark);
-  background: var(--gradient-brand);
+  background: var(--primary);
   font-family: var(--font-sans);
   cursor: pointer;
-  box-shadow: var(--shadow-md);
-  transition: box-shadow var(--transition-base), filter var(--transition-base);
+  box-shadow: none;
+  transition: background-color var(--transition-fast);
 }
 
 .subjects-form__submit:hover {
-  box-shadow: var(--shadow-lg);
-  filter: brightness(1.1);
+  background: var(--primary-hover);
 }
 
 .subjects-form__submit:active {
-  transform: scale(0.98);
+  opacity: 0.95;
 }
 
 .subjects-form__submit:focus-visible {
@@ -306,7 +307,7 @@
 }
 
 .subjects__details-hero {
-  background: var(--gradient-brand);
+  background: var(--primary);
   color: var(--text-on-dark);
 }
 

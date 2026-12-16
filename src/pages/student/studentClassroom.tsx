@@ -448,7 +448,7 @@ export default function StudentClassroom() {
                 return (
                     <div className="flex flex-col gap-4" aria-label="Activities and scores matrix">
                         {/* Activities Filter Bar */}
-                        <div className="flex flex-wrap items-end gap-3 p-4 bg-white rounded-2xl shadow-sm">
+                        <div className="flex flex-wrap items-end gap-3 p-4 bg-white rounded-[var(--radius-md,10px)] border border-[var(--border-subtle,#e4e9e6)]">
                             <div className="flex flex-col gap-1">
                                 <label htmlFor="matrix-subject-filter" className="text-xs font-semibold text-neutral-500">
                                     Subject
@@ -774,7 +774,7 @@ export default function StudentClassroom() {
                 return (
                     <div className="flex flex-col gap-4" aria-label="Attendance matrix">
                         {/* Attendance Filter Bar */}
-                        <div className="flex flex-wrap items-end gap-3 p-4 bg-white rounded-2xl shadow-sm">
+                        <div className="flex flex-wrap items-end gap-3 p-4 bg-white rounded-[var(--radius-md,10px)] border border-[var(--border-subtle,#e4e9e6)]">
                             <div className="flex flex-col gap-1">
                                 <label htmlFor="attendance-subject-filter" className="text-xs font-semibold text-neutral-500">
                                     Subject

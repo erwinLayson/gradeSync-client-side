@@ -32,36 +32,37 @@
 }
 
 .analytics__select {
-  border: none;
-  border-radius: 0.625rem;
-  color: var(--text-input);
-  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-sm, 6px);
+  color: var(--text-dark);
+  background-color: var(--surface-white);
   outline: none;
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .analytics__select:hover {
-  background-color: var(--surface-subtle-hover);
+  border-color: var(--border-strong, #cfd7d2);
+  background-color: var(--surface-tint);
 }
 
 .analytics__select:focus {
   background-color: var(--surface-white);
-  box-shadow: 0 0 0 2px var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
 /* ---------- KPI stat cards ---------- */
 .analytics__kpi {
-  border: none;
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
   background: var(--surface-white);
-  transition: box-shadow var(--transition-base), transform var(--transition-base);
+  transition: border-color var(--transition-fast);
 }
 
 .analytics__kpi:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  border-color: var(--border-strong, #cfd7d2);
 }
 
 .analytics__kpi-icon {
@@ -140,24 +141,24 @@
 
 .analytics__bar {
   width: 100%;
-  max-width: 2.75rem;
-  border-radius: 0.5rem 0.5rem 0.25rem 0.25rem;
-  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-mid) 100%);
-  box-shadow: var(--shadow-sm);
-  transition: filter var(--transition-fast), transform var(--transition-fast);
+  max-width: 2.5rem;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--primary);
+  box-shadow: none;
+  transition: opacity var(--transition-fast);
 }
 
 .analytics__bar-col:hover .analytics__bar {
-  filter: brightness(1.12);
+  opacity: 0.88;
 }
 
 .analytics__bar--tall {
-  background: var(--gradient-brand);
+  background: var(--primary-dark);
 }
 
 .analytics__bar-label {
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* ---------- Donut chart ---------- */
@@ -167,7 +168,7 @@
   height: 11rem;
   border-radius: 9999px;
   background: conic-gradient(var(--primary) 0 92%, var(--error) 92% 100%);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 
 .analytics__donut::after {
@@ -260,17 +261,17 @@
 /* ---------- Tables ---------- */
 .analytics__table th {
   text-align: left;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-muted);
-  background: var(--surface-subtle);
-  border-bottom: none;
+  background: var(--surface-tint);
+  border-bottom: 1px solid var(--border-subtle, #e4e9e6);
   white-space: nowrap;
 }
 
 .analytics__table td {
   color: var(--text-body);
-  border-bottom: none;
+  border-bottom: 1px solid var(--border-subtle, #e4e9e6);
   vertical-align: middle;
 }
 
@@ -279,15 +280,15 @@
 }
 
 .analytics__table tbody tr:nth-child(even) {
-  background: var(--surface-bg);
+  background: transparent;
 }
 
 .analytics__table tbody tr {
-  transition: background var(--transition-fast);
+  transition: background-color var(--transition-fast);
 }
 
 .analytics__table tbody tr:hover {
-  background: var(--accent-light);
+  background: var(--surface-tint);
 }
 
 .analytics__cell--name {
@@ -384,5 +385,13 @@
 
   .analytics__hbar-fill {
     transition: none;
+  }
+}
+
+
+@media (max-width: 639px) {
+  .analytics__hbar-row {
+    grid-template-columns: minmax(5rem, 6.75rem) 1fr 2.75rem;
+    gap: 0.5rem;
   }
 }

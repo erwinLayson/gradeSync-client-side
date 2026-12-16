@@ -875,11 +875,11 @@ export default function FacultyStudentRecords() {
                 onClose={() => setReviewingAdviserStudent(null)}
                 scrollable
                 maxWidth="max-w-xl"
-                className="w-full overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900"
+                className="w-full overflow-hidden rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
             >
                 {reviewingAdviserStudent && adviserRecords && (
                     <div className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col p-6" role="document">
-                        <header className="shrink-0 flex items-center justify-between pb-4">
+                        <header className="shrink-0 flex items-center justify-between border-b border-[var(--border-subtle,#e4e9e6)] pb-4">
                             <div>
                                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
                                     Review Student Record (Q{quarter})

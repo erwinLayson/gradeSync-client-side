@@ -46,8 +46,19 @@ interface SubjectOption {
 
 interface FacultyOption {
   id: number;
-  firstname: string;
-  lastname: string;
+  fullname?: string;
+  firstname?: string;
+  lastname?: string;
+  email?: string;
+  role?: string;
+}
+
+function formatFacultyOptionLabel(faculty: FacultyOption): string {
+  const full = faculty.fullname?.trim();
+  if (full) return full;
+  const lastFirst = [faculty.lastname?.trim(), faculty.firstname?.trim()].filter(Boolean).join(", ");
+  if (lastFirst) return lastFirst;
+  return faculty.email?.trim() || `Teacher #${faculty.id}`;
 }
 
 export default function AdminTeacherAttendance() {
@@ -99,7 +110,9 @@ export default function AdminTeacherAttendance() {
       }
       if (crRes.data) setClassroomsList(crRes.data);
       if (subRes.data) setSubjectsList(subRes.data);
-      if (facRes.data) setFacultiesList(facRes.data);
+      if (facRes.data) {
+        setFacultiesList(facRes.data.filter((f) => !f.role || f.role === "teacher"));
+      }
     });
 
     return () => {
@@ -446,7 +459,7 @@ export default function AdminTeacherAttendance() {
               <option value="all">All Teachers</option>
               {facultiesList.map((f) => (
                 <option key={f.id} value={f.id}>
-                  {f.lastname}, {f.firstname}
+                  {formatFacultyOptionLabel(f)}
                 </option>
               ))}
             </select>
@@ -533,7 +546,11 @@ export default function AdminTeacherAttendance() {
             />
           </div>
         ) : (
-          <div className="att-matrix-viewport">
+          <>
+            <div className="border-b border-[var(--border-subtle,#e4e9e6)] bg-[var(--surface-tint,#f8faf9)] px-3 py-2 text-[0.75rem] font-medium text-[var(--text-muted,#68736d)] md:hidden">
+              Swipe sideways inside the table to view all attendance dates →
+            </div>
+            <div className="att-matrix-viewport">
             <table className="att-matrix-table" aria-label="Teacher Attendance Matrix">
               <thead>
                 <tr>
@@ -573,6 +590,7 @@ export default function AdminTeacherAttendance() {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
 

@@ -1479,7 +1479,7 @@ export default function FacultyAttendance() {
 
                     {/* Floating sticky bar for unsaved changes */}
                     {canEdit && unsavedCount > 0 && (
-                        <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3 rounded-2xl bg-white/95 p-3.5 shadow-2xl backdrop-blur-md">
+                        <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3 rounded-[var(--radius-md,10px)] border border-[var(--border-subtle,#e4e9e6)] bg-white/95 p-3 shadow-[var(--shadow-lg)] backdrop-blur-md">
                             <div className="flex items-center gap-2">
                                 <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
                                 <span className="text-xs font-semibold text-gray-800">
@@ -1500,7 +1500,7 @@ export default function FacultyAttendance() {
                                     type="button"
                                     onClick={handleBulkSaveAttendance}
                                     disabled={savingBulk || unsavedCount === 0 || !canEdit}
-                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-md hover:bg-emerald-700 active:scale-95 disabled:opacity-50"
+                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm,6px)] bg-[var(--primary,#0d432b)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--primary-hover,#093220)] disabled:opacity-50"
                                 >
                                     <FiSave className="text-xs" />
                                     {savingBulk ? "Recording..." : `Record Attendance (${unsavedCount})`}
@@ -1519,7 +1519,7 @@ export default function FacultyAttendance() {
                         labelledById="faculty-attendance-create-title"
                         scrollable
                         maxWidth="max-w-[30rem]"
-                        className="faculty-attendance__modal-panel w-full rounded-3xl bg-white shadow-xl"
+                        className="faculty-attendance__modal-panel w-full rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
                         restoreFocusRef={createTriggerRef}
                     >
                         <form className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" onSubmit={handleCreateAttendance} noValidate>

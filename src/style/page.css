@@ -15,6 +15,9 @@
 .page {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   gap: 1.5rem;
 }
 
@@ -24,11 +27,15 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
+  width: 100%;
+  min-width: 0;
   gap: 0.75rem 1rem;
 }
 
 .page__header-text {
+  flex: 1 1 14rem;
   min-width: 0;
+  max-width: 100%;
 }
 
 .page__title {
@@ -37,6 +44,7 @@
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text-dark);
+  overflow-wrap: break-word;
 }
 
 .page__description {
@@ -44,20 +52,26 @@
   font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--text-muted);
+  overflow-wrap: break-word;
 }
 
 .page__header-aside {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
   gap: 0.75rem;
 }
 
 .page__meta {
   font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1.45;
   color: var(--text-muted);
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Sections (borderless white containers) ---------- */
@@ -164,9 +178,9 @@
 }
 
 /* ============================================================
-   Borderless surface normalization
-   Ensures legacy containers render with clean background contrast
-   instead of heavy borders, glows, or stacked shadows.
+   Enterprise surface & hairline border normalization
+   Replaces heavy stacked shadows and gradients with restrained
+   1px neutral borders (#E4E9E6), subtle contrast, and unified radii.
    ============================================================ */
 
 .faculty-classes__hero,
@@ -186,8 +200,8 @@
   background: var(--surface-white) !important;
   background-image: none !important;
   box-shadow: none !important;
-  border: none !important;
-  border-radius: var(--radius-xl) !important;
+  border: 1px solid var(--border-subtle, #e4e9e6) !important;
+  border-radius: var(--radius-lg, 14px) !important;
 }
 
 .dashboard__hero-glow,
@@ -212,8 +226,20 @@
 .faculty-gradebook__card,
 .faculty-records__loading,
 .faculty-records__empty {
-  border: none !important;
+  border: 1px solid var(--border-subtle, #e4e9e6) !important;
   box-shadow: none !important;
+}
+
+.section {
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: none;
+}
+
+.stat-tile {
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
+  box-shadow: none;
 }
 
 .analytics__chip,
@@ -253,7 +279,15 @@
 }
 
 @media (max-width: 639px) {
+  .page {
+    gap: 1rem;
+  }
+
   .page__title {
     font-size: 1.25rem;
+  }
+
+  .section__head {
+    padding: 1rem 1.125rem;
   }
 }

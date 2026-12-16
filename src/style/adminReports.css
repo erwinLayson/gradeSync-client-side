@@ -6,8 +6,8 @@
 
 /* ---------- Card & header ---------- */
 .reports__card {
-  border: none;
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-lg, 14px);
 }
 
 .reports__eyebrow {
@@ -27,7 +27,7 @@
 
 /* ---------- Filter toolbar ---------- */
 .reports__toolbar {
-  border-bottom: none;
+  border-bottom: 1px solid var(--border-subtle, #e4e9e6);
   background: var(--surface-tint);
 }
 
@@ -36,46 +36,49 @@
 }
 
 .reports__select {
-  border: none;
-  border-radius: 0.625rem;
-  color: var(--text-input);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-sm, 6px);
+  color: var(--text-dark);
   background-color: var(--surface-white);
   outline: none;
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .reports__select:hover {
-  background-color: var(--surface-subtle);
+  border-color: var(--border-strong, #cfd7d2);
+  background-color: var(--surface-tint);
 }
 
 .reports__select:focus {
   background-color: var(--surface-white);
-  box-shadow: 0 0 0 2px var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
 /* ---------- Report type cards ---------- */
 .reports__type {
-  border: none;
-  border-radius: var(--radius-xl);
-  background: var(--surface-tint);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
+  background: var(--surface-white);
   cursor: pointer;
-  transition: box-shadow var(--transition-base), transform var(--transition-base), background var(--transition-base);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .reports__type:hover {
-  background: var(--primary-light);
-  transform: translateY(-2px);
+  background: var(--surface-tint);
+  border-color: var(--border-strong, #cfd7d2);
 }
 
 .reports__type:active {
-  transform: translateY(0);
+  opacity: 0.96;
 }
 
 .reports__type--active {
-  background: var(--primary-light);
-  box-shadow: 0 0 0 2px var(--primary);
+  background: var(--primary-subtle);
+  border-color: var(--primary);
+  box-shadow: none;
 }
 
 .reports__type-icon {
@@ -86,7 +89,7 @@
 
 .reports__type--active .reports__type-icon {
   color: var(--text-on-dark);
-  background: var(--gradient-brand);
+  background: var(--primary);
 }
 
 .reports__type-name {

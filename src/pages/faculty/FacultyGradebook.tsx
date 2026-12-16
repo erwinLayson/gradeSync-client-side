@@ -1355,7 +1355,7 @@ export default function FacultyGradebook() {
                 labelledById="faculty-gradebook-modal-title"
                 scrollable
                 maxWidth="max-w-[30rem]"
-                className="faculty-gradebook__modal-panel w-full rounded-3xl bg-white shadow-xl"
+                className="faculty-gradebook__modal-panel w-full rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
             >
                 {modal && (
                     <form className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" onSubmit={handleAssessmentSubmit} noValidate>

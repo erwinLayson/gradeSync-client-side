@@ -37,12 +37,12 @@
 
 /* ---------- Card & header ---------- */
 .settings__card {
-  border: none;
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-lg, 14px);
 }
 
 .settings__head {
-  border-bottom: none;
+  border-bottom: 1px solid var(--border-subtle, #e4e9e6);
   background: var(--surface-tint);
 }
 
@@ -71,22 +71,24 @@
 }
 
 .settings__input {
-  border: none;
-  border-radius: var(--radius-md);
-  color: var(--text-input);
-  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-sm, 6px);
+  color: var(--text-dark);
+  background: var(--surface-white);
   outline: none;
   font-family: var(--font-sans);
-  transition: background var(--transition-base), box-shadow var(--transition-base);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .settings__input:hover {
-  background: var(--surface-subtle-hover);
+  border-color: var(--border-strong, #cfd7d2);
+  background: var(--surface-white);
 }
 
 .settings__input:focus {
   background: var(--surface-white);
-  box-shadow: 0 0 0 2px var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
 .settings__input::placeholder {

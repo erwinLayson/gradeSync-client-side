@@ -531,3 +531,96 @@
     animation: none;
   }
 }
+
+
+/* ============================================================
+   Enterprise Sidebar Refinement
+   Restrained forest-green identity, clean active item pill,
+   consistent 19px outline icons, and subtle profile/logout bar.
+   ============================================================ */
+.sidebar {
+  background: linear-gradient(180deg, #0d432b 0%, #093220 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.sidebar__divider {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar__group-title {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.sidebar__link {
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid transparent;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.84375rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.sidebar__link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.sidebar__link--active,
+.sidebar__link--active:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.sidebar__icon {
+  width: 1.1875rem;
+  height: 1.1875rem;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+
+.sidebar__link--active .sidebar__icon {
+  color: #ffffff;
+}
+
+.sidebar__user {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md, 10px);
+}
+
+.sidebar__user-avatar {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-weight: 600;
+}
+
+.sidebar__user-role {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.sidebar__logout {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm, 6px);
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.sidebar__logout:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
+.sidebar__copyright {
+  color: rgba(255, 255, 255, 0.45);
+}

@@ -65,26 +65,27 @@
 
 /* ---------- Toolbar + quarter tabs ---------- */
 .faculty-records__toolbar {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
   background: var(--surface-white);
 }
 
 .faculty-records__tab {
-  border: none;
+  border: 1px solid transparent;
   color: var(--text-muted);
-  background: var(--surface-subtle);
-  transition: color var(--transition-fast), background var(--transition-fast);
+  background: var(--surface-tint);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .faculty-records__tab:hover {
-  background: var(--primary-light);
-  color: var(--primary-dark);
+  background: var(--primary-subtle);
+  color: var(--primary);
 }
 
 .faculty-records__tab--active {
   color: var(--text-on-dark);
-  background: var(--gradient-brand);
-  box-shadow: var(--shadow-sm);
+  background: var(--primary);
+  box-shadow: none;
 }
 
 .faculty-records__tab--active:hover {
@@ -124,17 +125,16 @@
 
 /* ---------- Submit-all button ---------- */
 .faculty-records__submit-all {
-  border: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 6px);
   color: var(--text-on-dark);
-  background: var(--gradient-brand);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+  background: var(--primary);
+  box-shadow: none;
+  transition: background-color var(--transition-fast);
 }
 
 .faculty-records__submit-all:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
-  filter: brightness(1.05);
+  background: var(--primary-hover);
 }
 
 .faculty-records__submit-all:focus-visible {
@@ -149,9 +149,10 @@
 
 /* ---------- Progress banner ---------- */
 .faculty-records__progress {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
   background: var(--surface-white);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 
 .faculty-records__progress-title {
@@ -173,13 +174,13 @@
 }
 
 .faculty-records__progress-bar {
-  background: var(--gradient-brand);
+  background: var(--primary);
 }
 
 /* ---------- Card shell ---------- */
 .faculty-records__card {
-  border: none;
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-lg, 14px);
 }
 
 .faculty-records__card-head {

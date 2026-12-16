@@ -548,11 +548,11 @@ export default function AdminActivityAudit({ embedded = false }: AdminActivityAu
                     setSelectedLog(null);
                 }}
                 scrollable
-                className="audit-modal-panel flex flex-col w-full max-w-3xl max-h-[90vh] max-h-[90dvh] overflow-hidden rounded-xl bg-white shadow-2xl"
+                className="audit-modal-panel flex flex-col w-full max-w-3xl max-h-[90vh] max-h-[90dvh] overflow-hidden rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
                 ariaLabel="Activity Audit Details"
             >
                 {/* Fixed Header */}
-                <div className="audit-modal-header shrink-0 flex items-center justify-between px-6 py-4 bg-[var(--surface-tint)]">
+                <div className="audit-modal-header shrink-0 flex items-center justify-between border-b border-[var(--border-subtle,#e4e9e6)] px-6 py-4 bg-[var(--surface-tint,#f8faf9)]">
                     <div>
                         <h3 className="audit-modal-title text-lg font-bold text-slate-900 flex items-center gap-2">
                             <FiActivity className="text-blue-600" /> Activity Audit Record Details

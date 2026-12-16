@@ -637,7 +637,7 @@ return (
             labelledById="subjects-modal-title"
             scrollable
             maxWidth="max-w-[36rem]"
-            className="subjects-modal__panel w-full rounded-3xl bg-white shadow-xl"
+            className="subjects-modal__panel w-full rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
         >
             <form className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" onSubmit={modalStatus === "create" ? handleCreateModalForm : modalStatus === "edit" ? handleEditModalForm : modalStatus === "assign" ? handleAssignModalForm : undefined} noValidate>
                 <header className="subjects-modal__header shrink-0 flex items-start justify-between gap-4 p-6 pb-4 bg-[var(--surface-tint)]">

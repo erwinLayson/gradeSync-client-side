@@ -10,10 +10,10 @@
 
 /* Context Banner */
 .register-context {
-  background: #ffffff;
-  border: none;
-  border-radius: var(--radius-xl, 0.75rem);
-  box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+  background: var(--surface-white, #ffffff);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: none;
   padding: 1.25rem 1.5rem;
 }
 
@@ -49,9 +49,9 @@
   align-items: center;
   gap: 0.875rem;
   padding: 0.75rem 1rem;
-  border-radius: var(--radius-lg, 0.5rem);
-  background: var(--surface-tint, #f7faf8);
-  border: none;
+  border-radius: var(--radius-md, 10px);
+  background: var(--surface-tint, #f8faf9);
+  border: 1px solid var(--border-subtle, #e4e9e6);
 }
 
 .register-context__icon {
@@ -99,18 +99,17 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #ffffff;
-  border: none;
-  border-radius: var(--radius-xl, 0.75rem);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  background: var(--surface-white, #ffffff);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
+  padding: 1.375rem;
+  box-shadow: none;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
 .register-action-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
-  background: var(--surface-tint, #f7faf8);
+  border-color: var(--border-strong, #cfd7d2);
+  background: var(--surface-tint, #f8faf9);
 }
 
 .register-action-card__icon-wrap {
@@ -151,20 +150,20 @@
   justify-content: center;
   gap: 0.5rem;
   margin-top: 1.25rem;
-  padding: 0.625rem 1rem;
+  padding: 0.5625rem 1rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  border-radius: var(--radius-lg, 0.5rem);
-  background: #176b3a;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--primary, #0d432b);
   color: #ffffff;
   border: none;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.14s ease;
   width: 100%;
 }
 
 .register-action-card__btn:hover {
-  background: #0d4f2b;
+  background: var(--primary-hover, #093220);
 }
 
 .register-action-card__btn--gold {

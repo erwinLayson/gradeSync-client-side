@@ -65,15 +65,14 @@
 
 /* ---------- Quick stats ---------- */
 .student-prospectus__stat {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   background: var(--surface-white);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
+  box-shadow: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .student-prospectus__stat:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong, #cfd7d2);
   background: var(--surface-tint);
 }
 

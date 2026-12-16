@@ -148,7 +148,7 @@ function renderTabIcon(
       role="tablist"
       aria-label={ariaLabel}
       className={`${fullWidth ? "flex w-full" : "inline-flex"
-        } items-center gap-1.5 rounded-xl bg-[var(--surface-subtle)] p-1.5 dark:bg-slate-900/70 ${className}`}
+        } items-center gap-1 rounded-[var(--radius-md,10px)] border border-[var(--border-subtle,#e4e9e6)] bg-[var(--surface-tint,#f8faf9)] p-1 ${className}`}
     >
       {tabs.map((tab, idx) => {
         const isActive = activeTab === tab.id;
@@ -169,10 +169,10 @@ function renderTabIcon(
               if (!tab.disabled) onChange(tab.id);
             }}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`group inline-flex items-center gap-2 rounded-lg font-bold transition-all duration-150 ease-in-out select-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed ${fullWidth ? "flex-1 justify-center" : ""
+            className={`group inline-flex items-center gap-2 rounded-[var(--radius-sm,6px)] font-semibold transition-colors duration-150 ease-in-out select-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--primary,#0d432b)] disabled:opacity-50 disabled:cursor-not-allowed ${fullWidth ? "flex-1 justify-center" : ""
               } ${sizeClasses} ${isActive
-                ? "bg-white text-emerald-800 shadow-xs dark:bg-slate-800 dark:text-emerald-400"
-                : "text-slate-600 hover:bg-white/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/40 dark:hover:text-white"
+                ? "border border-[var(--border-subtle,#e4e9e6)] bg-white text-[var(--primary,#0d432b)] shadow-[var(--shadow-xs)]"
+                : "border border-transparent text-[var(--text-muted,#68736d)] hover:bg-white/70 hover:text-[var(--text-dark,#17211d)]"
               } ${tabClassName}`}
           >
             {iconNode}
@@ -183,9 +183,9 @@ function renderTabIcon(
               tab.badge
             ) : tab.count !== undefined && tab.count !== null ? (
               <span
-                className={`ml-0.5 inline-flex items-center rounded-full px-2 py-0.5 text-[0.6875rem] font-bold tabular-nums transition-colors ${isActive
-                    ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300"
-                    : "bg-slate-200/70 text-slate-600 group-hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400"
+                className={`ml-0.5 inline-flex items-center rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold tabular-nums transition-colors ${isActive
+                    ? "bg-[var(--primary-subtle,#eaf4ee)] text-[var(--primary,#0d432b)]"
+                    : "bg-[var(--surface-subtle,#eef2ef)] text-[var(--text-muted,#68736d)] group-hover:bg-[var(--surface-subtle-hover,#e4e9e6)]"
                   }`}
               >
                 {tab.count}

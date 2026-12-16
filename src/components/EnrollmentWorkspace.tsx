@@ -733,7 +733,7 @@ export default function EnrollmentWorkspace({
               </div>
             ) : (
               /* Search Results Dropdown List when searching */
-              <div className="rounded-lg bg-[var(--surface-tint)] max-h-56 overflow-y-auto shadow-md">
+              <div className="rounded-[var(--radius-md,10px)] border border-[var(--border-subtle,#e4e9e6)] bg-white max-h-56 overflow-y-auto shadow-[var(--shadow-md)]">
                 {loading && searchDebounced ? (
                   <div className="p-4 text-center text-xs text-neutral-500">Searching students…</div>
                 ) : students && students.length > 0 ? (

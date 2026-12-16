@@ -1,15 +1,15 @@
 /* ============================================================
-   ConfirmDialog — borderless confirmation dialog
-   Uses elevation shadow over backdrop instead of borders.
+   ConfirmDialog — enterprise confirmation modal
+   Uses crisp 1px neutral border and restrained elevation.
    ============================================================ */
 
 .confirm-dialog__panel {
   position: relative;
   width: 100%;
-  max-width: 22rem;
-  padding: 1.75rem;
-  border: none;
-  border-radius: var(--radius-2xl);
+  max-width: 23rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-lg, 14px);
   background: var(--surface-white);
   box-shadow: var(--shadow-xl);
   text-align: center;
@@ -85,16 +85,16 @@
 }
 
 .confirm-dialog__cancel {
-  border: none;
-  border-radius: var(--radius-lg);
-  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-sm, 6px);
+  padding: 0.5625rem 0.75rem;
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--text-body);
-  background: var(--surface-subtle);
+  background: var(--surface-white);
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .confirm-dialog__cancel:hover {
@@ -118,19 +118,19 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: none;
-  border-radius: var(--radius-lg);
-  padding: 0.625rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 6px);
+  padding: 0.5625rem 0.75rem;
   font-family: var(--font-sans);
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #fff;
   cursor: pointer;
-  transition: filter var(--transition-base), box-shadow var(--transition-base), transform var(--transition-fast);
+  transition: background-color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .confirm-dialog__confirm--danger {
-  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  background: var(--danger, #dc2626);
 }
 
 .confirm-dialog__confirm--primary {
@@ -138,8 +138,7 @@
 }
 
 .confirm-dialog__confirm:hover {
-  box-shadow: var(--shadow-md);
-  filter: brightness(1.06);
+  filter: brightness(0.92);
 }
 
 .confirm-dialog__confirm:active {

@@ -32,20 +32,21 @@
 }
 
 .att-summary-card {
-  background: #ffffff;
-  border: none;
-  border-radius: 0.75rem;
+  background: var(--surface-white, #ffffff);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
   padding: 1rem 1.25rem;
   display: flex;
   align-items: center;
   gap: 1rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  transition: all 150ms ease;
+  box-shadow: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .att-summary-card:hover {
-  background: var(--surface-tint, #f7faf8);
-  box-shadow: 0 4px 12px -2px rgba(23, 107, 58, 0.08);
+  background: var(--surface-tint, #f8faf9);
+  border-color: var(--border-strong, #cfd7d2);
+  box-shadow: none;
 }
 
 .att-summary-card__icon {
@@ -107,11 +108,11 @@
 
 /* ==================== Filters Toolbar ==================== */
 .att-filter-bar {
-  background: #ffffff;
-  border: none;
-  border-radius: 0.75rem;
+  background: var(--surface-white, #ffffff);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
   padding: 1rem 1.25rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: none;
 }
 
 .att-filter-row {
@@ -142,13 +143,13 @@
   height: 2.375rem;
   padding-block: 0;
   padding-inline-start: 0.875rem;
-  border-radius: 0.625rem;
-  border: none;
-  background-color: var(--surface-subtle, #ecf1ee);
-  color: #1f2937;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  background-color: var(--surface-white, #ffffff);
+  color: var(--text-dark, #17211d);
   font-size: 0.875rem;
   font-weight: 500;
-  transition: background-color 150ms ease, box-shadow 150ms ease;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
   outline: none;
 }
 
@@ -158,13 +159,14 @@
 
 .att-filter-select:hover,
 .att-filter-input:hover {
-  background-color: var(--surface-subtle-hover, #e2eae5);
+  border-color: var(--border-strong, #cfd7d2);
 }
 
 .att-filter-select:focus,
 .att-filter-input:focus {
   background-color: #ffffff;
-  box-shadow: 0 0 0 2px #176b3a;
+  border-color: var(--primary, #0d432b);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
 .att-month-navigator {
@@ -230,8 +232,8 @@
   gap: 0.75rem;
   padding: 0.625rem 1rem;
   background: var(--surface-white, #ffffff);
-  border: none;
-  border-radius: 0.5rem;
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-sm, 6px);
   font-size: 0.75rem;
 }
 
@@ -281,16 +283,19 @@
 /* ==================== Spreadsheet Table Container ==================== */
 .att-matrix-card {
   background: #ffffff;
-  border: none;
-  border-radius: 0.75rem;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
+  box-shadow: none;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  max-width: 100%;
 }
 
 .att-matrix-viewport {
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
   max-height: calc(100vh - 290px);
   min-height: 440px;
   position: relative;
@@ -845,4 +850,87 @@
 .att-status-pill--unmarked {
   background: #f3f4f6;
   color: #6b7280;
+}
+
+
+/* ============================================================
+   Responsive Mobile & Tablet Overrides
+   Unpins wide left sticky columns below 960px so attendance date
+   columns are fully visible and horizontally scrollable on phones.
+   ============================================================ */
+@media (max-width: 960px) {
+  .att-col-classroom,
+  .att-col-grade,
+  .att-col-subject,
+  .att-matrix-table thead th.att-col-classroom,
+  .att-matrix-table thead th.att-col-grade,
+  .att-matrix-table thead th.att-col-subject,
+  .att-row-grouping td.att-col-classroom,
+  .att-row-grouping td.att-col-grade,
+  .att-row-grouping td.att-col-subject,
+  .att-row-subject td.att-col-classroom,
+  .att-row-subject td.att-col-grade,
+  .att-row-subject td.att-col-subject {
+    position: static !important;
+    left: auto !important;
+    box-shadow: none !important;
+  }
+
+  .att-matrix-table thead th.att-col-classroom,
+  .att-matrix-table thead th.att-col-grade,
+  .att-matrix-table thead th.att-col-subject {
+    z-index: 20;
+  }
+
+  .att-matrix-viewport {
+    max-height: 68dvh;
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 639px) {
+  .att-filter-bar {
+    padding: 0.875rem;
+  }
+
+  .att-filter-group {
+    min-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .att-filter-actions {
+    width: 100%;
+  }
+
+  .att-btn-reset {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .att-col-classroom {
+    width: 124px;
+    min-width: 124px;
+    max-width: 140px;
+  }
+
+  .att-col-grade {
+    width: 56px;
+    min-width: 56px;
+    max-width: 64px;
+  }
+
+  .att-col-subject {
+    width: 150px;
+    min-width: 150px;
+    max-width: 170px;
+  }
+
+  .att-modal-roster-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .att-modal-search-input {
+    width: 100%;
+  }
 }

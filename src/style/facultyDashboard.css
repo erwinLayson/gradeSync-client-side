@@ -65,22 +65,21 @@
 
 /* ---------- Quick stats ---------- */
 .faculty-dashboard__stat {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   background: var(--surface-white);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
+  box-shadow: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .faculty-dashboard__stat:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong, #cfd7d2);
   background: var(--surface-tint);
 }
 
 .faculty-dashboard__stat-icon {
-  color: var(--primary-dark);
-  background: var(--neutral-border);
-  box-shadow: var(--shadow-sm);
+  color: var(--primary);
+  background: var(--primary-subtle);
+  box-shadow: none;
 }
 
 .faculty-dashboard__stat-label {
@@ -93,9 +92,9 @@
 
 /* ---------- Card shell ---------- */
 .faculty-dashboard__card {
-  border: none;
-  border-radius: var(--radius-xl);
-  animation: faculty-dashboard-card-in var(--transition-slow) ease-out forwards;
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-lg, 14px);
+  animation: faculty-dashboard-card-in var(--transition-base) ease-out forwards;
 }
 
 @keyframes faculty-dashboard-card-in {

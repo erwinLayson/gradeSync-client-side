@@ -65,7 +65,8 @@
 
 /* ---------- Toolbar ---------- */
 .tracker__toolbar {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
   background: var(--surface-white);
 }
 
@@ -79,8 +80,9 @@
 }
 
 .tracker__year {
-  border: none;
-  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface-white);
 }
 
 .tracker__year-icon {
@@ -97,7 +99,8 @@
 
 /* ---------- Card shell ---------- */
 .tracker__card {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-lg, 14px);
   border-radius: var(--radius-xl);
 }
 

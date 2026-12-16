@@ -233,7 +233,7 @@ export default function AdminDashboard() {
             {/* ==================== Header ==================== */}
             <PageHeader
                 title={`${greeting}, Admin`}
-                description="Here&apos;s the current academic status of your school."
+                description="Here's the current academic status of your school."
                 meta={
                     [
                         academicContext,
@@ -260,7 +260,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* ==================== Quick actions ==================== */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 {QUICK_ACTIONS.map((action) => {
                     const Icon = action.icon;
                     return (
@@ -268,18 +268,15 @@ export default function AdminDashboard() {
                             key={action.label}
                             type="button"
                             onClick={() => navigate(action.path)}
-                            className="dashboard__quick flex cursor-pointer items-center gap-3 rounded-xl p-4 text-left"
+                            className="dashboard__quick flex min-w-0 w-full cursor-pointer items-center gap-2.5 rounded-[var(--radius-md,10px)] px-3.5 py-2.5 text-left"
                         >
-                            <span className={`dashboard__quick-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg ${action.accent ? "dashboard__quick-icon--accent" : ""}`} aria-hidden="true">
+                            <span className={`dashboard__quick-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm,6px)] text-base ${action.accent ? "dashboard__quick-icon--accent" : ""}`} aria-hidden="true">
                                 <Icon />
                             </span>
-                            <span className="min-w-0">
-                                <span className="block text-[0.8125rem] font-bold text-neutral-800">{action.label}</span>
-                                <span className="mt-0.5 flex items-center gap-1 text-[0.6875rem] font-semibold text-neutral-400">
-                                    Open
-                                    <FiArrowRight aria-hidden="true" />
-                                </span>
+                            <span className="min-w-0 flex-1">
+                                <span className="block truncate text-[0.8125rem] font-semibold text-[var(--text-dark)]">{action.label}</span>
                             </span>
+                            <FiArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" aria-hidden="true" />
                         </button>
                     );
                 })}

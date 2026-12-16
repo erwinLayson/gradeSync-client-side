@@ -31,30 +31,31 @@
 
 /* ---------- Academic Period Selector ---------- */
 .faculty-gradebook__period-select {
-  border: none;
-  border-radius: 0.625rem;
-  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-sm, 6px);
+  background-color: var(--surface-white);
   color: var(--text-dark);
   font-family: var(--font-sans);
-  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .faculty-gradebook__period-select:hover {
-  background-color: var(--surface-subtle-hover);
+  border-color: var(--border-strong, #cfd7d2);
 }
 
 .faculty-gradebook__period-select:focus {
   background-color: var(--surface-white);
   outline: none;
-  box-shadow: 0 0 0 2px var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
 /* ---------- Grading Weights Card ---------- */
 .faculty-gradebook__weights-card {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   background: var(--surface-white);
-  border-radius: 1rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  border-radius: var(--radius-md, 10px);
+  box-shadow: none;
 }
 
 .faculty-gradebook__weights-bar {
@@ -455,8 +456,8 @@ tr:hover td.faculty-gradebook__sticky-col {
 }
 
 .faculty-gradebook__modal-close:hover {
-  color: var(--primary-dark);
-  background: var(--accent-light);
+  color: var(--primary);
+  background: var(--primary-subtle);
 }
 
 /* Assessment form */
@@ -469,25 +470,27 @@ tr:hover td.faculty-gradebook__sticky-col {
 }
 
 .faculty-gradebook__form-input {
-  border: none;
-  color: var(--text-input);
-  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-sm, 6px);
+  color: var(--text-dark);
+  background: var(--surface-white);
   font-family: var(--font-sans);
   outline: none;
-  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .faculty-gradebook__form-input::placeholder {
-  color: var(--text-muted);
+  color: var(--text-placeholder);
 }
 
 .faculty-gradebook__form-input:hover {
-  background: var(--surface-subtle-hover);
+  border-color: var(--border-strong, #cfd7d2);
 }
 
 .faculty-gradebook__form-input:focus {
   background: var(--surface-white);
-  box-shadow: 0 0 0 2px var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
 .faculty-gradebook__form-footer {
@@ -506,17 +509,16 @@ tr:hover td.faculty-gradebook__sticky-col {
 }
 
 .faculty-gradebook__form-submit {
-  border: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 6px);
   color: var(--text-on-dark);
-  background: var(--gradient-brand);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+  background: var(--primary);
+  box-shadow: none;
+  transition: background-color var(--transition-fast);
 }
 
 .faculty-gradebook__form-submit:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
-  filter: brightness(1.05);
+  background: var(--primary-hover);
 }
 
 .faculty-gradebook__form-submit:focus-visible {

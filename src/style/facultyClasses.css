@@ -35,23 +35,22 @@
   display: flex;
   flex-direction: column;
   background: var(--surface-white);
-  border: none;
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  box-shadow: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .fc-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong, #cfd7d2);
 }
 
 /* Top accent bar */
 .fc-card__accent {
-  height: 4px;
-  background: var(--gradient-brand);
-  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  height: 3px;
+  background: var(--primary);
+  border-radius: var(--radius-md, 10px) var(--radius-md, 10px) 0 0;
 }
 
 /* Card header */
@@ -68,10 +67,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.625rem;
-  height: 2.625rem;
-  border-radius: 50%;
-  background: var(--accent-light);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--primary-subtle);
   color: var(--primary);
 }
 
@@ -442,8 +441,8 @@
 }
 
 .faculty-classes__class:hover .faculty-classes__subject-code {
-  color: var(--primary-dark);
-  background: var(--accent-light);
+  color: var(--primary);
+  background: var(--primary-subtle);
 }
 
 .faculty-classes__subject-name {
@@ -456,17 +455,17 @@
 
 /* Gradebook action inside a subject row */
 .faculty-classes__subject-action {
-  border: none;
-  color: var(--primary-dark);
-  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  color: var(--text-dark);
+  background: var(--surface-white);
   font-family: var(--font-sans);
-  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .faculty-classes__subject-action:hover {
-  color: var(--primary-dark);
-  background: var(--accent-light);
-  transform: translateY(-1px);
+  color: var(--primary);
+  background: var(--primary-subtle);
+  border-color: rgba(13, 67, 43, 0.25);
 }
 
 .faculty-classes__subject-action:focus-visible {

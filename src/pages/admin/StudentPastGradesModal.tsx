@@ -72,7 +72,7 @@ export default function StudentPastGradesModal({
         >
             <div className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" role="document">
                 {/* Fixed Header */}
-                <header className="shrink-0 flex items-start justify-between gap-3 pb-4">
+                <header className="shrink-0 flex items-start justify-between gap-3 border-b border-[var(--border-subtle,#e4e9e6)] pb-4">
                     <div>
                         <h2 id={titleId} className="flex items-center gap-2 text-base font-bold">
                             <FiBookOpen aria-hidden="true" />
@@ -121,17 +121,17 @@ export default function StudentPastGradesModal({
                                 const quarterNumbers = Array.from({ length: qCount }, (_, i) => i + 1);
                                 return (
                                 <li key={cls.enrollmentId} className="flex flex-col gap-3">
-                                    <article className="rounded-xl bg-[var(--surface-tint)] p-4">
+                                    <article className="rounded-[var(--radius-md,10px)] border border-[var(--border-subtle,#e4e9e6)] bg-[var(--surface-tint,#f8faf9)] p-4">
                                         <header className="flex flex-wrap items-start justify-between gap-3 pb-3">
                                             <div className="flex min-w-0 items-start gap-3">
-                                                <span className="shrink-0 rounded-lg bg-white p-2 text-base" aria-hidden="true">
+                                                <span className="shrink-0 rounded-[var(--radius-sm,6px)] border border-[var(--border-subtle,#e4e9e6)] bg-white p-2 text-base text-[var(--primary,#0d432b)]" aria-hidden="true">
                                                     <FiBookOpen />
                                                 </span>
                                                 <div className="min-w-0">
-                                                    <p className="font-bold text-sm">
+                                                    <p className="font-semibold text-sm text-[var(--text-dark,#17211d)]">
                                                         Grade {cls.gradeLevel} — {cls.section}
                                                     </p>
-                                                    <p className="text-xs text-neutral-600">
+                                                    <p className="text-xs text-[var(--text-muted,#68736d)]">
                                                         {cls.schoolYear}
                                                         {cls.adviser ? ` · Adviser: ${cls.adviser}` : ""}
                                                         {` · ${qCount} Quarters`}
@@ -139,13 +139,13 @@ export default function StudentPastGradesModal({
                                                 </div>
                                             </div>
                                             {cls.generalAverage !== null && (
-                                                <div className="shrink-0 rounded-full bg-white px-3 py-1 text-center text-xs font-semibold tabular-nums">
+                                                <div className="shrink-0 rounded-full border border-[var(--border-subtle,#e4e9e6)] bg-white px-3 py-1 text-center text-xs font-semibold tabular-nums text-[var(--primary,#0d432b)]">
                                                     Gen. Avg: {cls.generalAverage.toFixed(2)}
                                                 </div>
                                             )}
                                         </header>
 
-                                        <table className="mt-1 w-full overflow-hidden rounded-lg bg-white text-left text-xs">
+                                        <table className="mt-1 w-full overflow-hidden rounded-[var(--radius-sm,6px)] border border-[var(--border-subtle,#e4e9e6)] bg-white text-left text-xs">
                                             <thead>
                                                 <tr className="bg-[var(--surface-subtle)]">
                                                     <th className="px-2 py-2 font-semibold uppercase text-[0.625rem] tracking-wide">Subject</th>

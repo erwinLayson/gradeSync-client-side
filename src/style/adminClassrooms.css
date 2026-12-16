@@ -13,13 +13,13 @@
 
 /* ---------- Card ---------- */
 .classrooms__card {
-  border: none;
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-lg, 14px);
 }
 
 /* ---------- Card header ---------- */
 .classrooms__header {
-  border-bottom: none;
+  border-bottom: 1px solid var(--border-subtle, #e4e9e6);
 }
 
 .classrooms__title {
@@ -39,22 +39,22 @@
 }
 
 .classrooms__add {
-  border: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 6px);
   color: var(--text-on-dark);
-  background: var(--gradient-brand);
+  background: var(--primary);
   font-family: var(--font-sans);
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition-base), filter var(--transition-base), transform var(--transition-base);
+  box-shadow: none;
+  transition: background-color var(--transition-fast);
 }
 
 .classrooms__add:hover {
-  box-shadow: var(--shadow-md);
-  filter: brightness(1.1);
+  background: var(--primary-hover);
 }
 
 .classrooms__add:active {
-  transform: translateY(1px);
+  opacity: 0.95;
 }
 
 .classrooms__add:focus-visible {
@@ -82,14 +82,15 @@
 
 /* ---------- Classroom card ---------- */
 .classrooms__item {
-  border: none;
-  background: var(--surface-tint);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
+  background: var(--surface-white);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .classrooms__item:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong, #cfd7d2);
+  background: var(--surface-tint);
 }
 
 .classrooms__item:focus-visible {
@@ -570,8 +571,8 @@
 }
 
 .classrooms__subjects-actions-icon:hover {
-  color: var(--primary-dark);
-  background: var(--accent-light);
+  color: var(--primary);
+  background: var(--primary-subtle);
 }
 
 .classrooms__subjects-actions-icon:focus-visible {
@@ -593,8 +594,8 @@
 }
 
 .classrooms__item-action:hover {
-  color: var(--primary-dark);
-  background: var(--accent-light);
+  color: var(--primary);
+  background: var(--primary-subtle);
 }
 
 .classrooms__item-action--danger:hover {
@@ -620,9 +621,9 @@
   min-width: 12rem;
   margin-top: 0.25rem;
   border-radius: var(--radius-md);
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   background: var(--surface-white);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
   padding: 0.25rem 0;
   animation: dropdown-fade-in 0.12s ease-out;
 }

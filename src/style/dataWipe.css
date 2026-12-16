@@ -41,8 +41,8 @@
 }
 
 .data-wipe__status-row {
-    border: none;
-    background: var(--surface-tint, #f7faf8);
+    border: 1px solid var(--border-subtle, #e4e9e6);
+    background: var(--surface-tint, #f8faf9);
 }
 
 .data-wipe__status-table {
@@ -58,12 +58,13 @@
 /* ---------- action cards ---------- */
 
 .data-wipe__action {
-    border: none;
-    background: var(--surface-tint, #f7faf8);
+    border: 1px solid var(--border-subtle, #e4e9e6);
+    background: var(--surface-white, #ffffff);
 }
 
 .data-wipe__action--critical {
-    background: linear-gradient(180deg, rgba(239, 68, 68, 0.06), rgba(239, 68, 68, 0.02));
+    background: #fef8f8;
+    border-color: #fecaca;
 }
 
 .data-wipe__severity {
@@ -111,14 +112,14 @@
 }
 
 .data-wipe__button--critical {
-    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    background: var(--danger, #dc2626);
     border-color: transparent;
     color: #fff;
-    box-shadow: var(--shadow-sm);
+    box-shadow: none;
 }
 
 .data-wipe__button--critical:hover:not(:disabled) {
-    filter: brightness(1.08);
+    background: #b91c1c;
 }
 
 /* ---------- typed-phrase modal ---------- */
@@ -145,20 +146,21 @@
 }
 
 .data-wipe__phrase-input {
-    border: none;
-    background: var(--surface-subtle, #ecf1ee);
+    border: 1px solid var(--border-subtle, #e4e9e6);
+    background: var(--surface-white, #ffffff);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    transition: background var(--transition-base, 0.15s), box-shadow var(--transition-base, 0.15s);
+    transition: border-color var(--transition-fast, 140ms), box-shadow var(--transition-fast, 140ms);
 }
 
 .data-wipe__phrase-input:focus {
     outline: none;
     background: var(--surface-white, #fff);
-    box-shadow: 0 0 0 2px var(--error);
+    border-color: var(--danger, #dc2626);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
 }
 
 .data-wipe__confirm-critical {
-    background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+    background: var(--danger, #dc2626);
 }
 
 /* ---------- receipt ---------- */

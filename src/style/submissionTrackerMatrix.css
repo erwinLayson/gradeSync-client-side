@@ -13,8 +13,8 @@
   gap: 0.75rem;
   padding: 0.625rem 1rem;
   background: var(--surface-white, #ffffff);
-  border: none;
-  border-radius: 0.5rem;
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-sm, 6px);
   font-size: 0.75rem;
   margin-bottom: 0.75rem;
 }
@@ -63,9 +63,9 @@
 /* ==================== Spreadsheet Table Container ==================== */
 .sub-matrix-card {
   background: #ffffff;
-  border: none;
-  border-radius: 0.75rem;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
+  box-shadow: none;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -96,8 +96,8 @@
 }
 
 .sub-matrix-table thead th {
-  background: #eaf5ee; /* Soft brand green header background */
-  color: #0d4f2b; /* Deep brand green */
+  background: var(--primary-subtle, #eaf4ee);
+  color: var(--primary, #0d432b);
   font-weight: 700;
   padding: 0.5rem 0.5rem;
   border: none;
@@ -630,3 +630,108 @@
 }
 
 
+
+
+/* ============================================================
+   Responsive Mobile & Tablet Overrides
+   Unpins wide left sticky columns below 960px so Quarter (Q1–Q4)
+   columns remain reachable and viewable on small devices.
+   ============================================================ */
+.sub-matrix-card {
+  max-width: 100%;
+}
+
+.sub-matrix-viewport {
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+@media (max-width: 960px) {
+  .sub-col-subject,
+  .sub-col-section,
+  .sub-col-teacher,
+  .sub-col-students,
+  .sub-col-class,
+  .sub-col-grade,
+  .sub-col-adviser,
+  .sub-col-class-students,
+  .sub-col-matrix-class,
+  .sub-col-matrix-grade,
+  .sub-col-matrix-subject,
+  .sub-col-matrix-students,
+  .sub-matrix-table thead th.sub-col-matrix-class,
+  .sub-matrix-table thead th.sub-col-matrix-grade,
+  .sub-matrix-table thead th.sub-col-matrix-subject,
+  .sub-matrix-table thead th.sub-col-matrix-students,
+  .sub-matrix-table tbody td.sub-col-subject,
+  .sub-matrix-table tbody td.sub-col-section,
+  .sub-matrix-table tbody td.sub-col-teacher,
+  .sub-matrix-table tbody td.sub-col-students,
+  .sub-matrix-table tbody td.sub-col-class,
+  .sub-matrix-table tbody td.sub-col-grade,
+  .sub-matrix-table tbody td.sub-col-adviser,
+  .sub-matrix-table tbody td.sub-col-class-students {
+    position: static !important;
+    left: auto !important;
+    box-shadow: none !important;
+  }
+
+  .sub-matrix-table .sticky {
+    position: static;
+  }
+
+  .sub-col-divider {
+    box-shadow: none !important;
+  }
+
+  .sub-matrix-viewport {
+    max-height: 68dvh;
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 639px) {
+  .sub-filter-bar {
+    padding: 0.875rem;
+    border: 1px solid var(--border-subtle, #e4e9e6);
+    box-shadow: none;
+  }
+
+  .sub-filter-group {
+    min-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .sub-filter-actions {
+    width: 100%;
+  }
+
+  .sub-btn-reset {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sub-col-matrix-class {
+    width: 125px;
+    min-width: 125px;
+    max-width: 140px;
+  }
+
+  .sub-col-matrix-grade {
+    width: 74px;
+    min-width: 74px;
+    max-width: 82px;
+  }
+
+  .sub-col-matrix-subject {
+    width: 155px;
+    min-width: 155px;
+    max-width: 175px;
+  }
+
+  .sub-col-matrix-students {
+    width: 68px;
+    min-width: 68px;
+    max-width: 74px;
+  }
+}

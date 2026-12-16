@@ -22,15 +22,14 @@
 
 /* ---------- ModuLearn-inspired layout styles ---------- */
 .student-classes__modu-hero {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   background: var(--surface-white);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition-base);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: none;
 }
 
 .student-classes__modu-hero:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: none;
 }
 
 .student-classes__modu-icon {
@@ -62,17 +61,16 @@
 }
 
 .student-classes__modu-stat {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   background: var(--surface-white);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-sm);
-  padding: 1.25rem 1.5rem;
-  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
+  border-radius: var(--radius-md, 10px);
+  box-shadow: none;
+  padding: 1.125rem 1.25rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .student-classes__modu-stat:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong, #cfd7d2);
   background: var(--surface-tint);
 }
 
@@ -92,18 +90,18 @@
 }
 
 .student-classes__modu-info {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   background: var(--surface-white);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-sm);
-  padding: 1.5rem;
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: none;
+  padding: 1.375rem;
 }
 
 .student-classes__modu-table-card {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   background: var(--surface-white);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -154,15 +152,14 @@
 
 /* ---------- Quick stats ---------- */
 .student-classes__stat {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   background: var(--surface-white);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
+  box-shadow: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .student-classes__stat:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong, #cfd7d2);
   background: var(--surface-tint);
 }
 
@@ -205,16 +202,15 @@
 
 /* ---------- Class card ---------- */
 .student-classes__card {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   background: var(--surface-white);
-  box-shadow: var(--shadow-sm);
-  border-radius: var(--radius-lg);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  box-shadow: none;
+  border-radius: var(--radius-md, 10px);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .student-classes__card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong, #cfd7d2);
 }
 
 .student-classes__card-icon {
@@ -247,15 +243,15 @@
 }
 
 .student-classes__card-cta {
-  background: var(--gradient-brand);
+  background: var(--primary);
+  border-radius: var(--radius-sm, 6px);
   color: var(--text-on-dark);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition-base), transform var(--transition-base);
+  box-shadow: none;
+  transition: background-color var(--transition-fast);
 }
 
 .student-classes__card-cta:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
+  background: var(--primary-hover);
 }
 
 /* ---------- Detail view ---------- */

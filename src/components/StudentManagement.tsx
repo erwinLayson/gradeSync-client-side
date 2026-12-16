@@ -358,10 +358,10 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                 labelledById="print-records-modal-title"
                 scrollable
                 maxWidth="max-w-[34rem]"
-                className="students-modal__panel w-full rounded-2xl bg-white shadow-2xl"
+                className="students-modal__panel w-full rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
             >
                 <div className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" role="document">
-                    <header className="students-modal__header shrink-0 flex items-start justify-between gap-4 p-6 pb-4">
+                    <header className="students-modal__header shrink-0 flex items-start justify-between gap-4 border-b border-[var(--border-subtle,#e4e9e6)] p-6 pb-4">
                         <div className="students-modal__heading">
                             <span className="students-modal__eyebrow">SF10 / Form-137</span>
                             <h3 id="print-records-modal-title" className="students-modal__title mt-0.5 text-xl font-bold">
@@ -1177,10 +1177,10 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                 labelledById="students-modal-title"
                 scrollable
                 maxWidth="max-w-[36rem]"
-                className="students-modal__panel w-full rounded-2xl bg-white shadow-2xl"
+                className="students-modal__panel w-full rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
             >
                 <form className="flex h-full max-h-[calc(90dvh-2.5rem)] flex-col" onSubmit={handleSubmit} noValidate>
-                    <header className="students-modal__header shrink-0 flex items-start justify-between gap-4 p-6 pb-4">
+                    <header className="students-modal__header shrink-0 flex items-start justify-between gap-4 border-b border-[var(--border-subtle,#e4e9e6)] p-6 pb-4">
                         <div className="students-modal__heading">
                             <span className="students-modal__eyebrow">{modalStatus === "create" ? "New record" : "Update record"}</span>
                             <h3 id="students-modal-title" className="students-modal__title mt-0.5 text-xl font-bold">

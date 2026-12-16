@@ -9,12 +9,12 @@
 }
 
 .skeleton__bar {
-    border-radius: 0.25rem;
+    border-radius: var(--radius-xs, 4px);
     background: linear-gradient(
         90deg,
-        var(--neutral-border, #e5e7eb) 25%,
-        var(--accent-light, #f3f4f6) 50%,
-        var(--neutral-border, #e5e7eb) 75%
+        var(--surface-subtle, #eef2ef) 25%,
+        var(--surface-tint, #f8faf9) 50%,
+        var(--surface-subtle, #eef2ef) 75%
     );
     background-size: 200% 100%;
     animation: skeleton-shimmer 1.4s ease-in-out infinite;

@@ -14,6 +14,8 @@ body:has(.layout),
 
 .layout {
   display: flex;
+  width: 100%;
+  max-width: 100vw;
   height: 100dvh;
   min-height: 0;
   overflow: hidden;
@@ -23,6 +25,7 @@ body:has(.layout),
   display: flex;
   flex-direction: column;
   flex: 1;
+  width: 100%;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -122,8 +125,11 @@ body:has(.layout),
 /* ---------- Content ---------- */
 .layout__content {
   flex: 1;
+  width: 100%;
+  min-width: 0;
   min-height: 0;
   padding: 1.75rem;
+  overflow-x: hidden;
   overflow-y: auto;
   background: var(--surface-bg);
 }
@@ -131,5 +137,45 @@ body:has(.layout),
 @media (max-width: 639px) {
   .layout__content {
     padding: 1.25rem;
+  }
+}
+
+
+/* ============================================================
+   Enterprise Shell Refinement (Header + Canvas)
+   ============================================================ */
+.layout {
+  height: 100dvh;
+  background: var(--surface-bg);
+  color: var(--text-dark);
+}
+
+.layout__header {
+  min-height: 3.5rem;
+  background: var(--surface-white);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+
+.layout__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-dark);
+}
+
+.layout__date {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.layout__content {
+  scrollbar-gutter: stable;
+  padding: 1.5rem 1.75rem;
+}
+
+@media (max-width: 639px) {
+  .layout__content {
+    padding: 1rem;
   }
 }

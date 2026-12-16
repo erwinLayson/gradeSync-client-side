@@ -39,7 +39,7 @@ export function PageCard({
   // Both variants share one flat treatment; `variant` is retained so existing
   // callers keep compiling.
   void variant;
-  const classes = `overflow-hidden rounded-2xl bg-white${
+  const classes = `overflow-hidden rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white${
     className ? ` ${className}` : ""
   }`;
 

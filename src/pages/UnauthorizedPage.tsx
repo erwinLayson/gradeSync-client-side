@@ -14,8 +14,8 @@ export default function UnauthorizedPage() {
   const dashboardPath = user ? dashboardPathFor(user) : "/login";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-6 py-12">
-      <section className="w-full max-w-md rounded-2xl bg-white p-8 text-center">
+    <main className="flex min-h-screen items-center justify-center bg-[#f4f6f5] px-6 py-12">
+      <section className="w-full max-w-md rounded-[14px] border border-[#e4e9e6] bg-white p-8 text-center">
         <span
           className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-amber-50 text-2xl text-amber-600"
           aria-hidden="true"

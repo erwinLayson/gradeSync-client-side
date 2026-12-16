@@ -65,27 +65,29 @@
 
 /* ---------- Toolbar + week strip ---------- */
 .faculty-attendance__toolbar {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-md, 10px);
   background: var(--surface-white);
 }
 
 .faculty-attendance__day {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   color: var(--text-muted);
-  background: var(--surface-subtle);
-  transition: color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+  background: var(--surface-white);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .faculty-attendance__day:hover {
-  background: var(--primary-light);
-  color: var(--primary-dark);
-  transform: translateY(-1px);
+  background: var(--surface-tint);
+  border-color: var(--border-strong, #cfd7d2);
+  color: var(--primary);
 }
 
 .faculty-attendance__day--active {
   color: var(--text-on-dark);
-  background: var(--gradient-brand);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: none;
 }
 
 .faculty-attendance__day--active .faculty-attendance__day-name {

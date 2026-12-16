@@ -748,12 +748,12 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
           onClose={handleCloseReview}
           scrollable
           labelledById={reviewModalTitleId}
-          className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900"
+          className="w-full max-w-2xl overflow-hidden rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
         >
           {/* Modal Header */}
-          <div className="flex shrink-0 items-start justify-between gap-3 bg-[var(--surface-tint)] p-4 pb-3 dark:bg-slate-800/40 sm:p-6 sm:pb-4">
+          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[var(--border-subtle,#e4e9e6)] bg-[var(--surface-tint,#f8faf9)] p-4 pb-3 sm:p-6 sm:pb-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md,10px)] bg-[var(--primary-subtle,#eaf4ee)] text-[var(--primary,#0d432b)]">
                 <FiFileText className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
@@ -1162,7 +1162,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
           onClose={() => !isSubmittingApprove && setIsApproveOpen(false)}
           lockClose={isSubmittingApprove}
           labelledById={approveDialogTitleId}
-          className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900"
+          className="w-full max-w-md overflow-hidden rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
         >
           <div className="p-6">
             <div className="flex items-center gap-3 mb-4">
@@ -1231,7 +1231,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 type="button"
                 onClick={handleConfirmApprove}
                 disabled={isSubmittingApprove}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm,6px)] bg-[var(--primary,#0d432b)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--primary-hover,#093220)] disabled:opacity-50"
               >
                 {isSubmittingApprove ? "Approving…" : "Confirm Approval"}
               </button>
@@ -1247,11 +1247,11 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
           onClose={() => !isSubmittingReject && setIsRejectOpen(false)}
           lockClose={isSubmittingReject}
           labelledById={rejectDialogTitleId}
-          className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900"
+          className="w-full max-w-md overflow-hidden rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
         >
           <div className="p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md,10px)] bg-rose-50 text-rose-600">
                 <FiAlertTriangle className="h-5 w-5" />
               </div>
               <div>
@@ -1313,11 +1313,11 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
           onClose={() => !isSubmittingRevoke && setIsRevokeOpen(false)}
           lockClose={isSubmittingRevoke}
           labelledById={revokeDialogTitleId}
-          className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900"
+          className="w-full max-w-md overflow-hidden rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
         >
           <div className="p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-100 text-purple-600 dark:bg-purple-950 dark:text-purple-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md,10px)] bg-purple-50 text-purple-600">
                 <FiSlash className="h-5 w-5" />
               </div>
               <div>

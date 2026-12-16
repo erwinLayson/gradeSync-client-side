@@ -541,4 +541,32 @@ describe("AdminTeacherAttendance (Teacher Attendance Monitoring Matrix)", () => 
       expect(screen.getByText("No classrooms or attendance data found")).toBeInTheDocument();
     });
   });
+
+  it("renders teacher fullnames cleanly and excludes register staff when /faculties returns fullname and role", async () => {
+    vi.mocked(baseApi.getAPICall).mockImplementation(async (url: string) => {
+      if (url === "/schoolYear") return { data: mockSchoolYears, success: true, message: "OK" };
+      if (url === "/classrooms") return { data: mockClassrooms, success: true, message: "OK" };
+      if (url === "/subjects") return { data: mockSubjects, success: true, message: "OK" };
+      if (url === "/faculties") {
+        return {
+          data: [
+            { id: 301, role: "teacher", email: "maria@school.edu", fullname: "Maria L. Santos" },
+            { id: 302, role: "register", email: "reg@school.edu", fullname: "Registrar Staff" },
+          ],
+          success: true,
+          message: "OK",
+        };
+      }
+      return { data: [], success: true, message: "OK" };
+    });
+
+    renderComponent();
+
+    const teacherSelect = await screen.findByLabelText("Teacher");
+    await waitFor(() => {
+      expect(within(teacherSelect).getByRole("option", { name: "Maria L. Santos" })).toBeInTheDocument();
+    });
+    expect(within(teacherSelect).queryByRole("option", { name: "Registrar Staff" })).not.toBeInTheDocument();
+    expect(within(teacherSelect).queryByRole("option", { name: /,\s*$/ })).not.toBeInTheDocument();
+  });
 });

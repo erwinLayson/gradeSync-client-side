@@ -12,13 +12,13 @@
 
 /* ---------- Card ---------- */
 .faculties__card {
-  border: none;
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  border-radius: var(--radius-lg, 14px);
 }
 
 /* ---------- Card header ---------- */
 .faculties__header {
-  border-bottom: none;
+  border-bottom: 1px solid var(--border-subtle, #e4e9e6);
 }
 
 .faculties__title {
@@ -38,22 +38,22 @@
 }
 
 .faculties__add {
-  border: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 6px);
   color: var(--text-on-dark);
-  background: var(--gradient-brand);
+  background: var(--primary);
   font-family: var(--font-sans);
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition-base), filter var(--transition-base), transform var(--transition-base);
+  box-shadow: none;
+  transition: background-color var(--transition-fast);
 }
 
 .faculties__add:hover {
-  box-shadow: var(--shadow-md);
-  filter: brightness(1.1);
+  background: var(--primary-hover);
 }
 
 .faculties__add:active {
-  transform: translateY(1px);
+  opacity: 0.95;
 }
 
 .faculties__add:focus-visible {
@@ -395,22 +395,22 @@ select.faculties-form__input {
 }
 
 .faculties-form__submit {
-  border: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 6px);
   color: var(--text-on-dark);
-  background: var(--gradient-brand);
+  background: var(--primary);
   font-family: var(--font-sans);
   cursor: pointer;
-  box-shadow: var(--shadow-md);
-  transition: box-shadow var(--transition-base), filter var(--transition-base);
+  box-shadow: none;
+  transition: background-color var(--transition-fast);
 }
 
 .faculties-form__submit:hover:not(:disabled) {
-  box-shadow: var(--shadow-lg);
-  filter: brightness(1.1);
+  background: var(--primary-hover);
 }
 
 .faculties-form__submit:active:not(:disabled) {
-  transform: scale(0.98);
+  opacity: 0.95;
 }
 
 .faculties-form__submit:focus-visible {

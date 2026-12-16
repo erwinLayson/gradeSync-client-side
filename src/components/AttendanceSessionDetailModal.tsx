@@ -60,13 +60,13 @@ export function AttendanceSessionDetailModal({
       open={open}
       onClose={onClose}
       scrollable
-      className="w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+      className="w-full max-w-4xl overflow-hidden rounded-[var(--radius-lg,14px)] border border-[var(--border-subtle,#e4e9e6)] bg-white shadow-[var(--shadow-xl)]"
       ariaLabel="Attendance Session Details"
     >
       {/* Modal Header */}
-      <div className="flex shrink-0 items-center justify-between px-6 py-4 bg-[#F7FAF8]">
+      <div className="flex shrink-0 items-center justify-between border-b border-[var(--border-subtle,#e4e9e6)] px-6 py-4 bg-[var(--surface-tint,#f8faf9)]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#EAF5EE] text-[#176B3A] flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 rounded-[var(--radius-md,10px)] bg-[var(--primary-subtle,#eaf4ee)] text-[var(--primary,#0d432b)] flex items-center justify-center flex-shrink-0">
             <FiClipboard size={20} />
           </div>
           <div>
