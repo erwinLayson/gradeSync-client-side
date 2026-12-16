@@ -232,7 +232,7 @@
    tinted header bar, and restrained row hover.
    ============================================================ */
 .data-table__wrap {
-  scrollbar-gutter: stable;
+  scrollbar-gutter: auto;
 }
 
 .data-table {

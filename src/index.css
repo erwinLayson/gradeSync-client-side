@@ -420,3 +420,11 @@ body {
     color: #14532d;
   }
 }
+
+/* Remove Windows/browser vertical scrollbar arrow buttons inside the authenticated shell & modals */
+.layout *::-webkit-scrollbar-button,
+.modal-dialog *::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}

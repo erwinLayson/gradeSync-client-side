@@ -170,8 +170,15 @@ body:has(.layout),
 }
 
 .layout__content {
-  scrollbar-gutter: stable;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   padding: 1.5rem 1.75rem;
+}
+
+.layout__content::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 @media (max-width: 639px) {
