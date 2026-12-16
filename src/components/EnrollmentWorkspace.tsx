@@ -322,15 +322,21 @@ export default function EnrollmentWorkspace({
   const isStep4Done = Boolean(selectedClassroom);
   const isStep5Done = selectedSubjectIds.length > 0;
 
-  const currentStep = !selectedStudent
-    ? 2
-    : !selectedGradeLevel
-      ? 3
-      : !selectedClassroom
-        ? 4
-        : !isStep5Done
-          ? 5
+  const currentStep: number = !isStep1Done
+    ? 1
+    : !selectedStudent
+      ? 2
+      : !selectedGradeLevel
+        ? 3
+        : !selectedClassroom
+          ? 4
           : 5;
+
+  function stepNumClass(step: number, isDone: boolean): string {
+    if (isDone) return "enrollments__step-num--done";
+    if (currentStep === step) return "enrollments__step-num--active";
+    return "";
+  }
 
   const guidanceText = useMemo(() => {
     if (enrollmentOpen === false) return "Enrollment is closed in Admin Settings.";
@@ -409,7 +415,7 @@ export default function EnrollmentWorkspace({
           allowSchoolYearCreation ? (
             <button
               ref={createTriggerRef}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-white px-3.5 py-2 text-xs font-bold text-neutral-700 transition-colors hover:bg-[var(--primary-light)] hover:text-[var(--primary-dark)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--surface-white)] px-3.5 py-2 text-xs font-bold text-[var(--primary-dark)] transition-colors hover:bg-[var(--primary-light)] hover:text-[var(--primary-dark)] disabled:cursor-not-allowed disabled:opacity-60"
               onClick={() => setConfirmCreateOpen(true)}
               disabled={creatingSchoolYear}
             >
@@ -493,7 +499,7 @@ export default function EnrollmentWorkspace({
           <section className="enrollments__card p-5">
             <header className="flex items-start justify-between gap-3 mb-4">
               <div className="flex items-start gap-3">
-                <span className="enrollments__step-num" aria-hidden="true">
+                <span className={`enrollments__step-num ${stepNumClass(1, isStep1Done)}`} aria-hidden="true">
                   1
                 </span>
                 <div>
@@ -535,18 +541,18 @@ export default function EnrollmentWorkspace({
           <section className="enrollments__card p-5">
             <header className="flex items-start justify-between gap-3 mb-4">
               <div className="flex items-start gap-3">
-                <span className="enrollments__step-num" aria-hidden="true">
+                <span className={`enrollments__step-num ${stepNumClass(2, isStep2Done)}`} aria-hidden="true">
                   2
                 </span>
                 <div>
                   <h3 className="text-sm font-bold text-[var(--text-dark)]">Student</h3>
-                  <p className="text-xs text-neutral-500 mt-0.5">
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
                     Search by name or email, then pick from the results.
                   </p>
                 </div>
               </div>
               {searchDebounced && !selectedStudent && (
-                <span className="inline-flex shrink-0 items-center rounded-full bg-neutral-100 px-2.5 py-0.5 text-[0.6875rem] font-semibold text-neutral-600">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-[var(--primary-light)] px-2.5 py-0.5 text-[0.6875rem] font-semibold text-[var(--primary-dark)]">
                   {students?.length ?? 0} result{students?.length === 1 ? "" : "s"}
                 </span>
               )}
@@ -595,12 +601,12 @@ export default function EnrollmentWorkspace({
                 <div className="enrollments__past-years-box p-4 rounded-xl bg-[var(--surface-tint)]">
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3">
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white text-neutral-700 text-xs">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[var(--primary-light)] text-[var(--primary-dark)] text-xs">
                         <FiBookOpen />
                       </span>
                       <div>
-                        <h4 className="text-xs font-bold text-neutral-900">Previous school years</h4>
-                        <p className="text-[0.6875rem] text-neutral-500">
+                        <h4 className="text-xs font-bold text-[var(--text-dark)]">Previous school years</h4>
+                        <p className="text-[0.6875rem] text-[var(--text-muted)]">
                           {pastGradesLoading
                             ? "Retrieving past academic history…"
                             : pastGrades && pastGrades.classes.length > 0
@@ -736,17 +742,17 @@ export default function EnrollmentWorkspace({
                       key={s.id}
                       type="button"
                       onClick={() => setSelectedStudent(s)}
-                      className="w-full flex items-center justify-between p-3 text-left transition hover:bg-neutral-50"
+                      className="w-full flex items-center justify-between p-3 text-left transition hover:bg-[var(--primary-light)]"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span className="enrollments__avatar-circle">
                           {getInitials(s.fullname)}
                         </span>
                         <div className="min-w-0">
-                          <div className="font-bold text-xs text-neutral-900 truncate">
+                          <div className="font-bold text-xs text-[var(--text-dark)] truncate">
                             {s.fullname}
                           </div>
-                          <div className="text-[0.6875rem] text-neutral-500 truncate">
+                          <div className="text-[0.6875rem] text-[var(--text-muted)] truncate">
                             {s.email} · LRN: {s.lrn}
                           </div>
                         </div>
@@ -773,18 +779,18 @@ export default function EnrollmentWorkspace({
           <section className="enrollments__card p-5">
             <header className="flex items-start justify-between gap-3 mb-4">
               <div className="flex items-start gap-3">
-                <span className="enrollments__step-num" aria-hidden="true">
+                <span className={`enrollments__step-num ${stepNumClass(3, isStep3Done)}`} aria-hidden="true">
                   3
                 </span>
                 <div>
                   <h3 className="text-sm font-bold text-[var(--text-dark)]">Grade Level</h3>
-                  <p className="text-xs text-neutral-500 mt-0.5">
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
                     Select the grade level for this enrollment.
                   </p>
                 </div>
               </div>
               {recommendedGradeLevel && selectedStudent && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[0.6875rem] font-bold text-emerald-800">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--primary-light)] px-2.5 py-0.5 text-[0.6875rem] font-bold text-[var(--primary-dark)]">
                   <FiCheckCircle />
                   Recommended: Grade {recommendedGradeLevel}
                 </span>
@@ -815,7 +821,7 @@ export default function EnrollmentWorkspace({
                       <span>{gl}</span>
                       {isRecommended && !isSelected && (
                         <span
-                          className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white"
+                          className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-[var(--primary)] ring-2 ring-white"
                           title="Recommended based on past grades"
                         />
                       )}
@@ -830,18 +836,18 @@ export default function EnrollmentWorkspace({
           <section className="enrollments__card p-5">
             <header className="flex items-start justify-between gap-3 mb-4">
               <div className="flex items-start gap-3">
-                <span className="enrollments__step-num" aria-hidden="true">
+                <span className={`enrollments__step-num ${stepNumClass(4, isStep4Done)}`} aria-hidden="true">
                   4
                 </span>
                 <div>
                   <h3 className="text-sm font-bold text-[var(--text-dark)]">Class</h3>
-                  <p className="text-xs text-neutral-500 mt-0.5">
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
                     Classes matching the selected grade level.
                   </p>
                 </div>
               </div>
               {selectedGradeLevel && filteredClassrooms && (
-                <span className="inline-flex shrink-0 items-center rounded-full bg-neutral-100 px-2.5 py-0.5 text-[0.6875rem] font-semibold text-neutral-600">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-[var(--primary-light)] px-2.5 py-0.5 text-[0.6875rem] font-semibold text-[var(--primary-dark)]">
                   {filteredClassrooms.length} available
                 </span>
               )}
@@ -947,12 +953,12 @@ export default function EnrollmentWorkspace({
           <section className="enrollments__card p-5">
             <header className="flex items-start justify-between gap-3 mb-4">
               <div className="flex items-start gap-3">
-                <span className="enrollments__step-num" aria-hidden="true">
+                <span className={`enrollments__step-num ${stepNumClass(5, isStep5Done)}`} aria-hidden="true">
                   5
                 </span>
                 <div>
                   <h3 className="text-sm font-bold text-[var(--text-dark)]">Subjects</h3>
-                  <p className="text-xs text-neutral-500 mt-0.5">
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
                     Subjects assigned to this class — choose which to enroll.
                   </p>
                 </div>
@@ -962,11 +968,11 @@ export default function EnrollmentWorkspace({
                   <button
                     type="button"
                     onClick={handleToggleAllSubjects}
-                    className="rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1 text-xs font-bold text-neutral-700 hover:bg-[var(--surface-subtle-hover)]"
+                    className="rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1 text-xs font-bold text-[var(--primary-dark)] hover:bg-[var(--primary-light)]"
                   >
                     {selectedSubjectIds.length === classSubjects.length ? "Deselect All" : "Select All"}
                   </button>
-                  <span className="inline-flex shrink-0 items-center rounded-full bg-neutral-100 px-2.5 py-0.5 text-[0.6875rem] font-semibold text-neutral-600">
+                  <span className="inline-flex shrink-0 items-center rounded-full bg-[var(--primary-light)] px-2.5 py-0.5 text-[0.6875rem] font-semibold text-[var(--primary-dark)]">
                     {selectedSubjectIds.length}/{classSubjects.length} selected
                   </span>
                 </div>
@@ -992,7 +998,7 @@ export default function EnrollmentWorkspace({
                       key={cs.subjectId}
                       className={`enrollments__subject relative flex cursor-pointer items-center gap-3 rounded-lg p-3 transition ${
                         checked
-                          ? "bg-emerald-50/70"
+                          ? "enrollments__subject--checked"
                           : "bg-[var(--surface-tint)] hover:bg-[var(--surface-subtle)]"
                       }`}
                     >
@@ -1002,18 +1008,18 @@ export default function EnrollmentWorkspace({
                         onChange={() => toggleSubject(cs.subjectId)}
                         className="rounded text-[var(--primary)] focus:ring-[var(--primary)]"
                       />
-                      <span className="enrollments__subject-icon inline-flex h-8 w-8 items-center justify-center rounded-md bg-neutral-100 text-neutral-600 text-xs">
+                      <span className="enrollments__subject-icon inline-flex items-center justify-center text-xs">
                         <FiBookOpen />
                       </span>
                       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                        <span className="text-xs font-bold text-neutral-900 truncate">
+                        <span className="text-xs font-bold text-[var(--text-dark)] truncate">
                           {cs.subjectName}
                         </span>
-                        <span className="text-[0.6875rem] text-neutral-500 truncate">
+                        <span className="text-[0.6875rem] text-[var(--text-muted)] truncate">
                           {cs.facultyFullname}
                         </span>
                       </div>
-                      <span className="rounded-md bg-neutral-100 px-2 py-0.5 text-[0.625rem] font-mono font-semibold text-neutral-600">
+                      <span className="enrollments__subject-code px-2 py-0.5 text-[0.625rem]">
                         {cs.code}
                       </span>
                       <span className="text-xs font-medium text-neutral-700">
@@ -1035,14 +1041,14 @@ export default function EnrollmentWorkspace({
 
         {/* ============ Right Column: Enrollment Summary (Sticky Card) ============ */}
         <aside className="enrollments__summary-card sticky top-5 flex flex-col p-6 shadow-sm">
-          <h3 className="text-sm font-extrabold text-neutral-900 mb-5">Enrollment summary</h3>
+          <h3 className="text-sm font-extrabold text-[var(--text-dark)] mb-5">Enrollment summary</h3>
 
           {/* SCHOOL YEAR */}
           <div className="flex flex-col gap-1 pb-4">
-            <span className="text-[0.625rem] font-extrabold uppercase tracking-wider text-neutral-400">
+            <span className="text-[0.625rem] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
               SCHOOL YEAR
             </span>
-            <div className="text-xs font-bold text-neutral-900">
+            <div className="text-xs font-bold text-[var(--text-dark)]">
               {selectedSchoolYear
                 ? `${selectedSchoolYear.startYear}–${selectedSchoolYear.endYear}`
                 : "Not selected"}
@@ -1051,7 +1057,7 @@ export default function EnrollmentWorkspace({
 
           {/* STUDENT */}
           <div className="enrollments__summary-divider pt-4 pb-4 flex flex-col gap-1.5">
-            <span className="text-[0.625rem] font-extrabold uppercase tracking-wider text-neutral-400">
+            <span className="text-[0.625rem] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
               STUDENT
             </span>
             {selectedStudent ? (
@@ -1060,35 +1066,35 @@ export default function EnrollmentWorkspace({
                   {getInitials(selectedStudent.fullname)}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-bold text-neutral-900 truncate">
+                  <div className="text-xs font-bold text-[var(--text-dark)] truncate">
                     {selectedStudent.fullname}
                   </div>
-                  <div className="text-[0.6875rem] text-neutral-500 truncate">
+                  <div className="text-[0.6875rem] text-[var(--text-muted)] truncate">
                     {selectedStudent.email}
                   </div>
                 </div>
               </div>
             ) : (
-              <span className="text-xs text-neutral-400">Not selected</span>
+              <span className="text-xs text-[var(--text-placeholder)]">Not selected</span>
             )}
           </div>
 
           {/* GRADE LEVEL */}
           <div className="enrollments__summary-divider pt-4 pb-4 flex flex-col gap-1">
-            <span className="text-[0.625rem] font-extrabold uppercase tracking-wider text-neutral-400">
+            <span className="text-[0.625rem] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
               GRADE LEVEL
             </span>
-            <div className="text-xs font-bold text-neutral-900">
+            <div className="text-xs font-bold text-[var(--text-dark)]">
               {selectedGradeLevel ? `Grade ${selectedGradeLevel}` : "Not selected"}
             </div>
           </div>
 
           {/* CLASS */}
           <div className="enrollments__summary-divider pt-4 pb-4 flex flex-col gap-1">
-            <span className="text-[0.625rem] font-extrabold uppercase tracking-wider text-neutral-400">
+            <span className="text-[0.625rem] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
               CLASS
             </span>
-            <div className="text-xs font-bold text-neutral-900">
+            <div className="text-xs font-bold text-[var(--text-dark)]">
               {selectedClassroom
                 ? `Grade ${selectedClassroom.gradeLevel} – ${selectedClassroom.section}`
                 : "Not selected"}
@@ -1097,10 +1103,10 @@ export default function EnrollmentWorkspace({
 
           {/* SUBJECTS */}
           <div className="enrollments__summary-divider pt-4 pb-5 flex flex-col gap-1">
-            <span className="text-[0.625rem] font-extrabold uppercase tracking-wider text-neutral-400">
+            <span className="text-[0.625rem] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
               SUBJECTS
             </span>
-            <div className="text-xs font-bold text-neutral-900">
+            <div className="text-xs font-bold text-[var(--text-dark)]">
               {selectedSubjectIds.length > 0
                 ? `${selectedSubjectIds.length} subject${
                     selectedSubjectIds.length === 1 ? "" : "s"
