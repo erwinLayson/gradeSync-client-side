@@ -39,9 +39,10 @@
     background-color: var(--surface-white, #ffffff);
     border: 1px solid var(--border-control, #c5d0c9);
     border-radius: 0.5rem;
+    box-shadow: 0 1px 2px rgba(13, 67, 43, 0.05);
     max-inline-size: 100%;
     cursor: pointer;
-    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, color 150ms ease, transform 100ms ease;
   }
 
   select:hover:not(:disabled) {
@@ -49,18 +50,23 @@
     border-color: var(--border-control-hover, #8e9e94);
   }
 
+  select:active:not(:disabled) {
+    transform: translateY(0.5px);
+  }
+
   select:focus-visible {
     outline: 2px solid var(--primary, #176b3a);
     outline-offset: 1px;
     border-color: var(--primary, #176b3a);
     background-color: var(--surface-white, #ffffff);
-    box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
+    box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.14);
   }
 
   select:disabled {
     background-color: var(--surface-subtle, #eef2ef);
     border-color: var(--border-subtle, #e4e9e6);
     color: var(--text-muted, #68736d);
+    box-shadow: none;
     opacity: 0.7;
     cursor: not-allowed;
   }
@@ -81,21 +87,51 @@
     border-color: #10b981;
     box-shadow: 0 0 0 2px #10b981;
   }
+
+  input[type="date"] {
+    font-family: var(--font-sans);
+    cursor: pointer;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    padding: 0.1875rem;
+    border-radius: 0.25rem;
+    opacity: 0.85;
+    filter: invert(28%) sepia(42%) saturate(1100%) hue-rotate(106deg) brightness(88%) contrast(95%);
+    transition: opacity 150ms ease, transform 120ms ease;
+  }
+
+  input[type="date"]:not(:disabled)::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  input[type="date"]:disabled::-webkit-calendar-picker-indicator {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  .dark input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(72%) sepia(36%) saturate(580%) hue-rotate(103deg) brightness(96%) contrast(90%);
+  }
 }
 
-/* Cross-browser fallback custom emerald chevron for standard <select> controls */
-select:not(.settings__status-select):not(.amendments-control__select):not(.enrollments__year-select select) {
-  appearance: none;
-  -webkit-appearance: none;
-  padding-inline-end: 2.25rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23176B3A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.7rem center;
-  background-size: 0.9375rem;
-}
+/* Cross-browser fallback custom emerald chevron for browsers without base-select */
+@supports not (appearance: base-select) {
+  select:where(:not(.settings__status-select, .amendments-control__select, .enrollments__year-select select)) {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-inline-end: 2.35rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23176B3A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+  }
 
-.dark select:not(.settings__status-select):not(.amendments-control__select):not(.enrollments__year-select select) {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2334D399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  .dark select:where(:not(.settings__status-select, .amendments-control__select, .enrollments__year-select select)) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2334D399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  }
 }
 
 /* Standard native fallback <option> readability across browsers */
@@ -117,20 +153,23 @@ select option {
   }
 
   select {
+    display: inline-flex;
     align-items: center;
+    justify-content: space-between;
     gap: 0.5rem;
   }
 
   /* Native picker-icon replaces fallback SVG chevron with zero double icons */
-  select:not(.settings__status-select):not(.amendments-control__select):not(.enrollments__year-select select) {
+  select:where(:not(.settings__status-select, .amendments-control__select, .enrollments__year-select select)) {
     background-image: none;
     padding-inline-end: 0.875rem;
   }
 
   select::picker-icon {
     color: var(--primary, #176b3a);
-    font-size: 0.75em;
+    font-size: 0.875em;
     margin-inline-start: auto;
+    flex-shrink: 0;
     transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
@@ -142,14 +181,16 @@ select option {
     transform: rotate(180deg);
   }
 
-  select:open:not(.settings__status-select):not(.enrollments__year-select select) {
+  select:open:where(:not(.settings__status-select, .enrollments__year-select select)) {
     background-color: var(--surface-white, #ffffff);
-    box-shadow: 0 0 0 2px rgba(23, 107, 58, 0.32);
+    border-color: var(--primary, #176b3a);
+    box-shadow: 0 0 0 3px rgba(23, 107, 58, 0.22);
   }
 
-  .dark select:open:not(.settings__status-select):not(.enrollments__year-select select) {
+  .dark select:open:where(:not(.settings__status-select, .enrollments__year-select select)) {
     background-color: #0f172a;
-    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4);
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
   }
 
   /* Controls that render an external sibling chevron hide ::picker-icon */

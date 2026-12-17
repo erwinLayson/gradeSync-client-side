@@ -179,23 +179,30 @@
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--border-control, #c2cdc6);
   border-radius: var(--radius-md, 0.375rem);
-  background: var(--surface-white, #ffffff);
+  background-color: var(--surface-white, #ffffff);
   color: var(--text-primary, #0f172a);
   font-size: 0.8125rem;
   outline: none;
   cursor: pointer;
-  transition: border-color var(--transition-fast, 150ms), box-shadow var(--transition-fast, 150ms);
+  transition: border-color var(--transition-fast, 150ms), box-shadow var(--transition-fast, 150ms), background-color var(--transition-fast, 150ms);
 }
 
 .audit-date-input:hover:not(:disabled) {
   border-color: var(--border-control-hover, #8a9b90);
+  background-color: var(--surface-tint, #f8faf9);
 }
 
 .audit-date-input:focus-visible,
 .audit-date-input:focus {
   border-color: var(--primary, #176b3a);
-  background: var(--surface-white, #ffffff);
+  background-color: var(--surface-white, #ffffff);
   box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
+}
+
+.audit-date-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--surface-subtle, #eef2ef);
 }
 
 .audit-btn-reset {

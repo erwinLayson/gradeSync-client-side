@@ -168,9 +168,9 @@
   border: 1px solid var(--border-control, #c2cdc6);
   border-radius: var(--radius-sm, 6px);
   color: var(--text-dark);
-  background: var(--surface-white);
+  background-color: var(--surface-white);
   outline: none;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .developer-input:hover:not(:disabled) {
@@ -178,7 +178,7 @@
 }
 
 .developer-input:focus-visible {
-  background: var(--surface-white);
+  background-color: var(--surface-white);
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.14);
 }
@@ -186,7 +186,7 @@
 .developer-input:disabled {
   opacity: 0.55;
   cursor: not-allowed;
-  background: var(--surface-subtle);
+  background-color: var(--surface-subtle);
 }
 
 .developer-editor__add {

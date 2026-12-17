@@ -665,10 +665,10 @@
 .faculty-attendance__form-input {
   border: 1px solid var(--border-control, #c2cdc6);
   color: var(--text-input);
-  background: var(--surface-white);
+  background-color: var(--surface-white);
   font-family: var(--font-sans);
   outline: none;
-  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .faculty-attendance__form-input::placeholder {
@@ -682,13 +682,13 @@
 .faculty-attendance__form-input:focus-visible,
 .faculty-attendance__form-input:focus {
   border-color: var(--primary);
-  background: var(--surface-white);
+  background-color: var(--surface-white);
   box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
 .faculty-attendance__form-input:disabled {
   opacity: 0.6;
-  background: var(--surface-subtle);
+  background-color: var(--surface-subtle);
   cursor: not-allowed;
 }
 

@@ -98,8 +98,8 @@
 }
 
 .faculty-records__quarter-select {
-  background-color: var(--surface-subtle);
-  border: none;
+  background-color: var(--surface-white, #ffffff);
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: 0.625rem;
   color: var(--text-dark);
   font-family: var(--font-sans);
@@ -109,16 +109,25 @@
   padding-inline-start: 0.875rem;
   cursor: pointer;
   outline: none;
-  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.faculty-records__quarter-select:hover {
-  background-color: var(--surface-subtle-hover);
+.faculty-records__quarter-select:hover:not(:disabled) {
+  background-color: var(--surface-tint, #f8faf9);
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
+.faculty-records__quarter-select:focus-visible,
 .faculty-records__quarter-select:focus {
   background-color: var(--surface-white);
-  box-shadow: 0 0 0 2px var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
+}
+
+.faculty-records__quarter-select:disabled {
+  opacity: 0.6;
+  background-color: var(--surface-subtle);
+  cursor: not-allowed;
 }
 
 

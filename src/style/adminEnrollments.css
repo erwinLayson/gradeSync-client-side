@@ -127,12 +127,19 @@
 .enrollments__year-select select {
   border: none;
   outline: none;
-  background: transparent;
+  box-shadow: none;
+  min-height: 0;
+  background-color: transparent;
   color: inherit;
   font-family: var(--font-sans);
   cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
+}
+
+@supports not (appearance: base-select) {
+  .enrollments__year-select select {
+    appearance: none;
+    -webkit-appearance: none;
+  }
 }
 
 .enrollments__year-select select option {

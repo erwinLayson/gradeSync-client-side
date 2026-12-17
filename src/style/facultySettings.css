@@ -37,13 +37,20 @@
 .faculty-settings__card input[type="password"],
 .faculty-settings__card select {
     width: 100%;
-    padding: 0.5625rem 0.75rem;
+    padding-block: 0.5625rem;
+    padding-inline-start: 0.75rem;
     border: 1px solid var(--border-control, #c2cdc6);
-    background: var(--surface-white, #ffffff);
+    background-color: var(--surface-white, #ffffff);
     border-radius: var(--radius-sm, 6px);
     font-size: 0.875rem;
     color: var(--text-dark, #17211d);
-    transition: border-color 0.14s ease-in-out, box-shadow 0.14s ease-in-out;
+    transition: border-color 0.14s ease-in-out, box-shadow 0.14s ease-in-out, background-color 0.14s ease-in-out;
+}
+
+.faculty-settings__card input[type="text"],
+.faculty-settings__card input[type="email"],
+.faculty-settings__card input[type="password"] {
+    padding-inline-end: 0.75rem;
 }
 
 .faculty-settings__card input[type="text"]:hover:not(:disabled),
@@ -53,12 +60,16 @@
     border-color: var(--border-control-hover, #8a9b90);
 }
 
+.faculty-settings__card select:hover:not(:disabled) {
+    background-color: var(--surface-tint, #f8faf9);
+}
+
 .faculty-settings__card input[type="text"]:focus,
 .faculty-settings__card input[type="email"]:focus,
 .faculty-settings__card input[type="password"]:focus,
 .faculty-settings__card select:focus-visible {
     outline: none;
-    background: #ffffff;
+    background-color: #ffffff;
     border-color: var(--primary, #0d432b);
     box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }

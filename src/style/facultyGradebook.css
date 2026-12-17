@@ -517,10 +517,10 @@ tr:hover td.faculty-gradebook__sticky-col {
   border: 1px solid var(--border-control, #c2cdc6);
   border-radius: var(--radius-sm, 6px);
   color: var(--text-dark);
-  background: var(--surface-white);
+  background-color: var(--surface-white);
   font-family: var(--font-sans);
   outline: none;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .faculty-gradebook__form-input::placeholder {
@@ -533,7 +533,7 @@ tr:hover td.faculty-gradebook__sticky-col {
 
 .faculty-gradebook__form-input:focus-visible,
 .faculty-gradebook__form-input:focus {
-  background: var(--surface-white);
+  background-color: var(--surface-white);
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }

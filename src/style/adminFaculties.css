@@ -362,10 +362,10 @@
 .faculties-form__input {
   border: 1px solid var(--border-control, #c2cdc6);
   color: var(--text-input);
-  background: var(--surface-white);
+  background-color: var(--surface-white);
   outline: none;
   font-family: var(--font-sans);
-  transition: background var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+  transition: background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .faculties-form__input::placeholder {
@@ -379,7 +379,7 @@
 .faculties-form__input:focus-visible,
 .faculties-form__input:focus {
   border-color: var(--primary);
-  background: var(--surface-white);
+  background-color: var(--surface-white);
   box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
