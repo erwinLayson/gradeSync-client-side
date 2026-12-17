@@ -930,21 +930,27 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                                                                                     {(subject.componentBreakdown ?? []).map((comp) => (
                                                                                         <tr key={`${subject.classSubjectId ?? subject.name}-${comp.componentId}`} className="data-table__row students-detail__component-row">
                                                                                             <td className="data-table__td data-table__td--muted">
-                                                                                                <span className="block pl-5 text-xs">└ {comp.name}</span>
+                                                                                                <span className="inline-flex flex-wrap items-center gap-1.5 pl-5 text-xs">
+                                                                                                    <span>└ {comp.name}</span>
+                                                                                                    {comp.weight !== null && (
+                                                                                                        <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-neutral-500 border border-[var(--border-subtle,#e4e9e6)]">
+                                                                                                            {comp.weight}%
+                                                                                                        </span>
+                                                                                                    )}
+                                                                                                </span>
                                                                                             </td>
                                                                                             <td className="data-table__td data-table__td--muted text-xs">{comp.code}</td>
-                                                                                            <td className="data-table__td data-table__td--center text-xs">
-                                                                                                {comp.weight === null ? "—" : `${comp.weight}%`}
-                                                                                            </td>
                                                                                             {classQuarters.map((_quarter, index) => (
-                                                                                                <td key={index} className="data-table__td data-table__td--center data-table__td--muted text-xs">
+                                                                                                <td key={index} className="data-table__td data-table__td--center data-table__td--muted text-xs tabular-nums">
                                                                                                     {comp.grades[index] ?? "—"}
                                                                                                 </td>
                                                                                             ))}
-                                                                                            <td className="data-table__td data-table__td--center data-table__td--muted text-xs">
+                                                                                            <td className="data-table__td data-table__td--center data-table__td--muted text-xs tabular-nums">
                                                                                                 {comp.final ?? "—"}
                                                                                             </td>
-                                                                                            <td className="data-table__td"></td>
+                                                                                            <td className="data-table__td data-table__td--muted text-xs">
+                                                                                                {comp.remarks ?? "—"}
+                                                                                            </td>
                                                                                         </tr>
                                                                                     ))}
                                                                                 </Fragment>

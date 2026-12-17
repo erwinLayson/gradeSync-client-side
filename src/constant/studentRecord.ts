@@ -1,11 +1,23 @@
 // Client mirror of server/src/constant/studentRecord.ts — quarterly student-record
 // submission workflow (class advisers). See docs/student-record-submission.md.
 
+export interface QuarterComponentGrade {
+    componentId: number;
+    componentName: string;
+    componentCode: string;
+    weight: number | null;
+    quarterGrade: number | null;
+    writtenWorkScore?: number | null;
+    performanceTaskScore?: number | null;
+    quarterlyAssessmentScore?: number | null;
+}
+
 export interface ClassRecordSubject {
     classSubjectId: number;
     subjectId: number;
     subjectName: string;
     subjectCode: string;
+    hasComponents?: boolean;
 }
 
 export interface StudentSubjectGrade {
@@ -15,6 +27,7 @@ export interface StudentSubjectGrade {
     // Displayed grade: computed live while pending, frozen qN once submitted.
     grade: number | null;
     source: "computed" | "frozen";
+    components?: QuarterComponentGrade[];
 }
 
 export type RecordStatus = "pending" | "submitted";
@@ -107,6 +120,7 @@ export interface SubjectStudentRow {
     attendanceTotalDays: number;
     attendanceRate: number | null;
     quarterGrade: number | null;
+    componentGrades?: QuarterComponentGrade[];
     source: "computed" | "frozen";
     isFrozen: boolean;
     status: RecordStatus;
@@ -171,6 +185,8 @@ export interface SubjectClassRecordResponse {
     classSection: string;
     classGradeLevel: number;
     quarter: number;
+    hasComponents?: boolean;
+    components?: { id: number; name: string; code: string; weight: number }[];
     isSubjectSubmitted: boolean;
     submittedAt: string | null;
     submittedBy: number | null;

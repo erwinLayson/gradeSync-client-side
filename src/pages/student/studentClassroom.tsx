@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import {
     FiAlertTriangle,
     FiBookOpen,
@@ -652,53 +652,113 @@ export default function StudentClassroom() {
                                         <tbody>
                                             {filteredSubjects.map((subject) => {
                                                 const quarterGrade = subject.quarters[activeQuarter - 1];
+                                                const componentRows = subject.componentBreakdown ?? [];
 
                                                 return (
-                                                    <tr key={subject.classSubjectId ?? subject.name} className="transition-colors">
-                                                        <td
-                                                            className={`student-classes__matrix-subject-td student-classes__sticky-col ${isSubjectCollapsed ? "student-classes__matrix-subject-td--collapsed" : ""
-                                                                }`}
-                                                        >
-                                                            {/* Mobile view when collapsed */}
-                                                            <div className={`${isSubjectCollapsed ? "block md:hidden" : "hidden"} text-center`}>
-                                                                <span
-                                                                    className="inline-block px-1.5 py-0.5 rounded font-bold text-[0.6875rem] bg-emerald-50 text-[#176B3A] tracking-tight leading-tight"
-                                                                    title={`${subject.name}${subject.faculty ? ` • ${subject.faculty}` : ""}`}
-                                                                >
-                                                                    {subject.code || subject.name.slice(0, 4).toUpperCase()}
-                                                                </span>
-                                                            </div>
+                                                    <Fragment key={subject.classSubjectId ?? subject.name}>
+                                                        <tr className="transition-colors">
+                                                            <td
+                                                                className={`student-classes__matrix-subject-td student-classes__sticky-col ${isSubjectCollapsed ? "student-classes__matrix-subject-td--collapsed" : ""
+                                                                    }`}
+                                                            >
+                                                                {/* Mobile view when collapsed */}
+                                                                <div className={`${isSubjectCollapsed ? "block md:hidden" : "hidden"} text-center`}>
+                                                                    <span
+                                                                        className="inline-block px-1.5 py-0.5 rounded font-bold text-[0.6875rem] bg-emerald-50 text-[#176B3A] tracking-tight leading-tight"
+                                                                        title={`${subject.name}${subject.faculty ? ` • ${subject.faculty}` : ""}`}
+                                                                    >
+                                                                        {subject.code || subject.name.slice(0, 4).toUpperCase()}
+                                                                    </span>
+                                                                </div>
 
-                                                            {/* Standard view on desktop, or mobile when expanded */}
-                                                            <div className={isSubjectCollapsed ? "hidden md:block" : "block"}>
-                                                                <p className="font-bold text-neutral-900 text-sm leading-snug">
-                                                                    {subject.name}
-                                                                </p>
-                                                                <p className="text-xs text-neutral-500 mt-0.5 font-normal">
-                                                                    {subject.faculty ?? "—"}
-                                                                </p>
-                                                            </div>
-                                                        </td>
-                                                        {displayActivities.map((act) => {
-                                                            const found = subject.assessments.find((a) => a.id === act.id && a.quarter === activeQuarter);
-                                                            if (!found) {
+                                                                {/* Standard view on desktop, or mobile when expanded */}
+                                                                <div className={isSubjectCollapsed ? "hidden md:block" : "block"}>
+                                                                    <p className="font-bold text-neutral-900 text-sm leading-snug">
+                                                                        {subject.name}
+                                                                    </p>
+                                                                    <p className="text-xs text-neutral-500 mt-0.5 font-normal">
+                                                                        {subject.faculty ?? "—"}
+                                                                    </p>
+                                                                </div>
+                                                            </td>
+                                                            {displayActivities.map((act) => {
+                                                                const found = subject.assessments.find((a) => a.id === act.id && a.quarter === activeQuarter);
+                                                                if (!found) {
+                                                                    return (
+                                                                        <td key={act.id} className="student-classes__matrix-act-col text-neutral-400">
+                                                                            —
+                                                                        </td>
+                                                                    );
+                                                                }
                                                                 return (
-                                                                    <td key={act.id} className="student-classes__matrix-act-col text-neutral-400">
-                                                                        —
+                                                                    <td key={act.id} className="student-classes__matrix-act-col text-xs font-semibold text-neutral-800">
+                                                                        {found.score === null ? "—" : found.score}
+                                                                        <span className="text-neutral-400 font-normal">/{found.maxScore}</span>
                                                                     </td>
                                                                 );
-                                                            }
+                                                            })}
+                                                            <td className="student-classes__matrix-grade-col text-sm font-semibold text-neutral-700">
+                                                                {quarterGrade !== null && quarterGrade !== undefined ? quarterGrade : "—"}
+                                                            </td>
+                                                        </tr>
+                                                        {componentRows.map((comp) => {
+                                                            const compGrade = comp.grades[activeQuarter - 1];
                                                             return (
-                                                                <td key={act.id} className="student-classes__matrix-act-col text-xs font-semibold text-neutral-800">
-                                                                    {found.score === null ? "—" : found.score}
-                                                                    <span className="text-neutral-400 font-normal">/{found.maxScore}</span>
-                                                                </td>
+                                                                <tr
+                                                                    key={`${subject.classSubjectId ?? subject.name}-${comp.componentId}`}
+                                                                    className="bg-[var(--surface-bg,#f4f6f5)]/70 transition-colors"
+                                                                >
+                                                                    <td
+                                                                        className={`student-classes__matrix-subject-td student-classes__sticky-col ${isSubjectCollapsed ? "student-classes__matrix-subject-td--collapsed" : ""}`}
+                                                                    >
+                                                                        <div className={`${isSubjectCollapsed ? "block md:hidden" : "hidden"} text-center`}>
+                                                                            <span
+                                                                                className="inline-block px-1 py-0.5 rounded font-semibold text-[0.625rem] bg-neutral-100 text-neutral-600"
+                                                                                title={`${comp.name}${comp.weight !== null ? ` (${comp.weight}%)` : ""}`}
+                                                                            >
+                                                                                {comp.code}
+                                                                            </span>
+                                                                        </div>
+                                                                        <div className={isSubjectCollapsed ? "hidden md:block" : "block"}>
+                                                                            <p className="inline-flex flex-wrap items-center gap-1.5 pl-4 text-xs font-semibold text-neutral-700 leading-snug">
+                                                                                <span>└ {comp.name}</span>
+                                                                                {comp.weight !== null && (
+                                                                                    <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-neutral-500 border border-[var(--border-subtle,#e4e9e6)]">
+                                                                                        {comp.weight}%
+                                                                                    </span>
+                                                                                )}
+                                                                            </p>
+                                                                            <p className="pl-4 text-[11px] text-neutral-400 mt-0.5">{comp.code}</p>
+                                                                        </div>
+                                                                    </td>
+                                                                    {displayActivities.map((act) => {
+                                                                        const found = subject.assessments.find(
+                                                                            (a) =>
+                                                                                a.id === act.id &&
+                                                                                a.quarter === activeQuarter &&
+                                                                                a.componentId === comp.componentId
+                                                                        );
+                                                                        if (!found) {
+                                                                            return (
+                                                                                <td key={act.id} className="student-classes__matrix-act-col text-neutral-300 text-xs">
+                                                                                    —
+                                                                                </td>
+                                                                            );
+                                                                        }
+                                                                        return (
+                                                                            <td key={act.id} className="student-classes__matrix-act-col text-xs font-medium text-neutral-700">
+                                                                                {found.score === null ? "—" : found.score}
+                                                                                <span className="text-neutral-400 font-normal">/{found.maxScore}</span>
+                                                                            </td>
+                                                                        );
+                                                                    })}
+                                                                    <td className="student-classes__matrix-grade-col text-xs font-semibold text-neutral-600 tabular-nums">
+                                                                        {compGrade !== null && compGrade !== undefined ? compGrade : "—"}
+                                                                    </td>
+                                                                </tr>
                                                             );
                                                         })}
-                                                        <td className="student-classes__matrix-grade-col text-sm font-semibold text-neutral-700">
-                                                            {quarterGrade !== null && quarterGrade !== undefined ? quarterGrade : "—"}
-                                                        </td>
-                                                    </tr>
+                                                    </Fragment>
                                                 );
                                             })}
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import {
     FiAward,
     FiBookOpen,
@@ -249,35 +249,66 @@ export default function StudentProspectus() {
                                     </thead>
                                     <tbody>
                                         {year.subjects.map((subject) => (
-                                            <tr key={subject.classSubjectId ?? subject.name} className="data-table__row">
-                                                <td className="data-table__td">
-                                                    <span className="data-table__value">{subject.name}</span>
-                                                    <span className="data-table__sub">{subject.code}</span>
-                                                </td>
-                                                {yearQuarters.map((_quarter, index) => (
-                                                    <td key={index} className="data-table__td data-table__td--center">
-                                                        {subject.quarters[index] ?? "—"}
+                                            <Fragment key={subject.classSubjectId ?? subject.name}>
+                                                <tr className="data-table__row">
+                                                    <td className="data-table__td">
+                                                        <span className="data-table__value">{subject.name}</span>
+                                                        <span className="data-table__sub">{subject.code}</span>
                                                     </td>
+                                                    {yearQuarters.map((_quarter, index) => (
+                                                        <td key={index} className="data-table__td data-table__td--center">
+                                                            {subject.quarters[index] ?? "—"}
+                                                        </td>
+                                                    ))}
+                                                    <td className="data-table__td data-table__td--center data-table__td--primary">
+                                                        {subject.final ?? "—"}
+                                                    </td>
+                                                    <td className="data-table__td data-table__td--center">
+                                                        {subject.remarks ? (
+                                                            <span
+                                                                className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${
+                                                                    subject.remarks === "Passed"
+                                                                        ? "student-prospectus__grade-passed"
+                                                                        : "student-prospectus__grade-failed"
+                                                                }`}
+                                                            >
+                                                                {subject.remarks}
+                                                            </span>
+                                                        ) : (
+                                                            <span className="text-xs text-neutral-400">No grade</span>
+                                                        )}
+                                                    </td>
+                                                </tr>
+                                                {(subject.componentBreakdown ?? []).map((comp) => (
+                                                    <tr
+                                                        key={`${subject.classSubjectId ?? subject.name}-${comp.componentId}`}
+                                                        className="data-table__row bg-[var(--surface-bg,#f4f6f5)]/70"
+                                                    >
+                                                        <td className="data-table__td data-table__td--muted">
+                                                            <span className="inline-flex flex-wrap items-center gap-1.5 pl-4 text-xs font-medium text-neutral-700">
+                                                                <span>└ {comp.name}</span>
+                                                                {comp.weight !== null && (
+                                                                    <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-neutral-500 border border-[var(--border-subtle,#e4e9e6)]">
+                                                                        {comp.weight}%
+                                                                    </span>
+                                                                )}
+                                                            </span>
+                                                            <span className="data-table__sub pl-4 text-[11px]">{comp.code}</span>
+                                                        </td>
+                                                        {yearQuarters.map((_quarter, index) => (
+                                                            <td key={index} className="data-table__td data-table__td--center data-table__td--muted text-xs tabular-nums">
+                                                                {comp.grades[index] ?? "—"}
+                                                            </td>
+                                                        ))}
+                                                        <td className="data-table__td data-table__td--center data-table__td--muted text-xs font-semibold tabular-nums">
+                                                            {comp.final ?? "—"}
+                                                        </td>
+                                                        <td className="data-table__td data-table__td--center data-table__td--muted text-xs">
+                                                            {comp.remarks ?? "—"}
+                                                        </td>
+                                                    </tr>
                                                 ))}
-                                                <td className="data-table__td data-table__td--center data-table__td--primary">
-                                                    {subject.final ?? "—"}
-                                                </td>
-                                                <td className="data-table__td data-table__td--center">
-                                                    {subject.remarks ? (
-                                                        <span
-                                                            className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${
-                                                                subject.remarks === "Passed"
-                                                                    ? "student-prospectus__grade-passed"
-                                                                    : "student-prospectus__grade-failed"
-                                                            }`}
-                                                        >
-                                                            {subject.remarks}
-                                                        </span>
-                                                    ) : (
-                                                        <span className="text-xs text-neutral-400">No grade</span>
-                                                    )}
-                                                </td>
-                                            </tr>
+                                            </Fragment>
                                         ))}
                                         <tr className="student-prospectus__grade-general data-table__row">
                                             <td className="data-table__td" colSpan={yearQuarters.length + 1}>

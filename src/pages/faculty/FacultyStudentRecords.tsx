@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {
     FiBookOpen,
     FiCheckCircle,
@@ -498,6 +498,7 @@ export default function FacultyStudentRecords() {
                                         {subjectRecords.students.map((student) => {
                                             const isSubmitted = student.status === "submitted" || student.isFrozen;
                                             const isBusy = submittingSubjectEnrollmentId === student.enrollmentId;
+                                            const componentRows = student.componentGrades ?? [];
                                             const initials = student.fullname
                                                 .split(" ")
                                                 .filter(Boolean)
@@ -506,142 +507,188 @@ export default function FacultyStudentRecords() {
                                                 .join("");
 
                                             return (
-                                                <tr
-                                                    key={student.enrollmentId}
-                                                    className="transition-colors hover:bg-slate-50/80 dark:hover:bg-slate-800/30"
-                                                >
-                                                    {/* Student cell */}
-                                                    <td className="px-5 py-3.5">
-                                                        <div className="flex items-center gap-2.5">
-                                                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
-                                                                {initials}
-                                                            </span>
-                                                            <div className="min-w-0">
-                                                                <div className="truncate font-bold text-slate-900 dark:text-white">
-                                                                    {student.fullname}
-                                                                </div>
-                                                                <div className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
-                                                                    LRN: {student.studentLrn} &middot; {student.studentSex}
+                                                <Fragment key={student.enrollmentId}>
+                                                    <tr
+                                                        className="transition-colors hover:bg-slate-50/80 dark:hover:bg-slate-800/30"
+                                                    >
+                                                        {/* Student cell */}
+                                                        <td className="px-5 py-3.5">
+                                                            <div className="flex items-center gap-2.5">
+                                                                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-xs font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+                                                                    {initials}
+                                                                </span>
+                                                                <div className="min-w-0">
+                                                                    <div className="truncate font-bold text-slate-900 dark:text-white">
+                                                                        {student.fullname}
+                                                                    </div>
+                                                                    <div className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                                                                        LRN: {student.studentLrn} &middot; {student.studentSex}
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                    </td>
+                                                        </td>
 
-                                                    {/* Written work */}
-                                                    <td className="px-3 py-3.5 text-center font-mono text-slate-700 dark:text-slate-300">
-                                                        {student.writtenWorkScore !== null ? formatGrade(student.writtenWorkScore) : "—"}
-                                                    </td>
+                                                        {/* Written work */}
+                                                        <td className="px-3 py-3.5 text-center font-mono text-slate-700 dark:text-slate-300">
+                                                            {student.writtenWorkScore !== null ? formatGrade(student.writtenWorkScore) : "—"}
+                                                        </td>
 
-                                                    {/* Performance task */}
-                                                    <td className="px-3 py-3.5 text-center font-mono text-slate-700 dark:text-slate-300">
-                                                        {student.performanceTaskScore !== null ? formatGrade(student.performanceTaskScore) : "—"}
-                                                    </td>
+                                                        {/* Performance task */}
+                                                        <td className="px-3 py-3.5 text-center font-mono text-slate-700 dark:text-slate-300">
+                                                            {student.performanceTaskScore !== null ? formatGrade(student.performanceTaskScore) : "—"}
+                                                        </td>
 
-                                                    {/* Quarterly exam */}
-                                                    <td className="px-3 py-3.5 text-center font-mono text-slate-700 dark:text-slate-300">
-                                                        {student.quarterlyAssessmentScore !== null ? formatGrade(student.quarterlyAssessmentScore) : "—"}
-                                                    </td>
+                                                        {/* Quarterly exam */}
+                                                        <td className="px-3 py-3.5 text-center font-mono text-slate-700 dark:text-slate-300">
+                                                            {student.quarterlyAssessmentScore !== null ? formatGrade(student.quarterlyAssessmentScore) : "—"}
+                                                        </td>
 
-                                                    {/* Attendance */}
-                                                    <td className="px-3 py-3.5 text-center">
-                                                        <span className="inline-flex flex-col items-center">
-                                                            <span className="font-mono text-slate-800 dark:text-slate-200">
-                                                                {student.attendancePresentDays} / {student.attendanceTotalDays} days
+                                                        {/* Attendance */}
+                                                        <td className="px-3 py-3.5 text-center">
+                                                            <span className="inline-flex flex-col items-center">
+                                                                <span className="font-mono text-slate-800 dark:text-slate-200">
+                                                                    {student.attendancePresentDays} / {student.attendanceTotalDays} days
+                                                                </span>
+                                                                {student.attendanceRate !== null && (
+                                                                    <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                                                                        ({student.attendanceRate}%)
+                                                                    </span>
+                                                                )}
                                                             </span>
-                                                            {student.attendanceRate !== null && (
-                                                                <span className="text-[10px] text-slate-500 dark:text-slate-400">
-                                                                    ({student.attendanceRate}%)
+                                                        </td>
+
+                                                        {/* Quarter Grade */}
+                                                        <td className="px-4 py-3.5 text-center">
+                                                            <span
+                                                                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono text-xs font-bold ${isSubmitted
+                                                                    ? "bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200"
+                                                                    : student.quarterGrade !== null
+                                                                        ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                                                                        : "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
+                                                                    }`}
+                                                            >
+                                                                {isSubmitted && <FiLock className="h-3 w-3 text-slate-400" aria-hidden="true" />}
+                                                                {formatGrade(student.quarterGrade)}
+                                                            </span>
+                                                        </td>
+
+                                                        {/* Status */}
+                                                        <td className="px-4 py-3.5 text-center">
+                                                            {student.hasActiveAmendment && student.activePermissionId ? (
+                                                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                                                    <FiUnlock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                                                                    {student.amendmentStatus === "in_progress" ? "In Progress" : "Authorized"}
+                                                                </span>
+                                                            ) : student.amendmentStatus === "pending" ? (
+                                                                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                                                    <FiClock className="h-3 w-3 text-amber-600 dark:text-amber-400" />
+                                                                    Pending Review
+                                                                </span>
+                                                            ) : isSubmitted ? (
+                                                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                                                    <FiCheckCircle className="h-3 w-3" />
+                                                                    Submitted
+                                                                </span>
+                                                            ) : (
+                                                                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                                                    <FiClock className="h-3 w-3" />
+                                                                    Pending
                                                                 </span>
                                                             )}
-                                                        </span>
-                                                    </td>
+                                                        </td>
 
-                                                    {/* Quarter Grade */}
-                                                    <td className="px-4 py-3.5 text-center">
-                                                        <span
-                                                            className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono text-xs font-bold ${isSubmitted
-                                                                ? "bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200"
-                                                                : student.quarterGrade !== null
-                                                                    ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
-                                                                    : "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
-                                                                }`}
-                                                        >
-                                                            {isSubmitted && <FiLock className="h-3 w-3 text-slate-400" aria-hidden="true" />}
-                                                            {formatGrade(student.quarterGrade)}
-                                                        </span>
-                                                    </td>
-
-                                                    {/* Status */}
-                                                    <td className="px-4 py-3.5 text-center">
-                                                        {student.hasActiveAmendment && student.activePermissionId ? (
-                                                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                                                                <FiUnlock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-                                                                {student.amendmentStatus === "in_progress" ? "In Progress" : "Authorized"}
-                                                            </span>
-                                                        ) : student.amendmentStatus === "pending" ? (
-                                                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                                                                <FiClock className="h-3 w-3 text-amber-600 dark:text-amber-400" />
-                                                                Pending Review
-                                                            </span>
-                                                        ) : isSubmitted ? (
-                                                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                                                                <FiCheckCircle className="h-3 w-3" />
-                                                                Submitted
-                                                            </span>
-                                                        ) : (
-                                                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                                                                <FiClock className="h-3 w-3" />
-                                                                Pending
-                                                            </span>
-                                                        )}
-                                                    </td>
-
-                                                    {/* Actions */}
-                                                    <td className="px-5 py-3.5 text-right whitespace-nowrap">
-                                                        {isSubmitted ? (
-                                                            student.hasActiveAmendment && student.activePermissionId ? (
-                                                                <button
-                                                                    type="button"
-                                                                    disabled={submissionsLocked}
-                                                                    onClick={() => setActiveAmendStudent(student)}
-                                                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 transition hover:bg-emerald-100 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
-                                                                >
-                                                                    <FiEdit3 className="h-3.5 w-3.5 text-emerald-600" />
-                                                                    Amend Record
-                                                                </button>
-                                                            ) : student.amendmentStatus === "pending" ? (
-                                                                <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
-                                                                    <FiClock className="h-3.5 w-3.5" />
-                                                                    Request Pending
-                                                                </span>
+                                                        {/* Actions */}
+                                                        <td className="px-5 py-3.5 text-right whitespace-nowrap">
+                                                            {isSubmitted ? (
+                                                                student.hasActiveAmendment && student.activePermissionId ? (
+                                                                    <button
+                                                                        type="button"
+                                                                        disabled={submissionsLocked}
+                                                                        onClick={() => setActiveAmendStudent(student)}
+                                                                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 transition hover:bg-emerald-100 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+                                                                    >
+                                                                        <FiEdit3 className="h-3.5 w-3.5 text-emerald-600" />
+                                                                        Amend Record
+                                                                    </button>
+                                                                ) : student.amendmentStatus === "pending" ? (
+                                                                    <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
+                                                                        <FiClock className="h-3.5 w-3.5" />
+                                                                        Request Pending
+                                                                    </span>
+                                                                ) : (
+                                                                    <button
+                                                                        type="button"
+                                                                        disabled={submissionsLocked}
+                                                                        onClick={() => setAmendmentSubjectStudent(student)}
+                                                                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                                                                    >
+                                                                        <FiEdit3 className="h-3.5 w-3.5" />
+                                                                        Request Amendment
+                                                                    </button>
+                                                                )
                                                             ) : (
                                                                 <button
                                                                     type="button"
-                                                                    disabled={submissionsLocked}
-                                                                    onClick={() => setAmendmentSubjectStudent(student)}
-                                                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                                                                    disabled={isBusy || submissionsLocked || student.quarterGrade === null}
+                                                                    onClick={() => handleSubmitOneSubject(student)}
+                                                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--primary,#0d432b)] px-2.5 py-1 text-[11px] font-bold text-white shadow-sm transition hover:bg-[var(--primary-hover,#093220)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
                                                                 >
-                                                                    <FiEdit3 className="h-3.5 w-3.5" />
-                                                                    Request Amendment
+                                                                    {isBusy ? (
+                                                                        <FiRefreshCw className="h-3.5 w-3.5 animate-spin" />
+                                                                    ) : (
+                                                                        <FiSend className="h-3.5 w-3.5" />
+                                                                    )}
+                                                                    Submit
                                                                 </button>
-                                                            )
-                                                        ) : (
-                                                            <button
-                                                                type="button"
-                                                                disabled={isBusy || submissionsLocked || student.quarterGrade === null}
-                                                                onClick={() => handleSubmitOneSubject(student)}
-                                                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--primary,#0d432b)] px-2.5 py-1 text-[11px] font-bold text-white shadow-sm transition hover:bg-[var(--primary-hover,#093220)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
-                                                            >
-                                                                {isBusy ? (
-                                                                    <FiRefreshCw className="h-3.5 w-3.5 animate-spin" />
-                                                                ) : (
-                                                                    <FiSend className="h-3.5 w-3.5" />
-                                                                )}
-                                                                Submit
-                                                            </button>
-                                                        )}
-                                                    </td>
-                                                </tr>
+                                                            )}
+                                                        </td>
+                                                    </tr>
+                                                    {componentRows.map((comp) => (
+                                                        <tr
+                                                            key={`${student.enrollmentId}-comp-${comp.componentId}`}
+                                                            className="bg-[var(--surface-bg,#f4f6f5)]/80 text-[11px] text-slate-600 dark:bg-slate-800/35 dark:text-slate-300"
+                                                        >
+                                                            <td className="py-2 pl-12 pr-5">
+                                                                <span className="inline-flex flex-wrap items-center gap-1.5 font-medium text-slate-700 dark:text-slate-200">
+                                                                    <span>└ {comp.componentName}</span>
+                                                                    {comp.weight !== null && (
+                                                                        <span className="rounded border border-[var(--border-subtle,#e4e9e6)] bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+                                                                            {comp.weight}%
+                                                                        </span>
+                                                                    )}
+                                                                </span>
+                                                                <span className="ml-2 font-mono text-[10px] text-slate-400">
+                                                                    {comp.componentCode}
+                                                                </span>
+                                                            </td>
+                                                            <td className="px-3 py-2 text-center font-mono text-slate-500">
+                                                                {comp.writtenWorkScore !== null && comp.writtenWorkScore !== undefined
+                                                                    ? formatGrade(comp.writtenWorkScore)
+                                                                    : "—"}
+                                                            </td>
+                                                            <td className="px-3 py-2 text-center font-mono text-slate-500">
+                                                                {comp.performanceTaskScore !== null && comp.performanceTaskScore !== undefined
+                                                                    ? formatGrade(comp.performanceTaskScore)
+                                                                    : "—"}
+                                                            </td>
+                                                            <td className="px-3 py-2 text-center font-mono text-slate-500">
+                                                                {comp.quarterlyAssessmentScore !== null && comp.quarterlyAssessmentScore !== undefined
+                                                                    ? formatGrade(comp.quarterlyAssessmentScore)
+                                                                    : "—"}
+                                                            </td>
+                                                            <td className="px-3 py-2 text-center text-slate-400">—</td>
+                                                            <td className="px-4 py-2 text-center">
+                                                                <span className="inline-flex rounded bg-white/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700 border border-[var(--border-subtle,#e4e9e6)] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                                                                    {formatGrade(comp.quarterGrade)}
+                                                                </span>
+                                                            </td>
+                                                            <td className="px-4 py-2 text-center text-[10px] text-slate-400">
+                                                                Component
+                                                            </td>
+                                                            <td className="px-5 py-2" />
+                                                        </tr>
+                                                    ))}
+                                                </Fragment>
                                             );
                                         })}
                                     </tbody>
@@ -756,12 +803,32 @@ export default function FacultyStudentRecords() {
                                                         );
                                                     }
                                                     const isFrozen = subjectGrade.source === "frozen";
+                                                    const compList = subjectGrade.components ?? [];
                                                     return (
                                                         <td key={subject.subjectId} className="faculty-records__grade-cell faculty-records__desktop-cell">
-                                                            <span className={`faculty-records__grade faculty-records__grade--${isFrozen ? "frozen" : subjectGrade.grade !== null ? "live" : "missing"}`}>
-                                                                {isFrozen && <FiLock className="faculty-records__grade-lock" aria-hidden="true" />}
-                                                                {formatGrade(subjectGrade.grade)}
-                                                            </span>
+                                                            <div className="inline-flex flex-col items-center gap-1">
+                                                                <span className={`faculty-records__grade faculty-records__grade--${isFrozen ? "frozen" : subjectGrade.grade !== null ? "live" : "missing"}`}>
+                                                                    {isFrozen && <FiLock className="faculty-records__grade-lock" aria-hidden="true" />}
+                                                                    {formatGrade(subjectGrade.grade)}
+                                                                </span>
+                                                                {compList.length > 0 && (
+                                                                    <div
+                                                                        className="flex flex-wrap justify-center gap-1"
+                                                                        title={compList
+                                                                            .map((c) => `${c.componentName}${c.weight !== null ? ` (${c.weight}%)` : ""}: ${formatGrade(c.quarterGrade)}`)
+                                                                            .join(" · ")}
+                                                                    >
+                                                                        {compList.map((c) => (
+                                                                            <span
+                                                                                key={c.componentId}
+                                                                                className="rounded bg-[var(--surface-subtle)] px-1 py-0.5 font-mono text-[9px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                                                                            >
+                                                                                {(c.componentCode.split("-").pop() ?? c.componentName.slice(0, 3)).toUpperCase()}: {formatGrade(c.quarterGrade)}
+                                                                            </span>
+                                                                        ))}
+                                                                    </div>
+                                                                )}
+                                                            </div>
                                                         </td>
                                                     );
                                                 })}
@@ -909,13 +976,31 @@ export default function FacultyStudentRecords() {
                                 <tbody>
                                     {adviserRecords.subjects.map((s) => {
                                         const grade = reviewingAdviserStudent.subjects.find((sg) => sg.subjectId === s.subjectId);
+                                        const compList = grade?.components ?? [];
                                         return (
-                                            <tr key={s.subjectId}>
-                                                <td className="py-2">{s.subjectName}</td>
-                                                <td className="py-2 text-right font-mono font-bold">
-                                                    {grade?.grade !== null ? formatGrade(grade?.grade) : "Missing"}
-                                                </td>
-                                            </tr>
+                                            <Fragment key={s.subjectId}>
+                                                <tr>
+                                                    <td className={`py-2 ${compList.length > 0 ? "font-semibold" : ""}`}>{s.subjectName}</td>
+                                                    <td className="py-2 text-right font-mono font-bold">
+                                                        {grade?.grade !== null && grade?.grade !== undefined ? formatGrade(grade.grade) : "Missing"}
+                                                    </td>
+                                                </tr>
+                                                {compList.map((comp) => (
+                                                    <tr key={`${s.subjectId}-${comp.componentId}`} className="bg-[var(--surface-bg,#f4f6f5)]/70 text-[11px] text-slate-600">
+                                                        <td className="py-1.5 pl-4">
+                                                            <span>└ {comp.componentName}</span>
+                                                            {comp.weight !== null && (
+                                                                <span className="ml-1.5 rounded bg-white px-1 py-0.5 text-[10px] font-semibold text-slate-500 border border-[var(--border-subtle,#e4e9e6)]">
+                                                                    {comp.weight}%
+                                                                </span>
+                                                            )}
+                                                        </td>
+                                                        <td className="py-1.5 text-right font-mono font-semibold text-slate-700">
+                                                            {formatGrade(comp.quarterGrade)}
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </Fragment>
                                         );
                                     })}
                                 </tbody>

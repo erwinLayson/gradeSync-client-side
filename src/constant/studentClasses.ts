@@ -5,6 +5,7 @@ export type AssessmentType = "written_work" | "performance_task" | "quarterly_as
 
 export interface AssessmentActivity {
     id: number;
+    componentId?: number | null;
     quarter: number;
     type: AssessmentType;
     title: string;
@@ -39,6 +40,7 @@ export interface ComponentBreakdown {
     weight: number | null;
     grades: (number | null)[];
     final: number | null;
+    remarks?: "Passed" | "Failed" | null;
 }
 
 export interface SubjectGrade {

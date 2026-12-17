@@ -1,8 +1,9 @@
 import { FiBookOpen, FiCheckCircle, FiCalendar, FiX } from "react-icons/fi";
-import { useState, useEffect, useId } from "react";
+import { Fragment, useState, useEffect, useId } from "react";
 
 import { ModalDialog } from "../../components/ModalDialog";
 import { getAPICall } from "../../api/api";
+import type { ComponentBreakdown } from "../../constant/studentClasses";
 
 interface PastGradesModalProps {
     studentId: number;
@@ -163,47 +164,79 @@ export default function StudentPastGradesModal({
                                                     const final = subject.final;
                                                     const isPassed = typeof final === "number" && final >= 75;
                                                     const isFailed = typeof final === "number" && final < 75;
+                                                    const hasComponents = (subject.componentBreakdown?.length ?? 0) > 0;
 
                                                     return (
-                                                        <tr key={subject.code} className="even:bg-[var(--surface-tint)]">
-                                                            <td className="px-2 py-2 font-medium">{subject.name}</td>
-                                                            <td className="px-2 py-2 text-neutral-600">{subject.code}</td>
-                                                            {quarterNumbers.map((qNum, idx) => {
-                                                                const q = subject.quarters[idx] ?? null;
-                                                                return (
-                                                                    <td
-                                                                        key={qNum}
-                                                                        className="px-2 py-2 text-center tabular-nums"
-                                                                    >
-                                                                        {q === null ? "—" : q.toFixed(2)}
-                                                                    </td>
-                                                                );
-                                                            })}
-                                                            <td className="px-2 py-2">
-                                                                {final === null ? (
-                                                                    <span className="text-neutral-400">—</span>
-                                                                ) : (
-                                                                    <span
-                                                                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold tabular-nums ${
-                                                                            isPassed
-                                                                                ? "bg-green-100 text-green-800"
-                                                                                : isFailed
-                                                                                    ? "bg-red-100 text-red-800"
-                                                                                    : "bg-neutral-100 text-neutral-800"
-                                                                        }`}
-                                                                    >
-                                                                        {typeof final === "number" ? (
-                                                                            <>
-                                                                                {final.toFixed(2)}
-                                                                                {isPassed ? <FiCheckCircle aria-hidden="true" /> : isFailed ? <FiX aria-hidden="true" /> : null}
-                                                                            </>
-                                                                        ) : (
-                                                                            final
+                                                        <Fragment key={subject.code}>
+                                                            <tr className="even:bg-[var(--surface-tint)]">
+                                                                <td className={`px-2 py-2 ${hasComponents ? "font-semibold" : "font-medium"}`}>
+                                                                    {subject.name}
+                                                                </td>
+                                                                <td className="px-2 py-2 text-neutral-600">{subject.code}</td>
+                                                                {quarterNumbers.map((qNum, idx) => {
+                                                                    const q = subject.quarters[idx] ?? null;
+                                                                    return (
+                                                                        <td
+                                                                            key={qNum}
+                                                                            className={`px-2 py-2 text-center tabular-nums ${hasComponents ? "font-semibold" : ""}`}
+                                                                        >
+                                                                            {q === null ? "—" : q.toFixed(2)}
+                                                                        </td>
+                                                                    );
+                                                                })}
+                                                                <td className="px-2 py-2">
+                                                                    {final === null ? (
+                                                                        <span className="text-neutral-400">—</span>
+                                                                    ) : (
+                                                                        <span
+                                                                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold tabular-nums ${
+                                                                                isPassed
+                                                                                    ? "bg-green-100 text-green-800"
+                                                                                    : isFailed
+                                                                                        ? "bg-red-100 text-red-800"
+                                                                                        : "bg-neutral-100 text-neutral-800"
+                                                                            }`}
+                                                                        >
+                                                                            {typeof final === "number" ? (
+                                                                                <>
+                                                                                    {final.toFixed(2)}
+                                                                                    {isPassed ? <FiCheckCircle aria-hidden="true" /> : isFailed ? <FiX aria-hidden="true" /> : null}
+                                                                                </>
+                                                                            ) : (
+                                                                                final
+                                                                            )}
+                                                                        </span>
+                                                                    )}
+                                                                </td>
+                                                            </tr>
+                                                            {(subject.componentBreakdown ?? []).map((comp) => (
+                                                                <tr
+                                                                    key={`${subject.code}-${comp.componentId}`}
+                                                                    className="bg-[var(--surface-bg,#f4f6f5)]/70 text-[11px] text-neutral-600"
+                                                                >
+                                                                    <td className="py-1.5 pl-5 pr-2">
+                                                                        <span>└ {comp.name}</span>
+                                                                        {comp.weight !== null && (
+                                                                            <span className="ml-1.5 rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-neutral-500 border border-[var(--border-subtle,#e4e9e6)]">
+                                                                                {comp.weight}%
+                                                                            </span>
                                                                         )}
-                                                                    </span>
-                                                                )}
-                                                            </td>
-                                                        </tr>
+                                                                    </td>
+                                                                    <td className="px-2 py-1.5 text-neutral-500">{comp.code}</td>
+                                                                    {quarterNumbers.map((qNum, idx) => {
+                                                                        const q = comp.grades[idx] ?? null;
+                                                                        return (
+                                                                            <td key={qNum} className="px-2 py-1.5 text-center tabular-nums">
+                                                                                {q === null ? "—" : q.toFixed(2)}
+                                                                            </td>
+                                                                        );
+                                                                    })}
+                                                                    <td className="px-2 py-1.5 font-medium tabular-nums text-neutral-700">
+                                                                        {typeof comp.final === "number" ? comp.final.toFixed(2) : "—"}
+                                                                    </td>
+                                                                </tr>
+                                                            ))}
+                                                        </Fragment>
                                                     );
                                                 })}
                                             </tbody>
@@ -267,4 +300,5 @@ export interface PastSubject {
     quarters: (number | null)[];
     final: number | null;
     remarks: string | null;
+    componentBreakdown?: ComponentBreakdown[];
 }

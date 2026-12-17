@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import {
     FiAlertTriangle,
     FiBookOpen,
@@ -916,38 +916,64 @@ export default function RegisterStudentRecords() {
                                             <tbody>
                                                 {subjectDrilldown.data.students.map((student) => {
                                                     const isSubmitted = student.status === "submitted" || Boolean(student.isFrozen);
+                                                    const componentRows = student.componentGrades ?? [];
                                                     return (
-                                                        <tr key={student.enrollmentId} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                                                            <td className="px-4 py-2.5">
-                                                                <div className="min-w-0">
-                                                                    <p className="truncate text-[0.8125rem] font-bold text-slate-900 dark:text-white">
-                                                                        {student.fullname}
-                                                                    </p>
-                                                                    <p className="font-mono text-[0.6875rem] text-slate-500">
-                                                                        LRN {student.studentLrn} · {student.studentSex}
-                                                                    </p>
-                                                                </div>
-                                                            </td>
-                                                            <td className="px-3 py-2.5 text-center font-mono font-bold text-slate-800 dark:text-slate-200">
-                                                                {student.quarterGrade !== null ? student.quarterGrade.toFixed(2) : "—"}
-                                                            </td>
-                                                            <td className="px-4 py-2.5">
-                                                                {isSubmitted ? (
-                                                                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[0.6875rem] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                                                                        <FiCheckCircle className="h-3 w-3" aria-hidden="true" />
-                                                                        Submitted
-                                                                    </span>
-                                                                ) : (
-                                                                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[0.6875rem] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                                                                        <FiClock className="h-3 w-3" aria-hidden="true" />
-                                                                        Pending
-                                                                    </span>
-                                                                )}
-                                                            </td>
-                                                            <td className="px-4 py-2.5 text-[0.75rem] text-slate-500 dark:text-slate-400">
-                                                                {formatSubmittedAt(student.submittedAt) ?? "—"}
-                                                            </td>
-                                                        </tr>
+                                                        <Fragment key={student.enrollmentId}>
+                                                            <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                                                                <td className="px-4 py-2.5">
+                                                                    <div className="min-w-0">
+                                                                        <p className="truncate text-[0.8125rem] font-bold text-slate-900 dark:text-white">
+                                                                            {student.fullname}
+                                                                        </p>
+                                                                        <p className="font-mono text-[0.6875rem] text-slate-500">
+                                                                            LRN {student.studentLrn} · {student.studentSex}
+                                                                        </p>
+                                                                    </div>
+                                                                </td>
+                                                                <td className="px-3 py-2.5 text-center font-mono font-bold text-slate-800 dark:text-slate-200">
+                                                                    {student.quarterGrade !== null ? student.quarterGrade.toFixed(2) : "—"}
+                                                                </td>
+                                                                <td className="px-4 py-2.5">
+                                                                    {isSubmitted ? (
+                                                                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[0.6875rem] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                                                            <FiCheckCircle className="h-3 w-3" aria-hidden="true" />
+                                                                            Submitted
+                                                                        </span>
+                                                                    ) : (
+                                                                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[0.6875rem] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                                                            <FiClock className="h-3 w-3" aria-hidden="true" />
+                                                                            Pending
+                                                                        </span>
+                                                                    )}
+                                                                </td>
+                                                                <td className="px-4 py-2.5 text-[0.75rem] text-slate-500 dark:text-slate-400">
+                                                                    {formatSubmittedAt(student.submittedAt) ?? "—"}
+                                                                </td>
+                                                            </tr>
+                                                            {componentRows.map((comp) => (
+                                                                <tr
+                                                                    key={`${student.enrollmentId}-comp-${comp.componentId}`}
+                                                                    className="bg-[var(--surface-bg,#f4f6f5)]/80 text-xs text-slate-600 dark:bg-slate-800/35 dark:text-slate-300"
+                                                                >
+                                                                    <td className="py-1.5 pl-8 pr-4">
+                                                                        <span className="inline-flex flex-wrap items-center gap-1.5 font-medium">
+                                                                            <span>└ {comp.componentName}</span>
+                                                                            {comp.weight !== null && (
+                                                                                <span className="rounded border border-[var(--border-subtle,#e4e9e6)] bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+                                                                                    {comp.weight}%
+                                                                                </span>
+                                                                            )}
+                                                                        </span>
+                                                                        <span className="ml-2 font-mono text-[10px] text-slate-400">{comp.componentCode}</span>
+                                                                    </td>
+                                                                    <td className="px-3 py-1.5 text-center font-mono text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                                                        {comp.quarterGrade !== null ? comp.quarterGrade.toFixed(2) : "—"}
+                                                                    </td>
+                                                                    <td className="px-4 py-1.5 text-[10px] text-slate-400">Component</td>
+                                                                    <td className="px-4 py-1.5" />
+                                                                </tr>
+                                                            ))}
+                                                        </Fragment>
                                                     );
                                                 })}
                                             </tbody>
