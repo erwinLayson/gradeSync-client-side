@@ -45,6 +45,8 @@
 
   /* ===== Functional Borders & Focus ===== */
   --neutral-border: #E5E7EB;
+  --border-control: #C5D0C9;
+  --border-control-hover: #8E9E94;
   --border-on-dark: rgba(255, 255, 255, 0.12);
   --focus-ring: 0 0 0 2px var(--primary);
 
@@ -98,9 +100,38 @@ body {
 }
 
 /* Global accessible keyboard focus indicator across borderless controls */
-:where(button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+:where(button, a[href], input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--primary);
+  }
+
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="date"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
 }
 
 /* Preserve structural clarity for Windows Forced Colors / High Contrast mode */
@@ -152,6 +183,8 @@ body {
 
   --border-subtle: #e4e9e6;
   --border-strong: #cfd7d2;
+  --border-control: #c2cdc6;
+  --border-control-hover: #8a9b90;
 
   --success: #15803d;
   --success-bg: #eaf4ee;
@@ -202,7 +235,17 @@ body {
       background-color 140ms ease,
       border-color 140ms ease,
       color 140ms ease,
-      box-shadow 140ms ease;
+      box-shadow 140ms ease,
+      transform 100ms ease;
+  }
+
+  .gs-btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .gs-btn:focus-visible {
+    outline: 2px solid var(--primary, #0d432b);
+    outline-offset: 2px;
   }
 
   .gs-btn:disabled {
@@ -233,22 +276,24 @@ body {
 
   .gs-btn--secondary {
     background: var(--surface-subtle, #eef2ef);
+    border-color: var(--border-control, #c2cdc6);
     color: var(--text-dark, #17211d);
   }
 
   .gs-btn--secondary:hover:not(:disabled) {
     background: var(--surface-subtle-hover, #e4e9e6);
+    border-color: var(--border-control-hover, #8a9b90);
   }
 
   .gs-btn--outline {
     background: var(--surface-white, #ffffff);
-    border-color: var(--border-subtle, #e4e9e6);
+    border-color: var(--border-control, #c2cdc6);
     color: var(--text-dark, #17211d);
   }
 
   .gs-btn--outline:hover:not(:disabled) {
     background: var(--surface-tint, #f8faf9);
-    border-color: var(--border-strong, #cfd7d2);
+    border-color: var(--border-control-hover, #8a9b90);
   }
 
   .gs-btn--ghost {
@@ -258,6 +303,7 @@ body {
 
   .gs-btn--ghost:hover:not(:disabled) {
     background: var(--surface-subtle, #eef2ef);
+    border-color: var(--border-subtle, #e4e9e6);
     color: var(--text-dark, #17211d);
   }
 
@@ -346,7 +392,7 @@ body {
     min-height: 2.375rem;
     padding: 0.5rem 0.75rem;
     border-radius: var(--radius-sm, 6px);
-    border: 1px solid var(--border-subtle, #e4e9e6);
+    border: 1px solid var(--border-control, #c2cdc6);
     background: var(--surface-white, #ffffff);
     color: var(--text-dark, #17211d);
     font-family: var(--font-sans);
@@ -363,7 +409,7 @@ body {
   .gs-input:hover:not(:disabled),
   .gs-textarea:hover:not(:disabled),
   .gs-select:hover:not(:disabled) {
-    border-color: var(--border-strong, #cfd7d2);
+    border-color: var(--border-control-hover, #8a9b90);
   }
 
   .gs-input:focus-visible,
@@ -371,14 +417,16 @@ body {
   .gs-select:focus-visible {
     outline: none;
     border-color: var(--primary, #0d432b);
-    box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
+    box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.14);
   }
 
   .gs-input:disabled,
   .gs-textarea:disabled,
   .gs-select:disabled {
-    background: var(--surface-tint, #f8faf9);
+    background: var(--surface-subtle, #eef2ef);
+    border-color: var(--border-subtle, #e4e9e6);
     color: var(--text-muted, #68736d);
+    opacity: 0.72;
     cursor: not-allowed;
   }
 

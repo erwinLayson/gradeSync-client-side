@@ -176,8 +176,9 @@ export default function FacultySettings() {
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         {/* First Name */}
                         <div className="flex flex-col gap-1.5">
-                            <label className="text-sm font-semibold">First Name</label>
+                            <label htmlFor="fs-firstname" className="text-sm font-semibold">First Name</label>
                             <input
+                                id="fs-firstname"
                                 type="text"
                                 value={profile?.firstname ?? ""}
                                 onChange={(e) => handleProfileChange("firstname", e.target.value)}
@@ -187,8 +188,9 @@ export default function FacultySettings() {
 
                         {/* Middle Name */}
                         <div className="flex flex-col gap-1.5">
-                            <label className="text-sm font-semibold">Middle Name</label>
+                            <label htmlFor="fs-middlename" className="text-sm font-semibold">Middle Name</label>
                             <input
+                                id="fs-middlename"
                                 type="text"
                                 value={profile?.middlename ?? ""}
                                 onChange={(e) => handleProfileChange("middlename", e.target.value)}
@@ -198,8 +200,9 @@ export default function FacultySettings() {
 
                         {/* Last Name */}
                         <div className="flex flex-col gap-1.5">
-                            <label className="text-sm font-semibold">Last Name</label>
+                            <label htmlFor="fs-lastname" className="text-sm font-semibold">Last Name</label>
                             <input
+                                id="fs-lastname"
                                 type="text"
                                 value={profile?.lastname ?? ""}
                                 onChange={(e) => handleProfileChange("lastname", e.target.value)}
@@ -209,8 +212,9 @@ export default function FacultySettings() {
 
                         {/* Suffix */}
                         <div className="flex flex-col gap-1.5">
-                            <label className="text-sm font-semibold">Suffix (Optional)</label>
+                            <label htmlFor="fs-suffix" className="text-sm font-semibold">Suffix (Optional)</label>
                             <select
+                                id="fs-suffix"
                                 value={profile?.suffix ?? ""}
                                 onChange={(e) => handleProfileChange("suffix", e.target.value)}
                                 className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2.5 text-sm focus:bg-white"
@@ -227,8 +231,9 @@ export default function FacultySettings() {
 
                         {/* Email */}
                         <div className="flex flex-col gap-1.5 sm:col-span-2">
-                            <label className="text-sm font-semibold">Email</label>
+                            <label htmlFor="fs-email" className="text-sm font-semibold">Email</label>
                             <input
+                                id="fs-email"
                                 type="email"
                                 value={profile?.email ?? ""}
                                 onChange={(e) => handleProfileChange("email", e.target.value)}
@@ -242,7 +247,7 @@ export default function FacultySettings() {
                         <button
                             type="submit"
                             disabled={saving}
-                            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--primary,#0d432b)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--primary-hover,#093220)] active:scale-[0.98] disabled:opacity-50"
                         >
                             <FiSave size={16} />
                             {saving ? "Saving..." : "Save Profile"}
@@ -262,8 +267,9 @@ export default function FacultySettings() {
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                         {/* Current Password */}
                         <div className="flex flex-col gap-1.5">
-                            <label className="text-sm font-semibold">Current Password</label>
+                            <label htmlFor="fs-current-pw" className="text-sm font-semibold">Current Password</label>
                             <input
+                                id="fs-current-pw"
                                 type="password"
                                 value={passwordForm.currentPassword}
                                 onChange={(e) =>
@@ -275,8 +281,9 @@ export default function FacultySettings() {
 
                         {/* New Password */}
                         <div className="flex flex-col gap-1.5">
-                            <label className="text-sm font-semibold">New Password</label>
+                            <label htmlFor="fs-new-pw" className="text-sm font-semibold">New Password</label>
                             <input
+                                id="fs-new-pw"
                                 type="password"
                                 value={passwordForm.newPassword}
                                 onChange={(e) =>
@@ -288,8 +295,9 @@ export default function FacultySettings() {
 
                         {/* Confirm Password */}
                         <div className="flex flex-col gap-1.5">
-                            <label className="text-sm font-semibold">Confirm New Password</label>
+                            <label htmlFor="fs-confirm-pw" className="text-sm font-semibold">Confirm New Password</label>
                             <input
+                                id="fs-confirm-pw"
                                 type="password"
                                 value={passwordForm.confirmPassword}
                                 onChange={(e) =>
@@ -304,7 +312,7 @@ export default function FacultySettings() {
                         <button
                             type="submit"
                             disabled={changingPassword}
-                            className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-50"
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-700 active:scale-[0.98] disabled:opacity-50"
                         >
                             <FiSave size={16} />
                             {changingPassword ? "Changing..." : "Change Password"}

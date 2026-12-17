@@ -238,7 +238,16 @@ export default function FacultyDashboard() {
                                 <article
                                     className="faculty-dashboard__adviser-card"
                                     key={stat.classId}
+                                    role="button"
+                                    tabIndex={0}
+                                    aria-label={`View advised class ${stat.classSection}`}
                                     onClick={() => navigate("/faculty/my-class")}
+                                    onKeyDown={(e) => {
+                                        if (e.key === " " || e.key === "Enter") {
+                                            e.preventDefault();
+                                            navigate("/faculty/my-class");
+                                        }
+                                    }}
                                 >
                                     <GenderPieChart male={stat.maleCount} female={stat.femaleCount} fullWidth />
                                     <div className="faculty-dashboard__adviser-card-overlay">

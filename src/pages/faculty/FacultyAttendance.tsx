@@ -1145,7 +1145,7 @@ export default function FacultyAttendance() {
                                                 type="button"
                                                 onClick={handleDiscardChanges}
                                                 disabled={savingBulk}
-                                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50"
+                                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-[var(--surface-subtle)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                                                 title="Discard unsaved changes"
                                             >
                                                 <FiRotateCcw className="text-xs" aria-hidden="true" />
@@ -1156,9 +1156,9 @@ export default function FacultyAttendance() {
                                             type="button"
                                             onClick={handleBulkSaveAttendance}
                                             disabled={savingBulk || unsavedCount === 0 || !canEdit}
-                                            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold shadow-sm transition ${
-                                                unsavedCount > 0
-                                                    ? "bg-emerald-600 text-white hover:bg-emerald-700 active:scale-[0.98] ring-2 ring-emerald-400/50"
+                                            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold shadow-sm transition ${
+                                                unsavedCount > 0 && !savingBulk && canEdit
+                                                    ? "cursor-pointer bg-emerald-600 text-white hover:bg-emerald-700 active:scale-[0.98] ring-2 ring-emerald-400/50"
                                                     : "bg-gray-100 text-gray-400 cursor-not-allowed"
                                             }`}
                                         >
@@ -1420,6 +1420,7 @@ export default function FacultyAttendance() {
                                                                             <button
                                                                                 type="button"
                                                                                 title="Request Amendment"
+                                                                                aria-label={`Request amendment for ${formatStudentName(student)} on ${formatShortDate(date)}`}
                                                                                 onClick={() =>
                                                                                     setAmendmentTarget({
                                                                                         student,
@@ -1427,7 +1428,7 @@ export default function FacultyAttendance() {
                                                                                         currentStatus: status ?? null,
                                                                                     })
                                                                                 }
-                                                                                className="absolute -top-1 -right-1 inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-full bg-amber-100 text-amber-700 shadow-sm hover:bg-amber-200"
+                                                                                className="absolute -top-1.5 -right-1.5 inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border border-amber-300 bg-amber-100 text-amber-800 shadow-sm transition hover:bg-amber-200 active:scale-90"
                                                                             >
                                                                                 <FiEdit3 className="w-2.5 h-2.5" aria-hidden="true" />
                                                                             </button>
@@ -1491,7 +1492,7 @@ export default function FacultyAttendance() {
                                     type="button"
                                     onClick={handleDiscardChanges}
                                     disabled={savingBulk}
-                                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1 text-xs font-semibold text-gray-600 hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50"
+                                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-1 text-xs font-semibold text-gray-700 transition hover:bg-[var(--surface-subtle)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     <FiRotateCcw className="text-xs" />
                                     Discard
@@ -1500,7 +1501,7 @@ export default function FacultyAttendance() {
                                     type="button"
                                     onClick={handleBulkSaveAttendance}
                                     disabled={savingBulk || unsavedCount === 0 || !canEdit}
-                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm,6px)] bg-[var(--primary,#0d432b)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--primary-hover,#093220)] disabled:opacity-50"
+                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm,6px)] bg-[var(--primary,#0d432b)] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--primary-hover,#093220)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     <FiSave className="text-xs" />
                                     {savingBulk ? "Recording..." : `Record Attendance (${unsavedCount})`}

@@ -297,7 +297,7 @@ export default function AdminActivityAudit({ embedded = false }: AdminActivityAu
                 <div className="audit-toolbar">
                     <div className="audit-toolbar__row">
                         <div className="audit-search-input">
-                            <FiSearch />
+                            <FiSearch className="pointer-events-none" aria-hidden="true" />
                             <input
                                 type="text"
                                 placeholder="Search by description, actor, or ID…"
@@ -440,7 +440,6 @@ export default function AdminActivityAudit({ embedded = false }: AdminActivityAu
                                                 }
                                             }}
                                             tabIndex={0}
-                                            role="row"
                                             aria-label={`Audit log #${log.id}: ${log.actorName}, ${formatActionLabel(log.action)}`}
                                         >
                                             <td className="audit-td--user">

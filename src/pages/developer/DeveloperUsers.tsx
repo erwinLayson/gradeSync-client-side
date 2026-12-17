@@ -399,10 +399,10 @@ export default function DeveloperUsers() {
                             type="button"
                             onClick={() => setRoleFilter(filter.value)}
                             aria-pressed={roleFilter === filter.value}
-                            className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                            className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-semibold transition-all active:scale-[0.97] ${
                                 roleFilter === filter.value
-                                    ? "bg-[var(--primary)] text-white"
-                                    : "bg-[var(--surface-bg)] text-neutral-600 hover:bg-[var(--neutral-border)]"
+                                    ? "border-[var(--primary)] bg-[var(--primary)] text-white"
+                                    : "border-[var(--border-control,#c2cdc6)] bg-white text-neutral-700 hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle)]"
                             }`}
                         >
                             {filter.label}
@@ -499,7 +499,7 @@ export default function DeveloperUsers() {
                                                 setResetTarget(account);
                                                 setTempPassword(null);
                                             }}
-                                            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs font-semibold text-neutral-600 transition-colors hover:bg-[var(--primary-light)] hover:text-[var(--primary)] disabled:opacity-50"
+                                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-1.5 text-xs font-semibold text-neutral-700 transition-all hover:enabled:border-[var(--border-control-hover,#8a9b90)] hover:enabled:bg-[var(--primary-light)] hover:enabled:text-[var(--primary)] active:enabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                                         >
                                             <FiKey aria-hidden="true" />
                                             <span className="sr-only sm:not-sr-only">Reset password</span>
@@ -607,7 +607,7 @@ export default function DeveloperUsers() {
                                     <button
                                         type="button"
                                         onClick={() => void handleCopyPassword()}
-                                        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-2.5 py-2 text-xs font-semibold text-neutral-600 transition-colors hover:bg-[var(--primary-light)] hover:text-[var(--primary)]"
+                                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-2 text-xs font-semibold text-neutral-700 transition-all hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--primary-light)] hover:text-[var(--primary)] active:scale-[0.98]"
                                     >
                                         {copied ? <FiCheckCircle className="text-[var(--success)]" aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
                                         {copied ? "Copied" : "Copy"}

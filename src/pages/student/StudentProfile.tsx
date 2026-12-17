@@ -104,7 +104,7 @@ export default function StudentProfile() {
         }
     }
 
-    const fieldClass = "w-full rounded-lg bg-[var(--surface-subtle)] px-3 py-2.5 text-sm text-neutral-800 outline-none transition focus:bg-white focus:ring-2 focus:ring-[var(--primary)] disabled:opacity-60";
+    const fieldClass = "w-full rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-3 py-2.5 text-sm text-neutral-800 outline-none transition hover:border-[var(--border-control-hover,#8a9b90)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20 disabled:cursor-not-allowed disabled:bg-[var(--surface-subtle)] disabled:opacity-60";
 
     return (
         <PageShell className="student-profile">
@@ -280,7 +280,7 @@ export default function StudentProfile() {
                                 <button
                                     type="submit"
                                     disabled={saving}
-                                    className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2.5 text-[0.8125rem] font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--primary,#0d432b)] px-4 py-2.5 text-[0.8125rem] font-semibold text-white transition hover:bg-[var(--primary-hover,#093220)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                                 >
                                     <FiSave aria-hidden="true" />
                                     {saving ? "Saving…" : "Save Changes"}

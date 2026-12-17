@@ -845,7 +845,7 @@ export default function AdminSettings() {
                                 </button>
                                 <button
                                     type="button"
-                                    className="settings__btn rounded-lg bg-[var(--surface-subtle)] px-4 py-2 text-sm font-semibold text-[var(--text-body)] hover:bg-[var(--surface-subtle-hover)]"
+                                    className="settings__btn settings__btn--ghost rounded-lg px-4 py-2 text-sm font-semibold"
                                     onClick={() => setPendingPeriodChange(null)}
                                     disabled={numQuartersSaving}
                                 >
@@ -882,7 +882,7 @@ export default function AdminSettings() {
                                 </button>
                                 <button
                                     type="button"
-                                    className="settings__btn rounded-lg bg-[var(--surface-subtle)] px-4 py-2 text-sm font-semibold text-[var(--text-body)] hover:bg-[var(--surface-subtle-hover)]"
+                                    className="settings__btn settings__btn--ghost rounded-lg px-4 py-2 text-sm font-semibold"
                                     onClick={() => setQ4Warning(null)}
                                     disabled={numQuartersSaving}
                                 >
@@ -948,7 +948,7 @@ export default function AdminSettings() {
                             {!selectedSchoolYear?.isActive && selectedSchoolYear && (
                                 <button
                                     type="button"
-                                    className="rounded-lg bg-[var(--primary,#1b4d3e)] px-3 py-1 text-xs font-bold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                                    className="cursor-pointer rounded-lg bg-[var(--primary,#1b4d3e)] px-3 py-1.5 text-xs font-bold text-white transition hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                                     onClick={() => setConfirmActivateOpen(true)}
                                     disabled={activatingSchoolYear || academicLoading}
                                 >
@@ -973,7 +973,7 @@ export default function AdminSettings() {
                             </span>
                             <button
                                 type="button"
-                                className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-[0.75rem] font-semibold text-[var(--text-body)] hover:bg-[var(--surface-subtle-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+                                className="cursor-pointer rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-3 py-2 text-[0.75rem] font-semibold text-[var(--text-dark)] transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                                 onClick={() => {
                                     if (!selectedSchoolYear) return;
                                     if (selectedSchoolYear.status === "completed") {

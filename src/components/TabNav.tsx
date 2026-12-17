@@ -169,10 +169,10 @@ function renderTabIcon(
               if (!tab.disabled) onChange(tab.id);
             }}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`group inline-flex items-center gap-2 rounded-[var(--radius-sm,6px)] font-semibold transition-colors duration-150 ease-in-out select-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--primary,#0d432b)] disabled:opacity-50 disabled:cursor-not-allowed ${fullWidth ? "flex-1 justify-center" : ""
+            className={`group inline-flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm,6px)] font-semibold transition-all duration-150 ease-in-out select-none active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary,#0d432b)] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 ${fullWidth ? "flex-1 justify-center" : ""
               } ${sizeClasses} ${isActive
-                ? "border border-[var(--border-subtle,#e4e9e6)] bg-white text-[var(--primary,#0d432b)] shadow-[var(--shadow-xs)]"
-                : "border border-transparent text-[var(--text-muted,#68736d)] hover:bg-white/70 hover:text-[var(--text-dark,#17211d)]"
+                ? "border border-[var(--border-control,#c2cdc6)] bg-white text-[var(--primary,#0d432b)] shadow-[var(--shadow-xs)]"
+                : "border border-transparent text-[var(--text-body,#34403a)] hover:border-[var(--border-subtle,#e4e9e6)] hover:bg-white/80 hover:text-[var(--text-dark,#17211d)]"
               } ${tabClassName}`}
           >
             {iconNode}

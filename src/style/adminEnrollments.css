@@ -470,11 +470,11 @@
 
 /* ---------- Classroom picker ---------- */
 .enrollments__class {
-  border: none;
   border-radius: var(--radius-lg);
   background: var(--surface-white);
-  border: 1px solid var(--border-subtle, #e4e9e6);
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  border: 1px solid var(--border-control, #c2cdc6);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 /* Soft subtle highlight layer (disabled for enterprise cleanliness) */
@@ -490,7 +490,11 @@
 
 .enrollments__class:hover {
   background: var(--surface-tint);
-  border-color: var(--border-strong, #cfd7d2);
+  border-color: var(--border-control-hover, #8a9b90);
+}
+
+.enrollments__class:active {
+  transform: scale(0.992);
 }
 
 .enrollments__class:hover::after {
@@ -543,8 +547,8 @@
   font-size: 0.8125rem;
   color: transparent;
   background: var(--surface-white);
-  border: none;
-  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+  border: 1.5px solid var(--border-control-hover, #8a9b90);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .enrollments__class--active .enrollments__class-check {
@@ -682,15 +686,21 @@
 }
 
 .enrollments__subject {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: var(--radius-md);
-  background: var(--surface-tint);
-  transition: background var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  background: var(--surface-white);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .enrollments__subject:hover {
-  background: var(--surface-subtle);
+  background: var(--surface-tint);
+  border-color: var(--border-control-hover, #8a9b90);
   transform: translateY(-1px);
+}
+
+.enrollments__subject:active {
+  transform: scale(0.995);
 }
 
 .enrollments__subject:focus-within {
@@ -699,14 +709,17 @@
 }
 
 .enrollments__subject input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--primary);
 }
 
 .enrollments__subject--checked {
   background: var(--primary-light);
-  box-shadow: 0 0 0 2px var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
 }
 
 .enrollments__subject-check {
@@ -871,7 +884,8 @@
   color: var(--text-on-dark);
   background: var(--primary);
   box-shadow: none;
-  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .enrollments__submit:hover:not(:disabled) {
@@ -879,11 +893,11 @@
 }
 
 .enrollments__submit:active:not(:disabled) {
-  opacity: 0.95;
+  transform: scale(0.985);
 }
 
 .enrollments__submit:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -1038,7 +1052,7 @@
 .enrollments__grade-square {
   width: 3rem;
   height: 3rem;
-  border: 1px solid var(--border-subtle, #e4e9e6);
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: var(--radius-md);
   background: var(--surface-white);
   color: var(--text-dark);
@@ -1047,7 +1061,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
   cursor: pointer;
 }
 
@@ -1055,6 +1069,15 @@
   background: var(--primary-subtle);
   border-color: var(--primary);
   color: var(--primary);
+}
+
+.enrollments__grade-square:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.enrollments__grade-square:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .enrollments__grade-square--active {

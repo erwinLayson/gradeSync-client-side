@@ -101,23 +101,32 @@
 }
 
 .settings__select {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: 0.625rem;
   color: var(--text-input);
-  background-color: var(--surface-subtle);
+  background-color: var(--surface-white);
   outline: none;
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+  transition: background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
-.settings__select:hover {
-  background-color: var(--surface-subtle-hover);
+.settings__select:hover:not(:disabled) {
+  background-color: var(--surface-tint);
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
+.settings__select:focus-visible,
 .settings__select:focus {
+  border-color: var(--primary);
   background-color: var(--surface-white);
-  box-shadow: 0 0 0 2px var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
+}
+
+.settings__select:disabled {
+  opacity: 0.6;
+  background-color: var(--surface-subtle);
+  cursor: not-allowed;
 }
 
 /* ---------- Enrollment status ---------- */
@@ -128,20 +137,37 @@
   gap: 0.625rem;
   height: 2.75rem;
   padding: 0 2.25rem 0 0.75rem;
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: 0.625rem;
   cursor: pointer;
-  transition: background-color var(--transition-base);
+  transition: background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .settings__status--open {
   background: var(--primary-light);
+  border-color: rgba(13, 67, 43, 0.25);
   color: var(--primary-dark);
 }
 
 .settings__status--closed {
   background: #FEF2F2;
+  border-color: rgba(185, 28, 28, 0.28);
   color: #B91C1C;
+}
+
+.settings__status:has(.settings__status-select):hover:not(:has(:disabled)) {
+  border-color: var(--primary);
+}
+
+.settings__status:has(.settings__status-select:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-color: var(--primary);
+}
+
+.settings__status:has(.settings__status-select:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .settings__status-dot {
@@ -297,26 +323,26 @@
 
 /* ---------- Buttons ---------- */
 .settings__btn {
-  border: none;
+  border: 1px solid transparent;
   color: var(--text-on-dark);
   background: var(--gradient-brand);
   font-family: var(--font-sans);
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition-base), filter var(--transition-base), transform var(--transition-base);
+  transition: box-shadow var(--transition-base), filter var(--transition-base), transform var(--transition-fast);
 }
 
-.settings__btn:hover {
+.settings__btn:hover:not(:disabled) {
   box-shadow: var(--shadow-md);
-  filter: brightness(1.1);
+  filter: brightness(1.08);
 }
 
-.settings__btn:active {
-  transform: translateY(1px);
+.settings__btn:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .settings__btn:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -349,10 +375,22 @@
 }
 
 .settings__radio-label {
+  border: 1px solid var(--border-control, #c2cdc6);
   transition: border-color var(--transition-base), background var(--transition-base);
 }
 
+.settings__radio-label:hover:not(:has(input:disabled)) {
+  border-color: var(--primary);
+  background: var(--surface-tint);
+}
+
+.settings__radio-label:has(input:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .settings__radio-label--active {
+  border-color: var(--primary);
   box-shadow: 0 0 0 1px var(--primary);
 }
 
@@ -569,13 +607,14 @@
 }
 
 .settings__btn--ghost {
-  color: var(--text-body);
-  background: var(--surface-subtle);
-  border: none;
+  color: var(--text-dark);
+  background: var(--surface-white);
+  border: 1px solid var(--border-control, #c2cdc6);
   box-shadow: none;
 }
 
-.settings__btn--ghost:hover {
-  background: var(--surface-subtle-hover);
+.settings__btn--ghost:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: var(--border-control-hover, #8a9b90);
   filter: none;
 }

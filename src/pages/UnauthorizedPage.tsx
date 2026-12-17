@@ -31,13 +31,13 @@ export default function UnauthorizedPage() {
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
             to={dashboardPath}
-            className="inline-flex items-center rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[var(--primary-dark)]"
+            className="inline-flex items-center rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-bold text-white transition-all hover:bg-[var(--primary-dark)] active:scale-[0.98]"
           >
             Go to my dashboard
           </Link>
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:bg-[var(--surface-subtle-hover)]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-control,#c5d0c9)] bg-white px-4 py-2 text-sm font-bold text-slate-700 transition-all hover:border-[var(--border-control-hover,#8e9e94)] hover:bg-[var(--surface-subtle)] active:scale-[0.98]"
           >
             <FiArrowLeft aria-hidden="true" />
             Back to home

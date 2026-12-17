@@ -38,24 +38,25 @@
 }
 
 .students__refresh {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--primary-dark);
-  background: var(--surface-subtle);
+  background: var(--surface-white);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.students__refresh:hover {
+.students__refresh:hover:not(:disabled) {
   background: var(--primary-light);
+  border-color: var(--primary);
 }
 
-.students__refresh:active {
-  transform: translateY(1px);
+.students__refresh:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .students__refresh:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -87,8 +88,13 @@
 }
 
 .students__add:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+.students__add:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 /* ---------- Toolbar: search ---------- */
@@ -102,25 +108,27 @@
 }
 
 .students__search-input {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--text-input);
-  background: var(--surface-subtle);
+  background: var(--surface-white);
   outline: none;
   font-family: var(--font-sans);
-  transition: background var(--transition-base), box-shadow var(--transition-base);
+  transition: background var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .students__search-input::placeholder {
   color: var(--text-placeholder);
 }
 
-.students__search-input:hover {
-  background: var(--surface-subtle-hover);
+.students__search-input:hover:not(:disabled) {
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
+.students__search-input:focus-visible,
 .students__search-input:focus {
+  border-color: var(--primary);
   background: var(--surface-white);
-  box-shadow: 0 0 0 2px var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
 .students__search-input::-webkit-search-cancel-button {
@@ -149,25 +157,34 @@
   height: 2.5rem;
   padding-block: 0;
   padding-inline-start: 0.875rem;
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: 0.625rem;
   color: var(--text-input);
-  background-color: var(--surface-subtle);
+  background-color: var(--surface-white);
   outline: none;
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+  transition: background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
-.students__filter-select:hover {
-  background-color: var(--surface-subtle-hover);
+.students__filter-select:hover:not(:disabled) {
+  background-color: var(--surface-tint);
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
+.students__filter-select:focus-visible,
 .students__filter-select:focus {
+  border-color: var(--primary);
   background-color: var(--surface-white);
-  box-shadow: 0 0 0 2px var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
+}
+
+.students__filter-select:disabled {
+  opacity: 0.6;
+  background-color: var(--surface-subtle);
+  cursor: not-allowed;
 }
 
 /* ---------- Pagination ---------- */
@@ -189,27 +206,33 @@
 .students__page-nav {
   min-width: 2.25rem;
   height: 2.25rem;
-  padding: 0 0.625rem;
-  border: none;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: 0.5rem;
-  color: var(--text-body);
-  background: var(--surface-subtle);
+  color: var(--text-dark);
+  background: var(--surface-white);
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .students__page-btn:hover,
 .students__page-nav:hover:not(:disabled) {
   color: var(--primary-dark);
   background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.students__page-btn:active:not(:disabled),
+.students__page-nav:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .students__page-btn:focus-visible,
 .students__page-nav:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -280,7 +303,7 @@
 }
 
 .students__name-link:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
   border-radius: 0.25rem;
 }
@@ -313,12 +336,16 @@
   justify-content: center;
   width: 2rem;
   height: 2rem;
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   border-radius: var(--radius-sm);
-  background: var(--surface-subtle);
+  background: var(--surface-tint);
   font-size: 0.875rem;
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.students__action-btn:active:not(:disabled) {
+  transform: scale(0.94);
 }
 
 .students__action-btn:disabled {
@@ -352,7 +379,7 @@
 }
 
 .students__action-btn:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -407,20 +434,25 @@
 }
 
 .students-modal__close {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   color: var(--text-muted);
-  background: transparent;
+  background: var(--surface-tint);
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .students-modal__close:hover {
-  background: var(--surface-bg);
+  background: var(--surface-subtle);
+  border-color: var(--border-control, #c2cdc6);
   color: var(--text-dark);
 }
 
+.students-modal__close:active {
+  transform: scale(0.94);
+}
+
 .students-modal__close:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -455,25 +487,27 @@
 }
 
 .students-form__input {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--text-input);
-  background: var(--surface-subtle);
+  background: var(--surface-white);
   outline: none;
   font-family: var(--font-sans);
-  transition: background var(--transition-base), box-shadow var(--transition-base);
+  transition: background var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .students-form__input::placeholder {
   color: var(--text-placeholder);
 }
 
-.students-form__input:hover {
-  background: var(--surface-subtle-hover);
+.students-form__input:hover:not(:disabled) {
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
+.students-form__input:focus-visible,
 .students-form__input:focus {
+  border-color: var(--primary);
   background: var(--surface-white);
-  box-shadow: 0 0 0 2px var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
 select.students-form__input {
@@ -481,24 +515,34 @@ select.students-form__input {
 }
 
 .students-form__footer {
-  border-top: none;
+  border-top: 1px solid var(--border-subtle, #e4e9e6);
 }
 
 .students-form__cancel {
-  border: none;
-  color: var(--text-body);
-  background: var(--surface-subtle);
+  border: 1px solid var(--border-control, #c2cdc6);
+  color: var(--text-dark);
+  background: var(--surface-white);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.students-form__cancel:hover {
-  background: var(--surface-subtle-hover);
+.students-form__cancel:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: var(--border-control-hover, #8a9b90);
+}
+
+.students-form__cancel:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.students-form__cancel:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .students-form__cancel:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -510,20 +554,25 @@ select.students-form__input {
   font-family: var(--font-sans);
   cursor: pointer;
   box-shadow: none;
-  transition: background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.students-form__submit:hover {
+.students-form__submit:hover:not(:disabled) {
   background: var(--primary-hover);
 }
 
-.students-form__submit:active {
-  opacity: 0.95;
+.students-form__submit:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .students-form__submit:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+.students-form__submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 /* ---------- Student details view ---------- */
@@ -535,7 +584,7 @@ select.students-form__input {
   font-family: var(--font-sans);
   cursor: pointer;
   box-shadow: none;
-  transition: background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .students-detail__print:hover:not(:disabled) {
@@ -543,11 +592,11 @@ select.students-form__input {
 }
 
 .students-detail__print:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .students-detail__print:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -558,18 +607,24 @@ select.students-form__input {
 
 .students-detail__back {
   color: var(--text-dark);
-  border: none;
-  background: var(--surface-subtle);
-  transition: color var(--transition-fast), background var(--transition-fast);
+  border: 1px solid var(--border-control, #c2cdc6);
+  background: var(--surface-white);
+  cursor: pointer;
+  transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .students-detail__back:hover {
   color: var(--primary-dark);
   background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.students-detail__back:active {
+  transform: scale(0.98);
 }
 
 .students-detail__back:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -614,16 +669,21 @@ select.students-form__input {
 }
 
 .students-detail__toggle {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--primary-dark);
   background: var(--surface-white);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .students-detail__toggle:hover {
   background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.students-detail__toggle:active {
+  transform: scale(0.98);
 }
 
 .students-detail__toggle:focus-visible {

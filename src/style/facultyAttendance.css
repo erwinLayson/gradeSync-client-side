@@ -71,19 +71,25 @@
 }
 
 .faculty-attendance__day {
-  border: 1px solid var(--border-subtle, #e4e9e6);
-  color: var(--text-muted);
+  border: 1px solid var(--border-control, #c2cdc6);
+  color: var(--text-dark);
   background: var(--surface-white);
-  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+  cursor: pointer;
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.faculty-attendance__day:hover {
+.faculty-attendance__day:hover:not(:disabled) {
   background: var(--surface-tint);
-  border-color: var(--border-strong, #cfd7d2);
+  border-color: var(--primary);
   color: var(--primary);
 }
 
-.faculty-attendance__day--active {
+.faculty-attendance__day:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.faculty-attendance__day--active,
+.faculty-attendance__day--active:hover:not(:disabled) {
   color: var(--text-on-dark);
   border-color: var(--primary);
   background: var(--primary);
@@ -99,9 +105,20 @@
 }
 
 .faculty-attendance__today {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--primary-dark);
-  background: var(--accent-light);
+  background: var(--surface-white);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.faculty-attendance__today:hover {
+  border-color: var(--border-control-hover, #8a9b90);
+}
+
+.faculty-attendance__today:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  border-color: var(--primary);
 }
 
 .faculty-attendance__mark-all {
@@ -127,13 +144,6 @@
   border: none;
   background: var(--surface-white);
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
-}
-
-.faculty-attendance__stat:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  background: var(--surface-tint);
 }
 
 .faculty-attendance__stat-icon {
@@ -186,56 +196,70 @@
 
 /* ---------- Action buttons ---------- */
 .faculty-attendance__save {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--primary-dark);
-  background: var(--surface-subtle);
+  background: var(--surface-white);
   font-family: var(--font-sans);
-  transition: background var(--transition-fast), color var(--transition-fast);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .faculty-attendance__save:hover:not(:disabled) {
   background: var(--primary-light);
+  border-color: var(--primary);
   color: var(--primary-dark);
 }
 
+.faculty-attendance__save:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
 .faculty-attendance__save:disabled {
-  cursor: default;
-  opacity: 0.85;
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .faculty-attendance__save--primary {
+  border-color: transparent;
   color: var(--text-on-dark);
   background: var(--gradient-brand);
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
 }
 
-.faculty-attendance__save--primary:hover {
+.faculty-attendance__save--primary:hover:not(:disabled) {
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
-  filter: brightness(1.05);
+  filter: brightness(1.06);
+  color: var(--text-on-dark);
 }
 
 .faculty-attendance__save--primary:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
 .faculty-attendance__foot-btn {
-  border: none;
-  color: var(--text-muted);
-  background: var(--surface-subtle);
+  border: 1px solid var(--border-control, #c2cdc6);
+  color: var(--text-dark);
+  background: var(--surface-white);
   font-family: var(--font-sans);
-  transition: color var(--transition-fast), background var(--transition-fast);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
 }
 
-.faculty-attendance__foot-btn:hover {
+.faculty-attendance__foot-btn:hover:not(:disabled) {
   color: var(--primary-dark);
+  border-color: var(--primary);
   background: var(--primary-light);
 }
 
+.faculty-attendance__foot-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
 .faculty-attendance__foot-btn:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -407,27 +431,33 @@
 /* "Mark all present" tick in a date header. */
 .faculty-attendance__grid-all {
   margin-top: 0.125rem;
-  width: 1.125rem;
-  height: 1.125rem;
-  border: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--primary);
   background: var(--surface-white);
-  font-size: 0.625rem;
-  transition: background var(--transition-fast), color var(--transition-fast);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .faculty-attendance__grid-all:hover:not(:disabled) {
-  background: var(--accent-light);
+  background: var(--primary-light);
+  border-color: var(--primary);
   color: var(--primary-dark);
 }
 
+.faculty-attendance__grid-all:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
 .faculty-attendance__grid-all:disabled {
-  cursor: default;
+  cursor: not-allowed;
   opacity: 0.5;
 }
 
 .faculty-attendance__grid-all:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 1px;
 }
 
@@ -529,7 +559,7 @@
 }
 
 .faculty-attendance__input-cell:disabled {
-  cursor: default;
+  cursor: not-allowed;
   opacity: 0.6;
 }
 
@@ -612,14 +642,20 @@
 
 .faculty-attendance__modal-close {
   color: var(--text-muted);
-  background: var(--surface-subtle);
-  border: none;
-  transition: color var(--transition-fast), background var(--transition-fast);
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
 }
 
 .faculty-attendance__modal-close:hover {
   color: var(--primary-dark);
+  border-color: var(--border-control, #c2cdc6);
   background: var(--accent-light);
+}
+
+.faculty-attendance__modal-close:active {
+  transform: scale(0.94);
 }
 
 .faculty-attendance__form-label {
@@ -627,25 +663,33 @@
 }
 
 .faculty-attendance__form-input {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--text-input);
-  background: var(--surface-subtle);
+  background: var(--surface-white);
   font-family: var(--font-sans);
   outline: none;
-  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .faculty-attendance__form-input::placeholder {
   color: var(--text-muted);
 }
 
-.faculty-attendance__form-input:hover {
-  background: var(--surface-subtle-hover);
+.faculty-attendance__form-input:hover:not(:disabled) {
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
+.faculty-attendance__form-input:focus-visible,
 .faculty-attendance__form-input:focus {
+  border-color: var(--primary);
   background: var(--surface-white);
-  box-shadow: 0 0 0 2px var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
+}
+
+.faculty-attendance__form-input:disabled {
+  opacity: 0.6;
+  background: var(--surface-subtle);
+  cursor: not-allowed;
 }
 
 .faculty-attendance__form-error {
@@ -661,38 +705,49 @@
 }
 
 .faculty-attendance__form-cancel {
-  border: none;
-  color: var(--primary-dark);
-  background: var(--surface-subtle);
-  transition: background var(--transition-fast);
+  border: 1px solid var(--border-control, #c2cdc6);
+  color: var(--text-dark);
+  background: var(--surface-white);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.faculty-attendance__form-cancel:hover {
-  background: var(--surface-subtle-hover);
+.faculty-attendance__form-cancel:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: var(--border-control-hover, #8a9b90);
+}
+
+.faculty-attendance__form-cancel:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .faculty-attendance__form-submit {
-  border: none;
+  border: 1px solid transparent;
   color: var(--text-on-dark);
   background: var(--gradient-brand);
   box-shadow: var(--shadow-sm);
+  cursor: pointer;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
 }
 
 .faculty-attendance__form-submit:hover:not(:disabled) {
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
-  filter: brightness(1.05);
+  filter: brightness(1.06);
+}
+
+.faculty-attendance__form-submit:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .faculty-attendance__form-submit:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
 .faculty-attendance__form-submit:disabled {
-  cursor: default;
-  opacity: 0.7;
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 /* ---------- Reduced motion ---------- */

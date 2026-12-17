@@ -216,7 +216,7 @@ export default function AdminDashboard() {
                         <button
                             type="button"
                             onClick={handleRetry}
-                            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-4 py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:bg-[var(--primary-light)] hover:text-[var(--primary-dark)]"
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-4 py-2.5 text-sm font-semibold text-neutral-800 transition-all hover:border-[var(--primary)] hover:bg-[var(--primary-light)] hover:text-[var(--primary-dark)] active:scale-[0.98]"
                         >
                             <FiRefreshCw aria-hidden="true" />
                             Retry
@@ -396,7 +396,7 @@ export default function AdminDashboard() {
                                 <button
                                     type="button"
                                     onClick={() => navigate("/admin/classrooms")}
-                                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-[0.75rem] font-bold text-amber-700 transition-colors hover:bg-amber-100"
+                                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-[0.75rem] font-bold text-amber-800 transition-all hover:bg-amber-100 active:scale-[0.97]"
                                 >
                                     Manage
                                     <FiArrowRight aria-hidden="true" />

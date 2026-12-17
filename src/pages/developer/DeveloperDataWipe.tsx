@@ -349,9 +349,10 @@ export default function DeveloperDataWipe() {
                             </button>
                             <button
                                 type="button"
-                                className={`confirm-dialog__confirm confirm-dialog__confirm--danger ${wipeModal.domain.severity === "critical" ? "data-wipe__confirm-critical" : ""}`}
+                                className={`confirm-dialog__confirm confirm-dialog__confirm--danger ${wipeModal.domain.severity === "critical" ? "data-wipe__confirm-critical" : ""} ${wiping ? "cursor-wait" : "disabled:cursor-not-allowed"}`}
                                 onClick={() => void handleConfirmWipe()}
                                 disabled={wiping || confirmation !== wipeModal.domain.phrase}
+                                aria-busy={wiping}
                             >
                                 <FiTrash2 aria-hidden="true" />
                                 {wiping ? "Wiping…" : "Wipe now"}

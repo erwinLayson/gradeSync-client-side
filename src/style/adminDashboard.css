@@ -102,16 +102,22 @@
 /* ---------- Quick action buttons ---------- */
 .dashboard__quick {
   background: var(--surface-white);
-  border: 1px solid var(--border-subtle, #e4e9e6);
+  border: 1px solid var(--border-control, #c2cdc6);
   box-shadow: none;
+  cursor: pointer;
   transition:
     background-color var(--transition-fast),
-    border-color var(--transition-fast);
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .dashboard__quick:hover {
   background: var(--surface-tint);
-  border-color: var(--border-strong, #cfd7d2);
+  border-color: var(--primary);
+}
+
+.dashboard__quick:active {
+  transform: scale(0.98);
 }
 
 .dashboard__quick:focus-visible {
@@ -169,11 +175,6 @@
 .dashboard__attention-item {
   border: none;
   background: var(--accent-light);
-  transition: background var(--transition-base);
-}
-
-.dashboard__attention-item:hover {
-  background: #FAF0D7;
 }
 
 .dashboard__attention-item--error {
@@ -194,11 +195,23 @@
 .dashboard__attention-action {
   color: var(--primary-dark);
   background: var(--surface-white);
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .dashboard__attention-action:hover {
   background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.dashboard__attention-action:active {
+  transform: scale(0.97);
+}
+
+.dashboard__attention-action:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 /* ---------- Academic Progress ---------- */
@@ -311,16 +324,6 @@
   background: var(--surface-white);
   border: none;
   box-shadow: none;
-  transition:
-    background var(--transition-base),
-    box-shadow var(--transition-base),
-    transform var(--transition-base);
-}
-
-.dashboard__snapshot:hover {
-  background: var(--surface-tint);
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-2px);
 }
 
 .dashboard__snapshot-icon {

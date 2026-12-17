@@ -57,21 +57,27 @@
 }
 
 .faculties__add:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+.faculties__add:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 /* Row action (edit) button */
 .faculties__edit {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--primary-dark);
-  background: transparent;
+  background: var(--surface-white);
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .faculties__edit:hover:not(:disabled) {
-  background: var(--neutral-border);
+  background: var(--primary-light);
+  border-color: var(--primary);
   color: var(--primary);
 }
 
@@ -80,7 +86,7 @@
 }
 
 .faculties__edit:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -91,16 +97,17 @@
 
 /* Row action (delete) button */
 .faculties__delete {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--error);
-  background: transparent;
+  background: var(--surface-white);
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .faculties__delete:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.12);
-  color: var(--error);
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
 }
 
 .faculties__delete:active:not(:disabled) {
@@ -108,7 +115,7 @@
 }
 
 .faculties__delete:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -136,24 +143,25 @@
 
 /* ---------- Back to list button ---------- */
 .faculties__back {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--primary-dark);
-  background: var(--surface-subtle);
+  background: var(--surface-white);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: background var(--transition-fast), transform var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .faculties__back:hover {
   background: var(--primary-light);
+  border-color: var(--primary);
 }
 
 .faculties__back:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .faculties__back:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -299,20 +307,25 @@
 }
 
 .faculties-modal__close {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   color: var(--text-muted);
-  background: transparent;
+  background: var(--surface-tint);
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .faculties-modal__close:hover {
-  background: var(--surface-bg);
+  background: var(--surface-subtle);
+  border-color: var(--border-control, #c2cdc6);
   color: var(--text-dark);
 }
 
+.faculties-modal__close:active {
+  transform: scale(0.94);
+}
+
 .faculties-modal__close:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -347,25 +360,27 @@
 }
 
 .faculties-form__input {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--text-input);
-  background: var(--surface-subtle);
+  background: var(--surface-white);
   outline: none;
   font-family: var(--font-sans);
-  transition: background var(--transition-base), box-shadow var(--transition-base);
+  transition: background var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .faculties-form__input::placeholder {
   color: var(--text-placeholder);
 }
 
-.faculties-form__input:hover {
-  background: var(--surface-subtle-hover);
+.faculties-form__input:hover:not(:disabled) {
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
+.faculties-form__input:focus-visible,
 .faculties-form__input:focus {
+  border-color: var(--primary);
   background: var(--surface-white);
-  box-shadow: 0 0 0 2px var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
 select.faculties-form__input {
@@ -373,24 +388,29 @@ select.faculties-form__input {
 }
 
 .faculties-form__footer {
-  border-top: none;
+  border-top: 1px solid var(--border-subtle, #e4e9e6);
 }
 
 .faculties-form__cancel {
-  border: none;
-  color: var(--text-body);
-  background: var(--surface-subtle);
+  border: 1px solid var(--border-control, #c2cdc6);
+  color: var(--text-dark);
+  background: var(--surface-white);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.faculties-form__cancel:hover {
-  background: var(--surface-subtle-hover);
+.faculties-form__cancel:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: var(--border-control-hover, #8a9b90);
+}
+
+.faculties-form__cancel:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .faculties-form__cancel:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -402,7 +422,7 @@ select.faculties-form__input {
   font-family: var(--font-sans);
   cursor: pointer;
   box-shadow: none;
-  transition: background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .faculties-form__submit:hover:not(:disabled) {
@@ -410,11 +430,11 @@ select.faculties-form__input {
 }
 
 .faculties-form__submit:active:not(:disabled) {
-  opacity: 0.95;
+  transform: scale(0.98);
 }
 
 .faculties-form__submit:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 

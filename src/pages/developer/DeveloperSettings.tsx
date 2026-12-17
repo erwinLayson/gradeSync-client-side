@@ -204,7 +204,8 @@ export default function DeveloperSettings() {
                     <button
                         type="submit"
                         disabled={emailSubmitting}
-                        className="inline-flex w-fit items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:brightness-110 disabled:opacity-60"
+                        aria-busy={emailSubmitting}
+                        className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:enabled:brightness-110 active:enabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         <FiMail aria-hidden="true" />
                         {emailSubmitting ? "Updating email…" : "Update email"}
@@ -270,7 +271,7 @@ export default function DeveloperSettings() {
                         </div>
                     </div>
 
-                    <label className="inline-flex cursor-pointer items-center gap-2 text-[0.8125rem] font-semibold text-neutral-600">
+                    <label className="-mx-1.5 inline-flex w-fit cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 text-[0.8125rem] font-semibold text-neutral-600 transition-colors hover:bg-[var(--surface-subtle)]">
                         <input
                             type="checkbox"
                             checked={showPassword}
@@ -297,7 +298,8 @@ export default function DeveloperSettings() {
                     <button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex w-fit items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:brightness-110 disabled:opacity-60"
+                        aria-busy={submitting}
+                        className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:enabled:brightness-110 active:enabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         <FiLock aria-hidden="true" />
                         {submitting ? "Updating…" : "Update password"}

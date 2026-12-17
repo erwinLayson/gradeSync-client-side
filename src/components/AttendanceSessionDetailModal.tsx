@@ -81,7 +81,7 @@ export function AttendanceSessionDetailModal({
         <button
           type="button"
           onClick={onClose}
-          className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition"
+          className="cursor-pointer rounded-lg border border-[var(--border-subtle,#e4e9e6)] bg-white p-2 text-slate-500 transition hover:border-[var(--border-control,#c2cdc6)] hover:bg-slate-100 hover:text-slate-800 active:scale-95"
           aria-label="Close dialog"
         >
           <FiX size={20} />
@@ -184,7 +184,7 @@ export function AttendanceSessionDetailModal({
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="att-modal-search-input"
                   />
-                  <FiSearch className="absolute left-2.5 top-3 text-slate-400" size={14} />
+                  <FiSearch className="pointer-events-none absolute left-2.5 top-3 text-slate-400" size={14} aria-hidden="true" />
                 </div>
               </div>
 
@@ -245,7 +245,7 @@ export function AttendanceSessionDetailModal({
         <button
           type="button"
           onClick={onClose}
-          className="px-5 py-2 bg-[var(--surface-subtle)] text-slate-700 rounded-lg text-sm font-semibold hover:bg-[#EAF5EE] hover:text-[#176B3A] transition"
+          className="cursor-pointer rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-5 py-2 text-sm font-semibold text-slate-700 transition hover:border-[var(--primary)] hover:bg-[#EAF5EE] hover:text-[#176B3A] active:scale-[0.98]"
         >
           Close
         </button>

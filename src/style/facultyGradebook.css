@@ -12,16 +12,22 @@
 }
 
 .faculty-gradebook__back {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--text-dark);
-  background: var(--surface-subtle);
+  background: var(--surface-white);
   font-family: var(--font-sans);
+  cursor: pointer;
   transition: all var(--transition-fast);
 }
 
 .faculty-gradebook__back:hover {
   color: var(--primary);
+  border-color: var(--primary);
   background: var(--primary-light);
+}
+
+.faculty-gradebook__back:active {
+  transform: scale(0.98);
 }
 
 .faculty-gradebook__back:focus-visible {
@@ -31,7 +37,7 @@
 
 /* ---------- Academic Period Selector ---------- */
 .faculty-gradebook__period-select {
-  border: 1px solid var(--border-subtle, #e4e9e6);
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: var(--radius-sm, 6px);
   background-color: var(--surface-white);
   color: var(--text-dark);
@@ -40,7 +46,7 @@
 }
 
 .faculty-gradebook__period-select:hover {
-  border-color: var(--border-strong, #cfd7d2);
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
 .faculty-gradebook__period-select:focus {
@@ -94,32 +100,43 @@
   font-weight: 700;
   font-size: 0.875rem;
   color: var(--text-dark);
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: 0.5rem;
   padding: 0.375rem 0.5rem;
   outline: none;
-  background: var(--surface-subtle);
-  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+  background: var(--surface-white);
+  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.faculty-gradebook__weight-input:hover:not(:disabled) {
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
 .faculty-gradebook__weight-input:focus {
-  box-shadow: 0 0 0 2px var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(13, 67, 43, 0.16);
   background: var(--surface-white);
 }
 
 .faculty-gradebook__weights-save-btn {
+  border: 1px solid transparent;
   background-color: var(--primary);
   color: #ffffff;
   font-weight: 600;
   font-size: 0.8125rem;
   border-radius: 0.5rem;
   padding: 0.5rem 1.25rem;
+  cursor: pointer;
   transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .faculty-gradebook__weights-save-btn:hover:not(:disabled) {
   background-color: var(--primary-dark);
   transform: translateY(-1px);
+}
+
+.faculty-gradebook__weights-save-btn:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .faculty-gradebook__weights-save-btn:disabled {
@@ -137,28 +154,41 @@
 }
 
 .faculty-gradebook__btn-secondary {
-  border: none;
-  background: var(--surface-subtle);
+  border: 1px solid var(--border-control, #c2cdc6);
+  background: var(--surface-white);
   color: var(--text-dark);
   font-weight: 600;
   font-size: 0.8125rem;
   border-radius: 0.5rem;
   padding: 0.5rem 1rem;
+  cursor: pointer;
   transition: all var(--transition-fast);
 }
 
-.faculty-gradebook__btn-secondary:hover {
+.faculty-gradebook__btn-secondary:hover:not(:disabled) {
   color: var(--primary-dark);
+  border-color: var(--primary);
   background: var(--primary-light);
 }
 
+.faculty-gradebook__btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.faculty-gradebook__btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .faculty-gradebook__btn-primary {
+  border: 1px solid transparent;
   background-color: var(--primary);
   color: #ffffff;
   font-weight: 600;
   font-size: 0.8125rem;
   border-radius: 0.5rem;
   padding: 0.5rem 1.25rem;
+  cursor: pointer;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   transition: all var(--transition-fast);
 }
@@ -166,6 +196,10 @@
 .faculty-gradebook__btn-primary:hover:not(:disabled) {
   background-color: var(--primary-dark);
   transform: translateY(-1px);
+}
+
+.faculty-gradebook__btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .faculty-gradebook__btn-primary:disabled {
@@ -282,20 +316,21 @@ tr:hover td.faculty-gradebook__sticky-col {
   font-weight: 600;
   font-size: 0.8125rem;
   color: var(--text-dark);
-  background-color: var(--surface-subtle);
-  border: none;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: 0.375rem;
   padding: 0.375rem 0.25rem;
   outline: none;
   transition: all var(--transition-fast);
 }
 
-.faculty-gradebook__score-input:hover {
-  background-color: var(--surface-subtle-hover);
+.faculty-gradebook__score-input:hover:not(:disabled) {
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
 .faculty-gradebook__score-input:focus {
-  box-shadow: 0 0 0 2px var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(13, 67, 43, 0.16);
   background-color: #ffffff;
 }
 
@@ -359,29 +394,32 @@ tr:hover td.faculty-gradebook__sticky-col {
 
 /* Component Tabs for composite subjects */
 .faculty-gradebook__comp-tab {
-  border: none;
-  color: var(--text-muted);
-  background: var(--surface-subtle);
+  border: 1px solid var(--border-control, #c2cdc6);
+  color: var(--text-dark);
+  background: var(--surface-white);
   border-radius: 0.5rem;
   padding: 0.375rem 0.75rem;
   font-size: 0.75rem;
   font-weight: 700;
+  cursor: pointer;
   transition: all var(--transition-fast);
 }
 
-.faculty-gradebook__comp-tab:hover {
-  background: var(--surface-subtle-hover);
+.faculty-gradebook__comp-tab:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: var(--primary);
   color: var(--primary-dark);
 }
 
-.faculty-gradebook__comp-tab--active {
-  color: #ffffff;
-  background: var(--primary);
+.faculty-gradebook__comp-tab:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
-.faculty-gradebook__comp-tab--active:hover {
+.faculty-gradebook__comp-tab--active,
+.faculty-gradebook__comp-tab--active:hover:not(:disabled) {
+  border-color: var(--primary);
   color: #ffffff;
-  background: var(--primary-dark);
+  background: var(--primary);
 }
 
 /* Empty states */
@@ -450,14 +488,20 @@ tr:hover td.faculty-gradebook__sticky-col {
 
 .faculty-gradebook__modal-close {
   color: var(--text-muted);
-  background: var(--surface-subtle);
-  border: none;
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle, #e4e9e6);
+  cursor: pointer;
   transition: all var(--transition-fast);
 }
 
 .faculty-gradebook__modal-close:hover {
   color: var(--primary);
+  border-color: var(--border-control, #c2cdc6);
   background: var(--primary-subtle);
+}
+
+.faculty-gradebook__modal-close:active {
+  transform: scale(0.94);
 }
 
 /* Assessment form */
@@ -470,7 +514,7 @@ tr:hover td.faculty-gradebook__sticky-col {
 }
 
 .faculty-gradebook__form-input {
-  border: 1px solid var(--border-subtle, #e4e9e6);
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: var(--radius-sm, 6px);
   color: var(--text-dark);
   background: var(--surface-white);
@@ -483,10 +527,11 @@ tr:hover td.faculty-gradebook__sticky-col {
   color: var(--text-placeholder);
 }
 
-.faculty-gradebook__form-input:hover {
-  border-color: var(--border-strong, #cfd7d2);
+.faculty-gradebook__form-input:hover:not(:disabled) {
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
+.faculty-gradebook__form-input:focus-visible,
 .faculty-gradebook__form-input:focus {
   background: var(--surface-white);
   border-color: var(--primary);
@@ -498,14 +543,20 @@ tr:hover td.faculty-gradebook__sticky-col {
 }
 
 .faculty-gradebook__form-cancel {
-  border: none;
-  color: var(--primary-dark);
-  background: var(--surface-subtle);
-  transition: background var(--transition-fast);
+  border: 1px solid var(--border-control, #c2cdc6);
+  color: var(--text-dark);
+  background: var(--surface-white);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.faculty-gradebook__form-cancel:hover {
-  background: var(--surface-subtle-hover);
+.faculty-gradebook__form-cancel:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: var(--border-control-hover, #8a9b90);
+}
+
+.faculty-gradebook__form-cancel:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .faculty-gradebook__form-submit {
@@ -514,21 +565,26 @@ tr:hover td.faculty-gradebook__sticky-col {
   color: var(--text-on-dark);
   background: var(--primary);
   box-shadow: none;
-  transition: background-color var(--transition-fast);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .faculty-gradebook__form-submit:hover:not(:disabled) {
   background: var(--primary-hover);
 }
 
+.faculty-gradebook__form-submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
 .faculty-gradebook__form-submit:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
 .faculty-gradebook__form-submit:disabled {
-  cursor: default;
-  opacity: 0.7;
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 /* Reduced motion */

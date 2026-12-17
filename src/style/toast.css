@@ -92,22 +92,34 @@
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 1.75rem;
-    height: 1.75rem;
-    border: none;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--border-subtle, #e4e9e6);
     border-radius: var(--radius-sm);
-    background: transparent;
+    background: var(--surface-tint, #f8faf9);
     color: var(--text-muted);
     font-size: 1rem;
     cursor: pointer;
     transition:
         background var(--transition-fast),
-        color var(--transition-fast);
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
 }
 
 .toast__close:hover {
     background: var(--surface-subtle);
+    border-color: var(--border-control, #c2cdc6);
     color: var(--text-dark);
+}
+
+.toast__close:active {
+    transform: scale(0.94);
+}
+
+.toast__close:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
 
 .toast__progress {

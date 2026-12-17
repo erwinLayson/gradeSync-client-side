@@ -372,7 +372,7 @@ return (
             description={selectedSubject ? `Viewing details for ${selectedSubject.name}` : "Manage school subjects and assigned faculties."}
             actions={
                 selectedSubject ? (
-                    <button onClick={() => setSelectedSubject(null)} className="subjects__back inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold" aria-label="Back to subject list">
+                    <button type="button" onClick={() => setSelectedSubject(null)} className="subjects__back inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold" aria-label="Back to subject list">
                         <FiArrowLeft /> <span className="text-sm font-bold">Back to List</span>
                     </button>
                 ) : (
@@ -405,7 +405,22 @@ return (
                     {subjects && subjects.length > 0 ? (
                         <div className="subjects__grid grid grid-cols-1 gap-4 p-6 sm:grid-cols-2">
                             {subjects.map((subject) => (
-                                <article className="subjects__item flex cursor-pointer flex-col overflow-hidden rounded-xl" key={subject.id} id={String(subject.id)} onClick={handleSelectedSubject} tabIndex={0} aria-label={`View details for ${subject.name}`}>
+                                <article
+                                    className="subjects__item flex cursor-pointer flex-col overflow-hidden rounded-xl"
+                                    key={subject.id}
+                                    id={String(subject.id)}
+                                    role="button"
+                                    onClick={handleSelectedSubject}
+                                    onKeyDown={(e) => {
+                                        if ((e.target as HTMLElement).closest("button")) return;
+                                        if (e.key === " " || e.key === "Enter") {
+                                            e.preventDefault();
+                                            handleSelectedSubject(e as unknown as React.MouseEvent<HTMLElement>);
+                                        }
+                                    }}
+                                    tabIndex={0}
+                                    aria-label={`View details for ${subject.name}`}
+                                >
                                     <div className="subjects__item-head flex items-start justify-between gap-3 p-5 pb-4">
                                         <div className="subjects__item-heading min-w-0">
                                             <span className="subjects__item-eyebrow text-[0.625rem] font-bold uppercase tracking-[0.12em]">Subject</span>
@@ -566,7 +581,7 @@ return (
                             <div className="subjects__faculties-actions flex items-center gap-2">
                                 <span className="subjects__faculties-count inline-flex shrink-0 items-center whitespace-nowrap px-2.5 py-1 text-xs font-semibold">{(selectedSubject.faculties ?? []).length} faculty{(selectedSubject.faculties ?? []).length === 1 ? "" : "s"}</span>
 
-                                <button className="subjects__faculties-button inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold" onClick={() => (
+                                <button type="button" className="subjects__faculties-button inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold" onClick={() => (
                                     setModalStatus("assign"),
                                     fetchUnassignedFaculties(),
                                     setIsModalOpen(true)
@@ -719,15 +734,15 @@ return (
                                 </div>
 
                                 {/* Has Components Toggle */}
-                                <div className="subjects-form__field flex items-center gap-3 rounded-lg bg-[var(--surface-tint)] p-3">
+                                <div className="subjects-form__field flex items-center gap-3 rounded-lg border border-[var(--border-subtle,#e4e9e6)] bg-[var(--surface-tint)] p-3">
                                     <input
                                         type="checkbox"
                                         id="hasComponents"
                                         checked={newSubject.hasComponents ?? false}
                                         onChange={handleHasComponentsToggle}
-                                        className="h-4 w-4 rounded"
+                                        className="h-4 w-4 cursor-pointer rounded"
                                     />
-                                    <label htmlFor="hasComponents" className="text-[0.8125rem] font-semibold">
+                                    <label htmlFor="hasComponents" className="cursor-pointer text-[0.8125rem] font-semibold">
                                         Has Sub-Components
                                     </label>
                                     <span className="text-[0.75rem] text-neutral-500">
@@ -758,14 +773,14 @@ return (
                                                             placeholder="Name (e.g., Music)"
                                                             value={comp.name}
                                                             onChange={(e) => handleComponentChange(index, 'name', e.target.value)}
-                                                            className="flex-1 rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-sm focus:bg-white"
+                                                            className="flex-1 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-3 py-2 text-sm hover:border-[var(--border-control-hover,#8a9b90)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
                                                         />
                                                         <input
                                                             type="text"
                                                             placeholder="Code (e.g., MAPEH-M)"
                                                             value={comp.code}
                                                             onChange={(e) => handleComponentChange(index, 'code', e.target.value)}
-                                                            className="w-28 rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-sm focus:bg-white"
+                                                            className="w-28 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-3 py-2 text-sm hover:border-[var(--border-control-hover,#8a9b90)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
                                                         />
                                                         <input
                                                             type="number"
@@ -774,15 +789,15 @@ return (
                                                             max={100}
                                                             value={comp.weight}
                                                             onChange={(e) => handleComponentChange(index, 'weight', Number(e.target.value))}
-                                                            className="w-16 rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-sm focus:bg-white"
+                                                            className="w-16 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-3 py-2 text-sm hover:border-[var(--border-control-hover,#8a9b90)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
                                                         />
                                                         <button
                                                             type="button"
                                                             onClick={() => handleRemoveComponent(index)}
-                                                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-red-500 hover:bg-red-50"
+                                                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-subtle,#e4e9e6)] bg-white text-red-600 transition hover:border-red-300 hover:bg-red-50 active:scale-95"
                                                             aria-label="Remove component"
                                                         >
-                                                            <FiTrash2 size={14} />
+                                                            <FiTrash2 size={14} aria-hidden="true" />
                                                         </button>
                                                     </div>
                                                 ))}
@@ -792,9 +807,9 @@ return (
                                         <button
                                             type="button"
                                             onClick={handleAddComponent}
-                                            className="mt-3 inline-flex items-center gap-1.5 text-[0.75rem] font-semibold text-blue-600 hover:text-blue-700"
+                                            className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-1.5 text-[0.75rem] font-semibold text-[var(--primary,#0d432b)] transition hover:border-[var(--primary)] hover:bg-[var(--primary-light)] active:scale-[0.98]"
                                         >
-                                            <FiPlus size={12} />
+                                            <FiPlus size={12} aria-hidden="true" />
                                             Add Component
                                         </button>
                                     </div>

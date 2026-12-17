@@ -24,17 +24,22 @@
   place-items: center;
   width: 2rem;
   height: 2rem;
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   border-radius: 9999px;
   color: var(--text-muted);
-  background: transparent;
+  background: var(--surface-tint, #f8faf9);
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
-.confirm-dialog__close:hover {
+.confirm-dialog__close:hover:not(:disabled) {
   background: var(--surface-subtle);
+  border-color: var(--border-control, #c2cdc6);
   color: var(--text-dark);
+}
+
+.confirm-dialog__close:active:not(:disabled) {
+  transform: scale(0.94);
 }
 
 .confirm-dialog__close:focus-visible {
@@ -85,21 +90,26 @@
 }
 
 .confirm-dialog__cancel {
-  border: 1px solid var(--border-subtle, #e4e9e6);
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: var(--radius-sm, 6px);
   padding: 0.5625rem 0.75rem;
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--text-body);
+  color: var(--text-dark, #17211d);
   background: var(--surface-white);
   cursor: pointer;
-  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
-.confirm-dialog__cancel:hover {
-  background: var(--surface-subtle-hover);
+.confirm-dialog__cancel:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: var(--border-control-hover, #8a9b90);
   color: var(--text-dark);
+}
+
+.confirm-dialog__cancel:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .confirm-dialog__cancel:disabled,
@@ -137,11 +147,11 @@
   background: var(--primary);
 }
 
-.confirm-dialog__confirm:hover {
+.confirm-dialog__confirm:hover:not(:disabled) {
   filter: brightness(0.92);
 }
 
-.confirm-dialog__confirm:active {
+.confirm-dialog__confirm:active:not(:disabled) {
   transform: scale(0.98);
 }
 

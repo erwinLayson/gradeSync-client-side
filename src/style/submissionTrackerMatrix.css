@@ -350,13 +350,17 @@
   transition: all 150ms ease;
   user-select: none;
   cursor: pointer;
-  border: none;
+  border: 1px solid rgba(13, 67, 43, 0.16);
 }
 
 .sub-cell-badge:hover {
   transform: translateY(-1px);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
   filter: brightness(0.97);
+}
+
+.sub-cell-badge:active {
+  transform: scale(0.97);
 }
 
 .sub-cell-badge:focus-visible {
@@ -549,23 +553,31 @@
   padding-block: 0;
   padding-inline-start: 0.875rem;
   border-radius: 0.625rem;
-  border: none;
-  background-color: var(--surface-subtle, #ecf1ee);
+  border: 1px solid var(--border-control, #c2cdc6);
+  background-color: var(--surface-white, #ffffff);
   font-size: 0.8125rem;
   color: #1e293b;
   font-weight: 500;
   cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.sub-filter-select:hover:not(:disabled) {
+  background-color: var(--surface-subtle, #f4f7f5);
+  border-color: var(--border-control-hover, #8a9b90);
+}
+
+.sub-filter-select:focus-visible {
   outline: none;
-  transition: background-color 150ms ease, box-shadow 150ms ease;
-}
-
-.sub-filter-select:hover {
-  background-color: var(--surface-subtle-hover, #e2eae5);
-}
-
-.sub-filter-select:focus {
   background-color: #ffffff;
-  box-shadow: 0 0 0 2px #176b3a;
+  border-color: var(--primary, #176b3a);
+  box-shadow: 0 0 0 2px rgba(23, 107, 58, 0.25);
+}
+
+.sub-filter-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--surface-subtle, #ecf1ee);
 }
 
 .sub-filter-actions {
@@ -582,9 +594,9 @@
   height: 2.375rem;
   padding: 0 0.875rem;
   border-radius: 0.5rem;
-  border: none;
-  background-color: var(--surface-subtle, #ecf1ee);
-  color: #64748b;
+  border: 1px solid var(--border-control, #c2cdc6);
+  background-color: var(--surface-white, #ffffff);
+  color: #334155;
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
@@ -592,9 +604,19 @@
   white-space: nowrap;
 }
 
-.sub-btn-reset:hover {
-  background-color: var(--surface-subtle-hover, #e2eae5);
-  color: #334155;
+.sub-btn-reset:hover:not(:disabled) {
+  background-color: var(--surface-subtle, #ecf1ee);
+  border-color: var(--border-control-hover, #8a9b90);
+  color: #0f172a;
+}
+
+.sub-btn-reset:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.sub-btn-reset:focus-visible {
+  outline: 2px solid var(--primary, #176b3a);
+  outline-offset: 2px;
 }
 
 /* Dark mode for filter bar */

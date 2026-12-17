@@ -122,6 +122,13 @@ export default function Table<T>({
                             <tr
                                 key={rowKey ? rowKey(row) : index}
                                 onClick={onRowClick ? () => onRowClick(row) : undefined}
+                                tabIndex={onRowClick ? 0 : undefined}
+                                onKeyDown={onRowClick ? (e) => {
+                                    if (e.key === "Enter" || e.key === " ") {
+                                        e.preventDefault();
+                                        onRowClick(row);
+                                    }
+                                } : undefined}
                                 className={`data-table__row${onRowClick ? " data-table__row--clickable" : ""}`}
                             >
                                 {columns.map((column, columnIndex) => {

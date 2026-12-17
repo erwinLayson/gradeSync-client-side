@@ -78,7 +78,7 @@ export default function DeveloperDashboard() {
                     </div>
                     <Link
                         to="/developer/features"
-                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-bold text-neutral-700 transition hover:bg-[var(--primary-light)] hover:text-[var(--primary)]"
+                        className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-control,#c2cdc6)] bg-white px-3.5 py-2 text-xs font-bold text-neutral-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--primary-light)] hover:text-[var(--primary)] active:scale-[0.98]"
                     >
                         Manage features
                         <FiArrowRight aria-hidden="true" />

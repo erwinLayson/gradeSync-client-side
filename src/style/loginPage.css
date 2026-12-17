@@ -451,18 +451,23 @@
   justify-content: center;
   width: 2.375rem;
   height: 2.375rem;
-  border: 0;
+  border: 1px solid var(--border-subtle, #e2e8f0);
   border-radius: 0.5625rem;
-  background: transparent;
+  background: var(--surface-tint, #f8fafc);
   color: var(--text-muted, #64748b);
   font-size: 1rem;
   cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
 }
 
 .login-field__toggle:hover {
   background-color: rgba(15, 23, 42, 0.06);
+  border-color: var(--border-control, #cbd5e1);
   color: var(--text-dark, #0f172a);
+}
+
+.login-field__toggle:active {
+  transform: scale(0.94);
 }
 
 .login-field__toggle:focus-visible {
@@ -515,7 +520,14 @@
   color: var(--text-body, #334155);
 }
 
-/* Pill Submit Button */
+.login-remember__input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.login-remember:hover .login-remember__label {
+  color: var(--text-dark, #0f172a);
+}
 
 .login-submit {
   display: inline-flex;

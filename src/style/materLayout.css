@@ -61,17 +61,18 @@ body:has(.layout),
   justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: var(--radius-md);
-  background: var(--surface-subtle);
+  background: var(--surface-white);
   color: var(--primary-dark);
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast),
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast),
     transform var(--transition-fast);
 }
 
 .layout__menu:hover {
   background: var(--primary-light);
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
 .layout__menu:active {

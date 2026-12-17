@@ -34,10 +34,11 @@
 /* ==================== Form Elements ==================== */
 .faculty-settings__card input[type="text"],
 .faculty-settings__card input[type="email"],
-.faculty-settings__card input[type="password"] {
+.faculty-settings__card input[type="password"],
+.faculty-settings__card select {
     width: 100%;
     padding: 0.5625rem 0.75rem;
-    border: 1px solid var(--border-subtle, #e4e9e6);
+    border: 1px solid var(--border-control, #c2cdc6);
     background: var(--surface-white, #ffffff);
     border-radius: var(--radius-sm, 6px);
     font-size: 0.875rem;
@@ -45,9 +46,17 @@
     transition: border-color 0.14s ease-in-out, box-shadow 0.14s ease-in-out;
 }
 
+.faculty-settings__card input[type="text"]:hover:not(:disabled),
+.faculty-settings__card input[type="email"]:hover:not(:disabled),
+.faculty-settings__card input[type="password"]:hover:not(:disabled),
+.faculty-settings__card select:hover:not(:disabled) {
+    border-color: var(--border-control-hover, #8a9b90);
+}
+
 .faculty-settings__card input[type="text"]:focus,
 .faculty-settings__card input[type="email"]:focus,
-.faculty-settings__card input[type="password"]:focus {
+.faculty-settings__card input[type="password"]:focus,
+.faculty-settings__card select:focus-visible {
     outline: none;
     background: #ffffff;
     border-color: var(--primary, #0d432b);

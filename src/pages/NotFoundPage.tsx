@@ -25,7 +25,7 @@ export default function NotFoundPage() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[var(--primary-dark)]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-bold text-white transition-all hover:bg-[var(--primary-dark)] active:scale-[0.98]"
           >
             <FiArrowLeft aria-hidden="true" />
             Back to home

@@ -462,7 +462,7 @@ export default function RegisterStudentRecords() {
                     {activeYear && selectedYear && String(activeYear.id) !== String(selectedYear.id) && (
                         <button
                             type="button"
-                            className="shrink-0 rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800"
+                            className="shrink-0 cursor-pointer rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white transition-all hover:bg-blue-800 active:scale-[0.98]"
                             onClick={() => handleYearChange(String(activeYear.id))}
                         >
                             Switch to SY {activeYear.startYear}–{activeYear.endYear}
@@ -635,7 +635,7 @@ export default function RegisterStudentRecords() {
                         <button
                             type="button"
                             onClick={handleResetFilters}
-                            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#176B3A] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#0D4F2B] transition"
+                            className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#176B3A] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#0D4F2B] active:scale-[0.98]"
                         >
                             <FiRotateCcw className="h-3.5 w-3.5" />
                             Reset Filters
@@ -803,7 +803,7 @@ export default function RegisterStudentRecords() {
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => openSubjectDrilldown(subj, q)}
-                                                                    className={`sub-cell-badge ${badgeClass} cursor-pointer transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#176b3a]`}
+                                                                    className={`sub-cell-badge ${badgeClass} cursor-pointer transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176b3a]`}
                                                                     aria-label={`Quarter ${q} for ${subj.subjectName} in ${group.section}: ${submittedCount} of ${total} submitted`}
                                                                     title={`Click to inspect Quarter ${q} student submissions for ${subj.subjectName}`}
                                                                 >
@@ -858,7 +858,7 @@ export default function RegisterStudentRecords() {
                             </div>
                             <button
                                 type="button"
-                                className="tracker__modal-close grid h-9 w-9 shrink-0 place-items-center rounded-full text-lg cursor-pointer text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+                                className="tracker__modal-close grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--border-control,#c2cdc6)] bg-white text-lg cursor-pointer text-neutral-600 transition-all hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-neutral-100 hover:text-neutral-900 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
                                 onClick={() => setSubjectDrilldown(null)}
                                 aria-label="Close modal"
                             >
@@ -965,7 +965,7 @@ export default function RegisterStudentRecords() {
                             <button
                                 type="button"
                                 onClick={() => setSubjectDrilldown(null)}
-                                className="rounded-lg bg-[var(--surface-subtle)] px-4 py-2 text-sm font-semibold hover:bg-[var(--surface-subtle-hover)] dark:bg-slate-800 dark:hover:bg-slate-700"
+                                className="cursor-pointer rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-4 py-2 text-sm font-semibold text-neutral-700 transition-all hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle-hover)] active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                             >
                                 Close
                             </button>

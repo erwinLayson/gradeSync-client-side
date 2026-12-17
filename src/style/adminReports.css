@@ -36,43 +36,50 @@
 }
 
 .reports__select {
-  border: 1px solid var(--border-subtle, #e4e9e6);
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: var(--radius-sm, 6px);
   color: var(--text-dark);
   background-color: var(--surface-white);
   outline: none;
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
-.reports__select:hover {
-  border-color: var(--border-strong, #cfd7d2);
+.reports__select:hover:not(:disabled) {
+  border-color: var(--border-control-hover, #8a9b90);
   background-color: var(--surface-tint);
 }
 
+.reports__select:focus-visible,
 .reports__select:focus {
   background-color: var(--surface-white);
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
+.reports__select:disabled {
+  opacity: 0.6;
+  background-color: var(--surface-subtle);
+  cursor: not-allowed;
+}
+
 /* ---------- Report type cards ---------- */
 .reports__type {
-  border: 1px solid var(--border-subtle, #e4e9e6);
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: var(--radius-md, 10px);
   background: var(--surface-white);
   cursor: pointer;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .reports__type:hover {
   background: var(--surface-tint);
-  border-color: var(--border-strong, #cfd7d2);
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
 .reports__type:active {
-  opacity: 0.96;
+  transform: scale(0.99);
 }
 
 .reports__type--active {
@@ -204,51 +211,52 @@
 
 /* ---------- Download/print buttons ---------- */
 .reports__btn {
-  border: none;
+  border: 1px solid transparent;
   color: var(--text-on-dark);
   background: var(--gradient-brand);
   font-family: var(--font-sans);
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition-base), filter var(--transition-base), transform var(--transition-base);
+  transition: box-shadow var(--transition-base), filter var(--transition-base), transform var(--transition-fast);
 }
 
-.reports__btn:hover {
+.reports__btn:hover:not(:disabled) {
   box-shadow: var(--shadow-md);
-  filter: brightness(1.1);
+  filter: brightness(1.08);
 }
 
-.reports__btn:active {
-  transform: translateY(1px);
+.reports__btn:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .reports__btn:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
+.reports__btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .reports__btn--ghost {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--primary-dark);
-  background: var(--surface-subtle);
+  background: var(--surface-white);
   box-shadow: none;
 }
 
-.reports__btn--ghost:hover {
+.reports__btn--ghost:hover:not(:disabled) {
   background: var(--primary-light);
+  border-color: var(--primary);
   filter: none;
 }
 
 /* ---------- Recent reports ---------- */
 .reports__recent-row {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   border-radius: var(--radius-lg);
   background: var(--surface-tint);
-  transition: background var(--transition-fast);
-}
-
-.reports__recent-row:hover {
-  background: var(--primary-light);
 }
 
 .reports__recent-icon {
@@ -274,15 +282,25 @@
 
 .reports__recent-download {
   color: var(--primary-dark);
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   background: var(--surface-white);
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .reports__recent-download:hover {
   color: var(--text-on-dark);
   background: var(--primary);
+  border-color: var(--primary);
+}
+
+.reports__recent-download:active {
+  transform: scale(0.94);
+}
+
+.reports__recent-download:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 /* ---------- Empty placeholder panel ---------- */

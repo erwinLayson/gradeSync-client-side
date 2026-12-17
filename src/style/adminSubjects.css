@@ -57,21 +57,31 @@
 }
 
 .subjects__add:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
+.subjects__add:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .subjects__back {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--primary-dark);
-  background: var(--surface-subtle);
+  background: var(--surface-white);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .subjects__back:hover {
   background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.subjects__back:active {
+  transform: scale(0.98);
 }
 
 .subjects__back:focus-visible {
@@ -81,20 +91,26 @@
 
 /* ---------- Subject card ---------- */
 .subjects__item {
-  border: 1px solid var(--border-subtle, #e4e9e6);
+  border: 1px solid var(--border-control, #c2cdc6);
   border-radius: var(--radius-md, 10px);
   background: var(--surface-white);
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .subjects__item:hover {
-  border-color: var(--border-strong, #cfd7d2);
+  border-color: var(--primary);
   background: var(--surface-tint);
 }
 
+.subjects__item:active {
+  transform: scale(0.992);
+}
+
 .subjects__item:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
+  border-color: var(--primary);
 }
 
 .subjects__item-head {
@@ -180,20 +196,25 @@
 }
 
 .subjects-modal__close {
-  border: none;
+  border: 1px solid var(--border-subtle, #e4e9e6);
   color: var(--text-muted);
-  background: transparent;
+  background: var(--surface-tint);
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .subjects-modal__close:hover {
-  background: var(--surface-bg);
+  background: var(--surface-subtle);
+  border-color: var(--border-control, #c2cdc6);
   color: var(--text-dark);
 }
 
+.subjects-modal__close:active {
+  transform: scale(0.94);
+}
+
 .subjects-modal__close:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -223,46 +244,53 @@
 }
 
 .subjects-form__input {
-  border: none;
+  border: 1px solid var(--border-control, #c2cdc6);
   color: var(--text-input);
-  background: var(--surface-subtle);
+  background: var(--surface-white);
   outline: none;
   font-family: var(--font-sans);
-  transition: background var(--transition-base), box-shadow var(--transition-base);
+  transition: background var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .subjects-form__input::placeholder {
   color: var(--text-placeholder);
 }
 
-.subjects-form__input:hover {
-  background: var(--surface-subtle-hover);
+.subjects-form__input:hover:not(:disabled) {
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
+.subjects-form__input:focus-visible,
 .subjects-form__input:focus {
+  border-color: var(--primary);
   background: var(--surface-white);
-  box-shadow: 0 0 0 2px var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 67, 43, 0.12);
 }
 
 .subjects-form__footer {
-  border-top: none;
+  border-top: 1px solid var(--border-subtle, #e4e9e6);
 }
 
 .subjects-form__cancel {
-  border: none;
-  color: var(--text-body);
-  background: var(--surface-subtle);
+  border: 1px solid var(--border-control, #c2cdc6);
+  color: var(--text-dark);
+  background: var(--surface-white);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.subjects-form__cancel:hover {
-  background: var(--surface-subtle-hover);
+.subjects-form__cancel:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: var(--border-control-hover, #8a9b90);
+}
+
+.subjects-form__cancel:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .subjects-form__cancel:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -274,20 +302,25 @@
   font-family: var(--font-sans);
   cursor: pointer;
   box-shadow: none;
-  transition: background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.subjects-form__submit:hover {
+.subjects-form__submit:hover:not(:disabled) {
   background: var(--primary-hover);
 }
 
-.subjects-form__submit:active {
-  opacity: 0.95;
+.subjects-form__submit:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .subjects-form__submit:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+.subjects-form__submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 /* ---------- Selected subject details ---------- */
@@ -415,20 +448,25 @@
 
 /* Remove-faculty button on each assigned-faculty row */
 .subjects__faculties-remove {
-  border: none;
-  color: var(--text-muted);
-  background: var(--surface-bg);
+  border: 1px solid var(--border-control, #c2cdc6);
+  color: var(--text-body);
+  background: var(--surface-white);
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .subjects__faculties-remove:hover {
   color: var(--error);
+  border-color: #fca5a5;
   background: #fef2f2;
 }
 
+.subjects__faculties-remove:active {
+  transform: scale(0.94);
+}
+
 .subjects__faculties-remove:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -438,39 +476,45 @@
 }
 
 .subjects__item-action {
-  border: none;
-  color: var(--text-muted);
-  background: var(--surface-bg);
+  border: 1px solid var(--border-control, #c2cdc6);
+  color: var(--text-body);
+  background: var(--surface-white);
   cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .subjects__item-action:hover {
   color: var(--primary-dark);
+  border-color: var(--primary);
   background: var(--accent-light);
+}
+
+.subjects__item-action:active {
+  transform: scale(0.94);
 }
 
 .subjects__item-action--danger:hover {
   color: var(--error);
+  border-color: #fca5a5;
   background: #fef2f2;
 }
 
 .subjects__item-action:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
 .subjects__faculties-button:hover {
   box-shadow: var(--shadow-md);
-  filter: brightness(1.1);
+  filter: brightness(1.08);
 }
 
 .subjects__faculties-button:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .subjects__faculties-button:focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -486,22 +530,24 @@
 }
 
 .unassign-faculty-form__field {
-  border: none;
-  background: var(--surface-tint);
-  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+  border: 1px solid var(--border-control, #c2cdc6);
+  background: var(--surface-white);
+  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .unassign-faculty-form__field:hover {
-  background: var(--surface-subtle);
+  background: var(--surface-tint);
+  border-color: var(--border-control-hover, #8a9b90);
 }
 
 .unassign-faculty-form__field:has(input:checked) {
   background: var(--primary-light);
-  box-shadow: 0 0 0 2px var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
 }
 
 .unassign-faculty-form__field:has(input:focus-visible) {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 

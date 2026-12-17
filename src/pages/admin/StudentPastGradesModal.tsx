@@ -84,7 +84,7 @@ export default function StudentPastGradesModal({
                     </div>
                     <button
                         type="button"
-                        className="rounded p-1 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-700"
+                        className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-subtle,#e4e9e6)] bg-white text-neutral-500 transition hover:border-[var(--border-control,#c2cdc6)] hover:bg-neutral-100 hover:text-neutral-800 active:scale-95"
                         onClick={onClose}
                         aria-label="Close past grades dialog"
                     >
@@ -224,7 +224,7 @@ export default function StudentPastGradesModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg bg-[var(--surface-subtle)] px-4 py-1.5 text-xs font-medium text-neutral-700 hover:bg-[var(--surface-subtle-hover)]"
+                        className="cursor-pointer rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-4 py-1.5 text-xs font-semibold text-neutral-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle)] active:scale-[0.98]"
                     >
                         Close
                     </button>

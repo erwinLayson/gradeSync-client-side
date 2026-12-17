@@ -391,15 +391,14 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                             <button
                                 type="button"
                                 onClick={selectAllEnrollments}
-                                className="font-medium text-blue-600 hover:underline cursor-pointer"
+                                className="cursor-pointer rounded-md border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--primary)] transition hover:border-[var(--primary)] hover:bg-[var(--primary-light)] active:scale-[0.98]"
                             >
                                 Select All
                             </button>
-                            <span>·</span>
                             <button
                                 type="button"
                                 onClick={clearAllEnrollments}
-                                className="font-medium text-neutral-500 hover:underline cursor-pointer"
+                                className="cursor-pointer rounded-md border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-1 text-xs font-semibold text-neutral-600 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle)] hover:text-neutral-900 active:scale-[0.98]"
                             >
                                 Deselect All
                             </button>
@@ -414,16 +413,16 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                             return (
                                 <label
                                     key={cls.enrollmentId}
-                                    className={`flex items-start gap-3.5 p-3.5 rounded-xl transition-all cursor-pointer ${isSelected
-                                        ? "bg-blue-50/70 ring-1 ring-blue-500/40"
-                                        : "bg-[var(--surface-tint)] hover:bg-[var(--surface-subtle)]"
+                                    className={`flex items-start gap-3.5 p-3.5 rounded-xl border transition-all cursor-pointer ${isSelected
+                                        ? "border-[var(--primary)] bg-[var(--primary-light)] ring-1 ring-[var(--primary)]/30"
+                                        : "border-[var(--border-control,#c2cdc6)] bg-white hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-tint)]"
                                         }`}
                                 >
                                     <input
                                         type="checkbox"
                                         checked={isSelected}
                                         onChange={() => toggleEnrollmentSelection(cls.enrollmentId)}
-                                        className="mt-1 h-4 w-4 rounded border-neutral-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                                        className="mt-1 h-4 w-4 rounded border-neutral-300 text-[var(--primary)] focus:ring-[var(--primary)] cursor-pointer"
                                     />
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center justify-between gap-2">
@@ -1051,7 +1050,7 @@ export default function StudentManagement({ basePath }: StudentManagementProps) 
                         {hasActiveFilter && (
                             <button
                                 type="button"
-                                className="students__clear-filters ml-1 inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition cursor-pointer"
+                                className="students__clear-filters ml-1 inline-flex cursor-pointer items-center gap-1 rounded-md border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle)] hover:text-slate-900 active:scale-[0.98]"
                                 onClick={() => {
                                     setSearchDraft("");
                                     setSearchParams({});

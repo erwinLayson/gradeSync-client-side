@@ -781,7 +781,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
               type="button"
               onClick={handleCloseReview}
               aria-label="Close dialog"
-              className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300"
+              className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white text-slate-500 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-slate-100 hover:text-slate-700 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:hover:text-slate-300"
             >
               <FiX className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -1049,7 +1049,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                     <button
                       type="button"
                       onClick={() => setIsRevokeOpen(true)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 dark:bg-slate-800 dark:text-rose-300 dark:hover:bg-slate-700"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:border-rose-300 hover:bg-rose-100 active:scale-[0.98] dark:border-rose-800/60 dark:bg-slate-800 dark:text-rose-300 dark:hover:bg-slate-700"
                     >
                       <FiSlash className="h-3.5 w-3.5" />
                       <span>Revoke Permission</span>
@@ -1125,7 +1125,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
             <button
               type="button"
               onClick={handleCloseReview}
-              className="rounded-lg bg-[var(--surface-subtle)] px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[var(--surface-subtle-hover)] dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="cursor-pointer rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle-hover)] active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               Close
             </button>
@@ -1135,7 +1135,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 <button
                   type="button"
                   onClick={() => setIsRejectOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 dark:bg-slate-800 dark:text-rose-300 dark:hover:bg-slate-700"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:border-rose-300 hover:bg-rose-100 active:scale-[0.98] dark:border-rose-800/60 dark:bg-slate-800 dark:text-rose-300 dark:hover:bg-slate-700"
                 >
                   <FiXCircle className="h-4 w-4" />
                   <span>Reject</span>
@@ -1144,7 +1144,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 <button
                   type="button"
                   onClick={() => setIsApproveOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none dark:bg-emerald-700 dark:hover:bg-emerald-600"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.98] dark:bg-emerald-700 dark:hover:bg-emerald-600"
                 >
                   <FiCheckCircle className="h-4 w-4" />
                   <span>Approve Amendment</span>
@@ -1191,7 +1191,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                   value={approveDurationHours}
                   onChange={(e) => setApproveDurationHours(Number(e.target.value))}
                   disabled={isSubmittingApprove}
-                  className="w-full rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:bg-slate-800 dark:text-slate-200"
+                  className="w-full cursor-pointer rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-3 py-2 text-xs text-slate-800 transition hover:border-[var(--border-control-hover,#8a9b90)] focus-visible:border-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600/30 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 >
                   <option value={12}>12 Hours</option>
                   <option value={24}>24 Hours (Default Standard)</option>
@@ -1213,7 +1213,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                   onChange={(e) => setApproveReviewNotes(e.target.value)}
                   placeholder="Optional approval notes for the audit trail..."
                   disabled={isSubmittingApprove}
-                  className="w-full rounded-lg bg-[var(--surface-subtle)] p-2.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:bg-slate-800 dark:text-slate-200"
+                  className="w-full rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white p-2.5 text-xs text-slate-800 placeholder-slate-400 transition hover:border-[var(--border-control-hover,#8a9b90)] focus-visible:border-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600/30 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 />
               </div>
             </div>
@@ -1223,7 +1223,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 type="button"
                 onClick={() => setIsApproveOpen(false)}
                 disabled={isSubmittingApprove}
-                className="rounded-lg bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                className="cursor-pointer rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle-hover)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
               >
                 Cancel
               </button>
@@ -1231,7 +1231,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 type="button"
                 onClick={handleConfirmApprove}
                 disabled={isSubmittingApprove}
-                className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm,6px)] bg-[var(--primary,#0d432b)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--primary-hover,#093220)] disabled:opacity-50"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm,6px)] bg-[var(--primary,#0d432b)] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--primary-hover,#093220)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmittingApprove ? "Approving…" : "Confirm Approval"}
               </button>
@@ -1277,7 +1277,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 onChange={(e) => setRejectionReason(e.target.value)}
                 placeholder="Explain why this amendment request is being rejected..."
                 disabled={isSubmittingReject}
-                className="w-full rounded-lg bg-[var(--surface-subtle)] p-2.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 dark:bg-slate-800 dark:text-slate-200"
+                className="w-full rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white p-2.5 text-xs text-slate-800 placeholder-slate-400 transition hover:border-[var(--border-control-hover,#8a9b90)] focus-visible:border-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/30 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               />
               <p className="text-[11px] text-slate-500">
                 This note will be recorded permanently in the audit trail and visible to the requesting faculty member.
@@ -1289,7 +1289,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 type="button"
                 onClick={() => setIsRejectOpen(false)}
                 disabled={isSubmittingReject}
-                className="rounded-lg bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                className="cursor-pointer rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle-hover)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
               >
                 Cancel
               </button>
@@ -1297,7 +1297,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 type="button"
                 onClick={handleConfirmReject}
                 disabled={isSubmittingReject || !rejectionReason.trim()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-rose-700 disabled:opacity-50"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmittingReject ? "Rejecting…" : "Confirm Rejection"}
               </button>
@@ -1343,7 +1343,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 onChange={(e) => setRevocationReason(e.target.value)}
                 placeholder="Reason for revoking permission before expiration..."
                 disabled={isSubmittingRevoke}
-                className="w-full rounded-lg bg-[var(--surface-subtle)] p-2.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:bg-slate-800 dark:text-slate-200"
+                className="w-full rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white p-2.5 text-xs text-slate-800 placeholder-slate-400 transition hover:border-[var(--border-control-hover,#8a9b90)] focus-visible:border-purple-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/30 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               />
             </div>
 
@@ -1352,7 +1352,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 type="button"
                 onClick={() => setIsRevokeOpen(false)}
                 disabled={isSubmittingRevoke}
-                className="rounded-lg bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[var(--surface-subtle-hover)] disabled:opacity-50 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                className="cursor-pointer rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle-hover)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
               >
                 Cancel
               </button>
@@ -1360,7 +1360,7 @@ export default function RegisterAmendments({ embedded = false }: RegisterAmendme
                 type="button"
                 onClick={handleConfirmRevoke}
                 disabled={isSubmittingRevoke}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-rose-700 disabled:opacity-50"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmittingRevoke ? "Revoking…" : "Confirm Revocation"}
               </button>

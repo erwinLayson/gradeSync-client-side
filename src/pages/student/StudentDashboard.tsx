@@ -4,6 +4,7 @@ import {
     FiAward,
     FiBookOpen,
     FiCalendar,
+    FiChevronRight,
     FiHome,
     FiUser,
 } from "react-icons/fi";
@@ -208,7 +209,10 @@ export default function StudentDashboard() {
                                     role="button"
                                     tabIndex={0}
                                     onKeyDown={(e) => {
-                                        if (e.key === "Enter" || e.key === " ") {
+                                        if (e.key === " ") {
+                                            e.preventDefault();
+                                            navigate("/student/classrooms");
+                                        } else if (e.key === "Enter") {
                                             navigate("/student/classrooms");
                                         }
                                     }}
@@ -229,6 +233,9 @@ export default function StudentDashboard() {
                                                 {subject.faculty ? ` • ${subject.faculty}` : ""}
                                             </p>
                                         </div>
+                                        <span className="student-dashboard__subject-chevron" aria-hidden="true">
+                                            <FiChevronRight />
+                                        </span>
                                     </div>
 
                                     <div className="student-dashboard__metrics-row">

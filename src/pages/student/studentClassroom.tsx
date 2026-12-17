@@ -215,7 +215,7 @@ export default function StudentClassroom() {
                                     (nextClass?.subjects[0]?.quarters.length || quarters.length);
                                 setActiveQuarter((prev) => (prev > nextQCount ? nextQCount : prev));
                             }}
-                            className="rounded-xl bg-[var(--surface-subtle)] px-3 py-1.5 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                            className="rounded-xl border border-[var(--border-control,#c2cdc6)] bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 hover:border-[var(--border-control-hover,#8a9b90)] focus-visible:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[var(--primary)]/25"
                         >
                             {classes.map((cls) => (
                                 <option key={cls.enrollmentId} value={cls.enrollmentId}>
@@ -334,7 +334,7 @@ export default function StudentClassroom() {
                     ariaLabel="Subject details tabs"
                 />
 
-                <div className="flex items-center gap-1 rounded-xl bg-[var(--surface-subtle)] p-1" role="group" aria-label="Select quarter">
+                <div className="flex items-center gap-1 rounded-xl border border-[var(--border-subtle,#e4e9e6)] bg-[var(--surface-tint,#f8faf9)] p-1" role="group" aria-label="Select quarter">
                     {Array.from(
                         { length: selectedClass.numQuarters ?? (selectedClass.subjects[0]?.quarters.length || quarters.length) },
                         (_, i) => i + 1
@@ -342,9 +342,10 @@ export default function StudentClassroom() {
                         <button
                             key={quarter}
                             type="button"
-                            className={`inline-flex cursor-pointer items-center rounded-lg px-3 py-1.5 text-[0.8125rem] font-bold transition ${activeQuarter === quarter
+                            aria-pressed={activeQuarter === quarter}
+                            className={`inline-flex cursor-pointer items-center rounded-lg px-3 py-1.5 text-[0.8125rem] font-bold transition active:scale-[0.97] ${activeQuarter === quarter
                                 ? "student-classes__quarter--active"
-                                : "text-neutral-500 hover:text-neutral-800"
+                                : "border border-transparent text-neutral-600 hover:border-[var(--border-subtle,#e4e9e6)] hover:bg-white hover:text-neutral-900"
                                 }`}
                             onClick={() => setActiveQuarter(quarter)}
                         >
@@ -457,7 +458,7 @@ export default function StudentClassroom() {
                                     id="matrix-subject-filter"
                                     value={selectedSubjectFilter}
                                     onChange={(e) => setSelectedSubjectFilter(e.target.value)}
-                                    className="rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 min-w-[200px]"
+                                    className="rounded-xl border border-[var(--border-control,#c2cdc6)] bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:border-[var(--border-control-hover,#8a9b90)] focus-visible:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[var(--primary)]/25 min-w-[200px]"
                                 >
                                     <option value="">All Subjects</option>
                                     {selectedClass.subjects.map((sub) => (
@@ -478,7 +479,7 @@ export default function StudentClassroom() {
                                     value={activitiesDateFrom}
                                     max={activitiesDateTo || undefined}
                                     onChange={(e) => setActivitiesDateFrom(e.target.value)}
-                                    className="rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                                    className="cursor-pointer rounded-xl border border-[var(--border-control,#c2cdc6)] bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:border-[var(--border-control-hover,#8a9b90)] focus-visible:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[var(--primary)]/25"
                                 />
                             </div>
 
@@ -492,7 +493,7 @@ export default function StudentClassroom() {
                                     value={activitiesDateTo}
                                     min={activitiesDateFrom || undefined}
                                     onChange={(e) => setActivitiesDateTo(e.target.value)}
-                                    className="rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                                    className="cursor-pointer rounded-xl border border-[var(--border-control,#c2cdc6)] bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:border-[var(--border-control-hover,#8a9b90)] focus-visible:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[var(--primary)]/25"
                                 />
                             </div>
 
@@ -503,7 +504,7 @@ export default function StudentClassroom() {
                                     setActivitiesDateFrom("");
                                     setActivitiesDateTo("");
                                 }}
-                                className="rounded-xl bg-[var(--surface-subtle)] px-4 py-2 text-xs font-semibold text-neutral-700 hover:bg-[var(--surface-subtle-hover)] transition cursor-pointer"
+                                className="cursor-pointer rounded-xl border border-[var(--border-control,#c2cdc6)] bg-white px-4 py-2 text-xs font-semibold text-neutral-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle)] active:scale-[0.98]"
                             >
                                 Clear Filter
                             </button>
@@ -548,7 +549,7 @@ export default function StudentClassroom() {
                                     <button
                                         type="button"
                                         onClick={() => setIsSubjectCollapsed((prev) => !prev)}
-                                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg bg-[var(--surface-subtle)] text-neutral-800 hover:bg-[var(--surface-subtle-hover)] active:scale-95 transition cursor-pointer"
+                                        className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-1 text-xs font-bold text-neutral-800 transition hover:bg-[var(--surface-subtle)] active:scale-95"
                                         aria-label={isSubjectCollapsed ? "Expand Subject Column" : "Collapse Subject Column"}
                                     >
                                         {isSubjectCollapsed ? (
@@ -618,7 +619,7 @@ export default function StudentClassroom() {
                                                         <button
                                                             type="button"
                                                             onClick={() => setIsSubjectCollapsed((prev) => !prev)}
-                                                            className="md:hidden inline-flex items-center justify-center p-1 rounded-md bg-neutral-200/70 hover:bg-neutral-200 text-neutral-700 transition active:scale-95 cursor-pointer shrink-0"
+                                                            className="md:hidden inline-flex items-center justify-center p-1.5 rounded-md border border-[var(--border-control,#c2cdc6)] bg-white hover:bg-neutral-100 text-neutral-700 transition active:scale-95 cursor-pointer shrink-0"
                                                             title={isSubjectCollapsed ? "Expand Subject Column" : "Collapse Subject Column"}
                                                             aria-label={isSubjectCollapsed ? "Expand Subject Column" : "Collapse Subject Column"}
                                                         >
@@ -783,7 +784,7 @@ export default function StudentClassroom() {
                                     id="attendance-subject-filter"
                                     value={attendanceSubjectFilter}
                                     onChange={(e) => setAttendanceSubjectFilter(e.target.value)}
-                                    className="rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 min-w-[200px]"
+                                    className="rounded-xl border border-[var(--border-control,#c2cdc6)] bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:border-[var(--border-control-hover,#8a9b90)] focus-visible:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[var(--primary)]/25 min-w-[200px]"
                                 >
                                     <option value="">All Subjects</option>
                                     {selectedClass.subjects.map((sub) => (
@@ -804,7 +805,7 @@ export default function StudentClassroom() {
                                     value={attendanceDateFrom}
                                     max={attendanceDateTo || undefined}
                                     onChange={(e) => setAttendanceDateFrom(e.target.value)}
-                                    className="rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                                    className="cursor-pointer rounded-xl border border-[var(--border-control,#c2cdc6)] bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:border-[var(--border-control-hover,#8a9b90)] focus-visible:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[var(--primary)]/25"
                                 />
                             </div>
 
@@ -818,7 +819,7 @@ export default function StudentClassroom() {
                                     value={attendanceDateTo}
                                     min={attendanceDateFrom || undefined}
                                     onChange={(e) => setAttendanceDateTo(e.target.value)}
-                                    className="rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                                    className="cursor-pointer rounded-xl border border-[var(--border-control,#c2cdc6)] bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:border-[var(--border-control-hover,#8a9b90)] focus-visible:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[var(--primary)]/25"
                                 />
                             </div>
 
@@ -829,7 +830,7 @@ export default function StudentClassroom() {
                                     setAttendanceDateFrom("");
                                     setAttendanceDateTo("");
                                 }}
-                                className="rounded-xl bg-[var(--surface-subtle)] px-4 py-2 text-xs font-semibold text-neutral-700 hover:bg-[var(--surface-subtle-hover)] transition cursor-pointer"
+                                className="cursor-pointer rounded-xl border border-[var(--border-control,#c2cdc6)] bg-white px-4 py-2 text-xs font-semibold text-neutral-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle)] active:scale-[0.98]"
                             >
                                 Clear Filter
                             </button>
@@ -914,7 +915,7 @@ export default function StudentClassroom() {
                                     <button
                                         type="button"
                                         onClick={() => setIsAttendanceSubjectCollapsed((prev) => !prev)}
-                                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg bg-[var(--surface-subtle)] text-neutral-800 hover:bg-[var(--surface-subtle-hover)] active:scale-95 transition cursor-pointer"
+                                        className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-1 text-xs font-bold text-neutral-800 transition hover:bg-[var(--surface-subtle)] active:scale-95"
                                         aria-label={isAttendanceSubjectCollapsed ? "Expand Subject Column" : "Collapse Subject Column"}
                                     >
                                         {isAttendanceSubjectCollapsed ? (
@@ -988,7 +989,7 @@ export default function StudentClassroom() {
                                                         <button
                                                             type="button"
                                                             onClick={() => setIsAttendanceSubjectCollapsed((prev) => !prev)}
-                                                            className="md:hidden inline-flex items-center justify-center p-1 rounded-md bg-neutral-200/70 hover:bg-neutral-200 text-neutral-700 transition active:scale-95 cursor-pointer shrink-0"
+                                                            className="md:hidden inline-flex items-center justify-center p-1.5 rounded-md border border-[var(--border-control,#c2cdc6)] bg-white hover:bg-neutral-100 text-neutral-700 transition active:scale-95 cursor-pointer shrink-0"
                                                             title={isAttendanceSubjectCollapsed ? "Expand Subject Column" : "Collapse Subject Column"}
                                                             aria-label={isAttendanceSubjectCollapsed ? "Expand Subject Column" : "Collapse Subject Column"}
                                                         >

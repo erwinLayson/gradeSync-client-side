@@ -734,7 +734,7 @@ export default function FacultyGradebook() {
                     <button
                         type="button"
                         onClick={() => navigate("/faculty/amendments")}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:bg-slate-800 dark:text-amber-300"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-100 active:scale-[0.98] dark:border-amber-700 dark:bg-slate-800 dark:text-amber-300"
                     >
                         <FiFileText aria-hidden="true" />
                         View My Amendment Requests
@@ -993,7 +993,7 @@ export default function FacultyGradebook() {
                                             <button
                                                 type="button"
                                                 onClick={() => setIsStudentColCollapsed((prev) => !prev)}
-                                                className="p-1 rounded hover:bg-gray-200 text-gray-500 hover:text-gray-800 transition-colors cursor-pointer shrink-0"
+                                                className="cursor-pointer rounded-md border border-[var(--border-control,#c2cdc6)] bg-white p-1.5 text-gray-600 transition hover:border-[var(--primary)] hover:bg-[var(--primary-light)] hover:text-gray-900 active:scale-95 shrink-0"
                                                 title={isStudentColCollapsed ? "Expand student column" : "Collapse student column"}
                                                 aria-label={isStudentColCollapsed ? "Expand student column" : "Collapse student column"}
                                             >
@@ -1083,22 +1083,24 @@ export default function FacultyGradebook() {
                                                         )}
                                                         {/* Edit / Delete quick controls */}
                                                         {!isQuarterLocked && (
-                                                            <div className="flex items-center gap-1 mt-0.5 opacity-60 hover:opacity-100 transition-opacity">
+                                                            <div className="flex items-center gap-1.5 mt-0.5 opacity-90 group-hover/item:opacity-100 transition-opacity">
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => openEditModal(assessment)}
                                                                     title={`Edit ${assessment.title}`}
-                                                                    className="p-1 hover:text-[#176B3A] rounded hover:bg-gray-200 cursor-pointer"
+                                                                    aria-label={`Edit ${assessment.title}`}
+                                                                    className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded border border-[var(--border-control,#c2cdc6)] bg-white text-slate-600 transition hover:border-[var(--primary)] hover:bg-[var(--primary-light)] hover:text-[#176B3A] active:scale-95"
                                                                 >
-                                                                    <FiEdit3 className="w-3 h-3" />
+                                                                    <FiEdit3 className="w-3 h-3" aria-hidden="true" />
                                                                 </button>
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => setDeletingAssessment(assessment)}
                                                                     title={`Delete ${assessment.title}`}
-                                                                    className="p-1 hover:text-red-600 rounded hover:bg-red-50 cursor-pointer"
+                                                                    aria-label={`Delete ${assessment.title}`}
+                                                                    className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded border border-[var(--border-control,#c2cdc6)] bg-white text-slate-600 transition hover:border-red-300 hover:bg-red-50 hover:text-red-600 active:scale-95"
                                                                 >
-                                                                    <FiTrash2 className="w-3 h-3" />
+                                                                    <FiTrash2 className="w-3 h-3" aria-hidden="true" />
                                                                 </button>
                                                             </div>
                                                         )}
@@ -1208,6 +1210,7 @@ export default function FacultyGradebook() {
                                                                             <button
                                                                                 type="button"
                                                                                 title="Save amended score"
+                                                                                aria-label={`Save amended score for ${student.fullname} in ${assessment.title}`}
                                                                                 onClick={() =>
                                                                                     handleSaveAmendedScore(
                                                                                         assessment.id,
@@ -1215,7 +1218,7 @@ export default function FacultyGradebook() {
                                                                                         Number(currentVal),
                                                                                     )
                                                                                 }
-                                                                                className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded bg-emerald-600 text-white shadow hover:bg-emerald-700"
+                                                                                className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded bg-emerald-600 text-white shadow transition hover:bg-emerald-700 active:scale-95"
                                                                             >
                                                                                 <FiSave className="w-3.5 h-3.5" aria-hidden="true" />
                                                                             </button>
@@ -1234,13 +1237,14 @@ export default function FacultyGradebook() {
                                                                                 <button
                                                                                     type="button"
                                                                                     title="Request Amendment"
+                                                                                    aria-label={`Request amendment for ${student.fullname} in ${assessment.title}`}
                                                                                     onClick={() =>
                                                                                         setAmendmentTarget({
                                                                                             student,
                                                                                             assessment,
                                                                                         })
                                                                                     }
-                                                                                    className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded text-slate-400 hover:bg-amber-100 hover:text-amber-700"
+                                                                                    className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded border border-[var(--border-control,#c2cdc6)] bg-white text-slate-600 transition hover:border-amber-300 hover:bg-amber-100 hover:text-amber-800 active:scale-95"
                                                                                 >
                                                                                     <FiEdit3 className="w-3 h-3" aria-hidden="true" />
                                                                                 </button>

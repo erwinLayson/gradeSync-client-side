@@ -320,7 +320,15 @@ export default function AdminFaculties() {
                                 {faculties.map((faculty) => (
                                     <tr key={faculty.id}
                                         className="data-table__row data-table__row--clickable"
+                                        tabIndex={0}
                                         onClick={() => handleSelectedFacultyClickEvent(faculty)}
+                                        onKeyDown={(e) => {
+                                            if ((e.target as HTMLElement).closest("button")) return;
+                                            if (e.key === "Enter" || e.key === " ") {
+                                                e.preventDefault();
+                                                handleSelectedFacultyClickEvent(faculty);
+                                            }
+                                        }}
                                     >
                                         <td className="data-table__td data-table__td--mono">{faculty.id}</td>
                                         <td className="data-table__td data-table__td--primary">{faculty.fullname}</td>

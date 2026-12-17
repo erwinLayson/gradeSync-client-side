@@ -350,9 +350,9 @@ export default function FacultyStudentRecords() {
                                         key={s.classSubjectId}
                                         type="button"
                                         onClick={() => setSelectedSubjectId(s.classSubjectId)}
-                                        className={`flex min-w-[200px] flex-col items-start rounded-xl p-3 text-left transition-all ${isSelected
-                                            ? "bg-emerald-50 ring-2 ring-emerald-500/40 dark:bg-emerald-950/40"
-                                            : "bg-white hover:bg-[var(--surface-tint)] dark:bg-slate-900 dark:hover:bg-slate-800"
+                                        className={`flex min-w-[200px] cursor-pointer flex-col items-start rounded-xl border p-3 text-left transition-all active:scale-[0.985] ${isSelected
+                                            ? "border-[var(--primary)] bg-emerald-50 ring-1 ring-[var(--primary)]/35 dark:border-emerald-500 dark:bg-emerald-950/40"
+                                            : "border-[var(--border-control,#c2cdc6)] bg-white hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-tint)] dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
                                             }`}
                                     >
                                         <div className="flex w-full items-center justify-between gap-2">
@@ -403,7 +403,7 @@ export default function FacultyStudentRecords() {
                                         type="button"
                                         disabled={submissionsLocked || submittingAllSubject || subjectProgress.pending === 0}
                                         onClick={() => setConfirmSubmitAllSubject(true)}
-                                        className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--primary,#0d432b)] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-[var(--primary-hover,#093220)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                                     >
                                         <FiSend className="h-3.5 w-3.5" />
                                         Submit All Pending ({subjectProgress.pending})
@@ -451,7 +451,7 @@ export default function FacultyStudentRecords() {
                                 </label>
                                 <select
                                     id="subject-quarter-select"
-                                    className="rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:bg-slate-800 dark:text-white"
+                                    className="cursor-pointer rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-1 text-xs font-bold text-slate-900 hover:border-[var(--border-control-hover,#8a9b90)] focus-visible:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[var(--primary)]/25 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                                     value={quarter}
                                     onChange={(e) => {
                                         hasUserSelectedQuarterRef.current = true;
@@ -604,7 +604,7 @@ export default function FacultyStudentRecords() {
                                                                     type="button"
                                                                     disabled={submissionsLocked}
                                                                     onClick={() => setActiveAmendStudent(student)}
-                                                                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 transition hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300"
+                                                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 transition hover:bg-emerald-100 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
                                                                 >
                                                                     <FiEdit3 className="h-3.5 w-3.5 text-emerald-600" />
                                                                     Amend Record
@@ -619,7 +619,7 @@ export default function FacultyStudentRecords() {
                                                                     type="button"
                                                                     disabled={submissionsLocked}
                                                                     onClick={() => setAmendmentSubjectStudent(student)}
-                                                                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:bg-[var(--surface-subtle-hover)] dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                                                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                                                                 >
                                                                     <FiEdit3 className="h-3.5 w-3.5" />
                                                                     Request Amendment
@@ -630,7 +630,7 @@ export default function FacultyStudentRecords() {
                                                                 type="button"
                                                                 disabled={isBusy || submissionsLocked || student.quarterGrade === null}
                                                                 onClick={() => handleSubmitOneSubject(student)}
-                                                                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--primary,#0d432b)] px-2.5 py-1 text-[11px] font-bold text-white shadow-sm transition hover:bg-[var(--primary-hover,#093220)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
                                                             >
                                                                 {isBusy ? (
                                                                     <FiRefreshCw className="h-3.5 w-3.5 animate-spin" />
@@ -891,9 +891,10 @@ export default function FacultyStudentRecords() {
                             <button
                                 type="button"
                                 onClick={() => setReviewingAdviserStudent(null)}
-                                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800"
+                                aria-label="Close dialog"
+                                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-subtle,#e4e9e6)] bg-white text-slate-500 transition hover:border-[var(--border-control,#c2cdc6)] hover:bg-slate-100 hover:text-slate-700 active:scale-95 dark:border-slate-700 dark:bg-slate-800"
                             >
-                                <FiX className="h-5 w-5" />
+                                <FiX className="h-5 w-5" aria-hidden="true" />
                             </button>
                         </header>
 
@@ -925,7 +926,7 @@ export default function FacultyStudentRecords() {
                             <button
                                 type="button"
                                 onClick={() => setReviewingAdviserStudent(null)}
-                                className="rounded-lg bg-[var(--surface-subtle)] px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[var(--surface-subtle-hover)] dark:bg-slate-800 dark:text-slate-300"
+                                className="cursor-pointer rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--surface-subtle)] active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                             >
                                 Cancel
                             </button>
@@ -933,9 +934,9 @@ export default function FacultyStudentRecords() {
                                 type="button"
                                 disabled={missingSubjectsFor(reviewingAdviserStudent).length > 0 || submittingAdviserEnrollmentId !== null}
                                 onClick={() => handleSubmitOneAdviser(reviewingAdviserStudent)}
-                                className="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+                                className="cursor-pointer rounded-lg bg-[var(--primary,#0d432b)] px-4 py-1.5 text-xs font-bold text-white transition hover:bg-[var(--primary-hover,#093220)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                                Submit Record
+                                {submittingAdviserEnrollmentId !== null ? "Submitting…" : "Submit Record"}
                             </button>
                         </footer>
                     </div>

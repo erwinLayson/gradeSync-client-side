@@ -68,12 +68,6 @@
   border: 1px solid var(--border-subtle, #e4e9e6);
   background: var(--surface-white);
   box-shadow: none;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.student-prospectus__stat:hover {
-  border-color: var(--border-strong, #cfd7d2);
-  background: var(--surface-tint);
 }
 
 .student-prospectus__stat-icon {

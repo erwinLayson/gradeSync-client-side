@@ -402,7 +402,7 @@ export default function FacultyMyClass() {
                                                 <button
                                                     type="button"
                                                     onClick={() => setIsStudentColCollapsed((prev) => !prev)}
-                                                    className="p-1 rounded hover:bg-gray-100 text-gray-500 hover:text-gray-800 transition-colors cursor-pointer shrink-0"
+                                                    className="cursor-pointer rounded-md border border-[var(--border-control,#c2cdc6)] bg-white p-1.5 text-gray-600 transition hover:border-[var(--primary)] hover:bg-[var(--primary-light)] hover:text-gray-900 active:scale-95 shrink-0"
                                                     title={isStudentColCollapsed ? "Expand student column" : "Collapse student column"}
                                                     aria-label={isStudentColCollapsed ? "Expand student column" : "Collapse student column"}
                                                 >

@@ -99,7 +99,7 @@ export default function RegisterDashboard() {
             <button
               type="button"
               onClick={() => void refetch()}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-4 py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:bg-[var(--primary-light)] hover:text-[#176B3A]"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-4 py-2.5 text-sm font-semibold text-neutral-700 transition-all hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--primary-light)] hover:text-[#176B3A] active:scale-[0.98]"
             >
               <FiRefreshCw aria-hidden="true" />
               Retry
@@ -439,7 +439,7 @@ export default function RegisterDashboard() {
 
             <button
               type="button"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-4 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:bg-[var(--primary-light)] hover:text-[#176B3A]"
+              className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-4 py-2.5 text-xs font-bold text-slate-800 transition-all hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--primary-light)] hover:text-[#176B3A] active:scale-[0.98]"
               onClick={() => navigate("/register/students")}
             >
               <span>Go to Student Records</span>

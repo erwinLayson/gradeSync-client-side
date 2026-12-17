@@ -310,7 +310,7 @@ function SectionCard({ sectionKey, dirty, saving, error, savedAt, children, onSa
                     )}
                     <button
                         type="button"
-                        className="inline-flex items-center gap-2 rounded-xl bg-[var(--surface-subtle)] px-3 py-2 text-xs font-bold text-neutral-700 transition hover:bg-[var(--primary-light)] hover:text-[var(--primary)] disabled:opacity-50"
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-control,#c2cdc6)] bg-white px-3 py-2 text-xs font-bold text-neutral-700 transition hover:enabled:border-[var(--border-control-hover,#8a9b90)] hover:enabled:bg-[var(--primary-light)] hover:enabled:text-[var(--primary)] active:enabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                         onClick={onReset}
                         disabled={!dirty || saving}
                     >
@@ -319,7 +319,7 @@ function SectionCard({ sectionKey, dirty, saving, error, savedAt, children, onSa
                     </button>
                     <button
                         type="button"
-                        className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-110 disabled:opacity-60"
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--primary)] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:enabled:brightness-110 active:enabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                         onClick={onSave}
                         disabled={!dirty || saving}
                     >
@@ -942,7 +942,7 @@ function LandingContentEditor() {
                             // (client-side only — nothing is saved to the DB).
                             if (draft) storeLandingPreview(draft);
                         }}
-                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-bold text-neutral-700 transition hover:bg-[var(--primary-light)] hover:text-[var(--primary)]"
+                        className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-control,#c2cdc6)] bg-white px-3.5 py-2 text-xs font-bold text-neutral-700 transition hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--primary-light)] hover:text-[var(--primary)] active:scale-[0.98]"
                     >
                         <FiLink aria-hidden="true" />
                         Preview page

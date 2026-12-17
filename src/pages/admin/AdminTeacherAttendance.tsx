@@ -523,7 +523,7 @@ export default function AdminTeacherAttendance() {
             <button
               type="button"
               onClick={loadMonitoringData}
-              className="px-4 py-2 bg-[#176B3A] text-white rounded-lg text-sm font-semibold hover:bg-[#0D4F2B] transition shadow-xs"
+              className="cursor-pointer rounded-lg bg-[#176B3A] px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0D4F2B] active:scale-[0.98]"
             >
               Retry
             </button>
@@ -538,7 +538,7 @@ export default function AdminTeacherAttendance() {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="mt-4 px-4 py-2 bg-[#176B3A] text-white rounded-lg text-sm font-semibold hover:bg-[#0D4F2B] transition shadow-xs"
+                  className="mt-4 cursor-pointer rounded-lg bg-[#176B3A] px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0D4F2B] active:scale-[0.98]"
                 >
                   Reset Filters
                 </button>

@@ -757,7 +757,22 @@ return (
             {classroomsInSelectedGrade && classroomsInSelectedGrade.length > 0 ? (
                 <div className="classrooms__grid grid grid-cols-1 gap-4 p-6 sm:grid-cols-2">
                     {classroomsInSelectedGrade.map((classroom) => (
-                        <article className="classrooms__item flex cursor-pointer flex-col overflow-hidden rounded-xl" key={classroom.id} id={String(classroom.id)} onClick={handleSelectedClassroom}>
+                        <article
+                            className="classrooms__item flex cursor-pointer flex-col overflow-hidden rounded-xl"
+                            key={classroom.id}
+                            id={String(classroom.id)}
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`View classroom ${classroom.section}`}
+                            onClick={handleSelectedClassroom}
+                            onKeyDown={(e) => {
+                                if ((e.target as HTMLElement).closest("button")) return;
+                                if (e.key === " " || e.key === "Enter") {
+                                    e.preventDefault();
+                                    handleSelectedClassroom(e as unknown as React.MouseEvent<HTMLElement>);
+                                }
+                            }}
+                        >
                             <div className="classrooms__item-head flex items-start justify-between gap-3 p-5 pb-4">
                                 <div className="classrooms__item-heading min-w-0">
                                     <span className="classrooms__item-eyebrow text-[0.625rem] font-bold uppercase tracking-[0.12em]">Grade {classroom.gradeLevel}</span>
@@ -977,7 +992,9 @@ return (
                                 <span className="classrooms__students-subjects-count inline-flex shrink-0 items-center whitespace-nowrap px-2.5 py-1 text-xs font-semibold">
                                     {(classroomFacultiesWithSubject ?? []).length} subject{(classroomFacultiesWithSubject ?? []).length === 1 ? "" : "s"}
                                 </span>
-                                <button className="classrooms__students-subjects-add inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
+                                <button
+                                type="button"
+                                className="classrooms__students-subjects-add inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.8125rem] font-semibold"
                                 onClick={subjectsNotInClassFunc}
                                 >
                                     Add Subjects
@@ -1135,25 +1152,30 @@ return (
                                                 </td>
 
                                                 <td className="data-table__td data-table__td--actions">
-                                                    <button className="classrooms__subjects-actions-icon inline-flex h-8 w-8 items-center justify-center rounded-lg"
-                                                    onClick={() => 
-                                                        handleChangeSubjectFacultyClickEvent(item.subjectId, selectedClassroom.id)
-                                                    }
-                                                    aria-label={`Change faculty for ${item.subjectName}`}
-                                                    >
-                                                        <FiEdit />
-                                                    </button>
-                                                    <button 
-                                                    className="classrooms__subjects-actions-icon inline-flex h-8 w-8 items-center justify-center rounded-lg"
-                                                    onClick={(e) => {
-                                                        // Capture the clicked button so focus returns to it when the dialog closes
-                                                        deleteTriggerRef.current = e.currentTarget;
-                                                        setDeleteTarget({ subjectId: item.subjectId, facultyId: item.facultyId, classId: selectedClassroom.id });
-                                                    }}
-                                                    aria-label={`Delete ${item.subjectName} from classroom`}
-                                                    >
-                                                        <FiTrash2 />
-                                                    </button>
+                                                    <div className="inline-flex items-center gap-1.5">
+                                                        <button
+                                                            type="button"
+                                                            className="classrooms__subjects-actions-icon inline-flex h-8 w-8 items-center justify-center rounded-lg"
+                                                            onClick={() => 
+                                                                handleChangeSubjectFacultyClickEvent(item.subjectId, selectedClassroom.id)
+                                                            }
+                                                            aria-label={`Change faculty for ${item.subjectName}`}
+                                                        >
+                                                            <FiEdit aria-hidden="true" />
+                                                        </button>
+                                                        <button 
+                                                            type="button"
+                                                            className="classrooms__subjects-actions-icon classrooms__item-action--danger inline-flex h-8 w-8 items-center justify-center rounded-lg"
+                                                            onClick={(e) => {
+                                                                // Capture the clicked button so focus returns to it when the dialog closes
+                                                                deleteTriggerRef.current = e.currentTarget;
+                                                                setDeleteTarget({ subjectId: item.subjectId, facultyId: item.facultyId, classId: selectedClassroom.id });
+                                                            }}
+                                                            aria-label={`Delete ${item.subjectName} from classroom`}
+                                                        >
+                                                            <FiTrash2 aria-hidden="true" />
+                                                        </button>
+                                                    </div>
                                                 </td>
                                             </tr>
                                         ))}

@@ -415,7 +415,8 @@ export default function EnrollmentWorkspace({
           allowSchoolYearCreation ? (
             <button
               ref={createTriggerRef}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--surface-white)] px-3.5 py-2 text-xs font-bold text-[var(--primary-dark)] transition-colors hover:bg-[var(--primary-light)] hover:text-[var(--primary-dark)] disabled:cursor-not-allowed disabled:opacity-60"
+              type="button"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-control,#c2cdc6)] bg-[var(--surface-white)] px-3.5 py-2 text-xs font-bold text-[var(--primary-dark)] transition-all hover:border-[var(--border-control-hover,#8a9b90)] hover:bg-[var(--primary-light)] hover:text-[var(--primary-dark)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
               onClick={() => setConfirmCreateOpen(true)}
               disabled={creatingSchoolYear}
             >
@@ -520,7 +521,7 @@ export default function EnrollmentWorkspace({
                 }}
                 aria-label="Select school year"
                 disabled={schoolYearLoading || !schoolYear?.length}
-                className="w-full rounded-lg bg-[var(--surface-subtle)] px-3.5 py-2.5 text-xs font-semibold text-neutral-800 transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full cursor-pointer rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-3.5 py-2.5 text-xs font-semibold text-neutral-800 transition hover:border-[var(--border-control-hover,#8a9b90)] focus-visible:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[var(--primary)]/25 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {schoolYearLoading ? (
                   <option value="">Loading school years…</option>
@@ -560,14 +561,14 @@ export default function EnrollmentWorkspace({
 
             {/* Search Input */}
             <div className="relative max-w-md mb-4">
-              <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400" />
+              <FiSearch className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400" aria-hidden="true" />
               <input
                 type="search"
                 placeholder="Search student by name or LRN..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search students"
-                className="w-full rounded-lg bg-[var(--surface-subtle)] py-2.5 pl-9 pr-3 text-xs text-neutral-800 transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                className="w-full rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white py-2.5 pl-9 pr-3 text-xs text-neutral-800 transition hover:border-[var(--border-control-hover,#8a9b90)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
               />
             </div>
 
@@ -591,9 +592,9 @@ export default function EnrollmentWorkspace({
                     type="button"
                     onClick={handleClearStudent}
                     aria-label="Deselect student"
-                    className="ml-2 inline-flex h-5 w-5 items-center justify-center rounded-full text-neutral-400 transition hover:bg-neutral-200 hover:text-neutral-700"
+                    className="ml-2 inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[var(--border-control,#c2cdc6)] bg-white text-neutral-600 transition hover:bg-neutral-100 hover:text-neutral-900 active:scale-95"
                   >
-                    <FiX size={13} />
+                    <FiX size={13} aria-hidden="true" />
                   </button>
                 </div>
 
@@ -641,7 +642,8 @@ export default function EnrollmentWorkspace({
                             <button
                               type="button"
                               onClick={() => toggleYearAccordion(cls.enrollmentId)}
-                              className="w-full flex items-center justify-between gap-3 p-3 text-left transition hover:bg-neutral-50/80"
+                              aria-expanded={isExpanded}
+                              className="w-full flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-[var(--border-subtle,#e4e9e6)] p-3 text-left transition hover:border-[var(--border-control,#c2cdc6)] hover:bg-neutral-50 active:bg-neutral-100"
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
                                 <span className="text-neutral-500 text-xs">
@@ -742,7 +744,7 @@ export default function EnrollmentWorkspace({
                       key={s.id}
                       type="button"
                       onClick={() => setSelectedStudent(s)}
-                      className="w-full flex items-center justify-between p-3 text-left transition hover:bg-[var(--primary-light)]"
+                      className="w-full flex cursor-pointer items-center justify-between border-b border-[var(--border-subtle,#e4e9e6)] last:border-b-0 p-3 text-left transition hover:bg-[var(--primary-light)] active:bg-[var(--surface-subtle)]"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span className="enrollments__avatar-circle">
@@ -968,7 +970,7 @@ export default function EnrollmentWorkspace({
                   <button
                     type="button"
                     onClick={handleToggleAllSubjects}
-                    className="rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1 text-xs font-bold text-[var(--primary-dark)] hover:bg-[var(--primary-light)]"
+                    className="cursor-pointer rounded-lg border border-[var(--border-control,#c2cdc6)] bg-white px-2.5 py-1 text-xs font-bold text-[var(--primary-dark)] transition hover:border-[var(--primary)] hover:bg-[var(--primary-light)] active:scale-[0.98]"
                   >
                     {selectedSubjectIds.length === classSubjects.length ? "Deselect All" : "Select All"}
                   </button>
@@ -1129,7 +1131,7 @@ export default function EnrollmentWorkspace({
             type="button"
             onClick={handleEnroll}
             disabled={!canEnroll || enrolling}
-            className="enrollments__submit w-full py-3 text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="enrollments__submit w-full cursor-pointer py-3 text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {enrolling ? "Enrolling…" : "Enroll student"}
           </button>
